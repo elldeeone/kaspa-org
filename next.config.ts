@@ -15,6 +15,7 @@ const legacyRedirects = [
   { source: "/developers-resources", destination: "/build" },
   { source: "/developers-resourses", destination: "/build" },
   { source: "/developments", destination: "/build#developments" },
+  { source: "/roadmap", destination: "/next" },
   { source: "/swaps", destination: "/hodl#buy" },
   {
     source: "/where-to-buy-kaspa-cryptocurrency-exchanges-for-trading-kas",

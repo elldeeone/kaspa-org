@@ -4,6 +4,7 @@ import errors from "../../messages/en/errors.json" with { type: "json" };
 import hodl from "../../messages/en/hodl.json" with { type: "json" };
 import home from "../../messages/en/home.json" with { type: "json" };
 import lore from "../../messages/en/lore.json" with { type: "json" };
+import next from "../../messages/en/next.json" with { type: "json" };
 import shared from "../../messages/en/shared.json" with { type: "json" };
 import spanishAssets from "../../messages/es/assets.json" with { type: "json" };
 import spanishBuild from "../../messages/es/build.json" with { type: "json" };
@@ -11,6 +12,7 @@ import spanishErrors from "../../messages/es/errors.json" with { type: "json" };
 import spanishHodl from "../../messages/es/hodl.json" with { type: "json" };
 import spanishHome from "../../messages/es/home.json" with { type: "json" };
 import spanishLore from "../../messages/es/lore.json" with { type: "json" };
+import spanishNext from "../../messages/es/next.json" with { type: "json" };
 import spanishShared from "../../messages/es/shared.json" with { type: "json" };
 import frenchAssets from "../../messages/fr/assets.json" with { type: "json" };
 import frenchBuild from "../../messages/fr/build.json" with { type: "json" };
@@ -18,6 +20,7 @@ import frenchErrors from "../../messages/fr/errors.json" with { type: "json" };
 import frenchHodl from "../../messages/fr/hodl.json" with { type: "json" };
 import frenchHome from "../../messages/fr/home.json" with { type: "json" };
 import frenchLore from "../../messages/fr/lore.json" with { type: "json" };
+import frenchNext from "../../messages/fr/next.json" with { type: "json" };
 import frenchShared from "../../messages/fr/shared.json" with { type: "json" };
 import chineseAssets from "../../messages/zh-CN/assets.json" with { type: "json" };
 import chineseBuild from "../../messages/zh-CN/build.json" with { type: "json" };
@@ -25,6 +28,7 @@ import chineseErrors from "../../messages/zh-CN/errors.json" with { type: "json"
 import chineseHodl from "../../messages/zh-CN/hodl.json" with { type: "json" };
 import chineseHome from "../../messages/zh-CN/home.json" with { type: "json" };
 import chineseLore from "../../messages/zh-CN/lore.json" with { type: "json" };
+import chineseNext from "../../messages/zh-CN/next.json" with { type: "json" };
 import chineseShared from "../../messages/zh-CN/shared.json" with { type: "json" };
 import russianAssets from "../../messages/ru/assets.json" with { type: "json" };
 import russianBuild from "../../messages/ru/build.json" with { type: "json" };
@@ -32,6 +36,7 @@ import russianErrors from "../../messages/ru/errors.json" with { type: "json" };
 import russianHodl from "../../messages/ru/hodl.json" with { type: "json" };
 import russianHome from "../../messages/ru/home.json" with { type: "json" };
 import russianLore from "../../messages/ru/lore.json" with { type: "json" };
+import russianNext from "../../messages/ru/next.json" with { type: "json" };
 import russianShared from "../../messages/ru/shared.json" with { type: "json" };
 import germanAssets from "../../messages/de/assets.json" with { type: "json" };
 import germanBuild from "../../messages/de/build.json" with { type: "json" };
@@ -39,6 +44,7 @@ import germanErrors from "../../messages/de/errors.json" with { type: "json" };
 import germanHodl from "../../messages/de/hodl.json" with { type: "json" };
 import germanHome from "../../messages/de/home.json" with { type: "json" };
 import germanLore from "../../messages/de/lore.json" with { type: "json" };
+import germanNext from "../../messages/de/next.json" with { type: "json" };
 import germanShared from "../../messages/de/shared.json" with { type: "json" };
 import indonesianAssets from "../../messages/id-ID/assets.json" with { type: "json" };
 import indonesianBuild from "../../messages/id-ID/build.json" with { type: "json" };
@@ -46,6 +52,7 @@ import indonesianErrors from "../../messages/id-ID/errors.json" with { type: "js
 import indonesianHodl from "../../messages/id-ID/hodl.json" with { type: "json" };
 import indonesianHome from "../../messages/id-ID/home.json" with { type: "json" };
 import indonesianLore from "../../messages/id-ID/lore.json" with { type: "json" };
+import indonesianNext from "../../messages/id-ID/next.json" with { type: "json" };
 import indonesianShared from "../../messages/id-ID/shared.json" with { type: "json" };
 import brazilianPortugueseAssets from "../../messages/pt-BR/assets.json" with { type: "json" };
 import brazilianPortugueseBuild from "../../messages/pt-BR/build.json" with { type: "json" };
@@ -53,6 +60,7 @@ import brazilianPortugueseErrors from "../../messages/pt-BR/errors.json" with { 
 import brazilianPortugueseHodl from "../../messages/pt-BR/hodl.json" with { type: "json" };
 import brazilianPortugueseHome from "../../messages/pt-BR/home.json" with { type: "json" };
 import brazilianPortugueseLore from "../../messages/pt-BR/lore.json" with { type: "json" };
+import brazilianPortugueseNext from "../../messages/pt-BR/next.json" with { type: "json" };
 import brazilianPortugueseShared from "../../messages/pt-BR/shared.json" with { type: "json" };
 import japaneseAssets from "../../messages/ja/assets.json" with { type: "json" };
 import japaneseBuild from "../../messages/ja/build.json" with { type: "json" };
@@ -60,6 +68,7 @@ import japaneseErrors from "../../messages/ja/errors.json" with { type: "json" }
 import japaneseHodl from "../../messages/ja/hodl.json" with { type: "json" };
 import japaneseHome from "../../messages/ja/home.json" with { type: "json" };
 import japaneseLore from "../../messages/ja/lore.json" with { type: "json" };
+import japaneseNext from "../../messages/ja/next.json" with { type: "json" };
 import japaneseShared from "../../messages/ja/shared.json" with { type: "json" };
 import koreanAssets from "../../messages/ko/assets.json" with { type: "json" };
 import koreanBuild from "../../messages/ko/build.json" with { type: "json" };
@@ -67,6 +76,7 @@ import koreanErrors from "../../messages/ko/errors.json" with { type: "json" };
 import koreanHodl from "../../messages/ko/hodl.json" with { type: "json" };
 import koreanHome from "../../messages/ko/home.json" with { type: "json" };
 import koreanLore from "../../messages/ko/lore.json" with { type: "json" };
+import koreanNext from "../../messages/ko/next.json" with { type: "json" };
 import koreanShared from "../../messages/ko/shared.json" with { type: "json" };
 
 import {
@@ -91,6 +101,7 @@ export const englishMessages = {
   hodl,
   home,
   lore,
+  next,
   shared,
 } as const;
 export type AppMessages = typeof englishMessages;
@@ -105,6 +116,7 @@ export const spanishMessages = {
   hodl: spanishHodl,
   home: spanishHome,
   lore: spanishLore,
+  next: spanishNext,
   shared: spanishShared,
 } satisfies AppMessages;
 
@@ -115,6 +127,7 @@ export const frenchMessages = {
   hodl: frenchHodl,
   home: frenchHome,
   lore: frenchLore,
+  next: frenchNext,
   shared: frenchShared,
 } satisfies AppMessages;
 
@@ -125,6 +138,7 @@ export const chineseMessages = {
   hodl: chineseHodl,
   home: chineseHome,
   lore: chineseLore,
+  next: chineseNext,
   shared: chineseShared,
 } satisfies AppMessages;
 
@@ -135,6 +149,7 @@ export const russianMessages = {
   hodl: russianHodl,
   home: russianHome,
   lore: russianLore,
+  next: russianNext,
   shared: russianShared,
 } satisfies AppMessages;
 
@@ -145,6 +160,7 @@ export const germanMessages = {
   hodl: germanHodl,
   home: germanHome,
   lore: germanLore,
+  next: germanNext,
   shared: germanShared,
 } satisfies AppMessages;
 
@@ -155,6 +171,7 @@ export const indonesianMessages = {
   hodl: indonesianHodl,
   home: indonesianHome,
   lore: indonesianLore,
+  next: indonesianNext,
   shared: indonesianShared,
 } satisfies AppMessages;
 
@@ -165,6 +182,7 @@ export const brazilianPortugueseMessages = {
   hodl: brazilianPortugueseHodl,
   home: brazilianPortugueseHome,
   lore: brazilianPortugueseLore,
+  next: brazilianPortugueseNext,
   shared: brazilianPortugueseShared,
 } satisfies AppMessages;
 
@@ -175,6 +193,7 @@ export const japaneseMessages = {
   hodl: japaneseHodl,
   home: japaneseHome,
   lore: japaneseLore,
+  next: japaneseNext,
   shared: japaneseShared,
 } satisfies AppMessages;
 
@@ -185,6 +204,7 @@ export const koreanMessages = {
   hodl: koreanHodl,
   home: koreanHome,
   lore: koreanLore,
+  next: koreanNext,
   shared: koreanShared,
 } satisfies AppMessages;
 

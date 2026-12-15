@@ -40,6 +40,18 @@ export default async function HomePage({
   locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "home" });
+  const tNext = await getTranslations({ locale, namespace: "next" });
+  const exploreCards = [
+    { id: "next", href: localizedDestinationInventory.navigationNext },
+    { id: "lore", href: localizedDestinationInventory.navigationLore },
+    { id: "hodl", href: localizedDestinationInventory.navigationHodl },
+    { id: "build", href: localizedDestinationInventory.navigationBuild },
+  ] as const;
+  const alsoInProgress = [
+    { id: "dagknight", stage: "development" },
+    { id: "vprogs", stage: "development" },
+    { id: "bps100", stage: "research" },
+  ] as const;
   const heroLines = t("hero.heading").split("\n");
   const clientLabels = getHomeClientLabels(locale);
 
@@ -130,6 +142,85 @@ export default async function HomePage({
                 >
                   {t("verify.runProof")} <ArrowUpRightIcon size={14} />
                 </a>
+              </div>
+            </div>
+          </section>
+
+          {/* ── What's next ── */}
+          <section id="next" className="pb-24 lg:pb-32">
+            <div className="px-6 md:px-12 lg:max-w-[55vw] lg:px-20">
+              <Link
+                href={localizedDestinationInventory.navigationNext}
+                className="group border-subtle block rounded-[28px] border p-6 transition-colors hover:border-[var(--btn-ghost-hover-border)] md:p-8"
+                style={{
+                  background:
+                    "radial-gradient(120% 140% at 100% 0%, rgba(118, 167, 158, 0.14), transparent 55%), var(--surface)",
+                }}
+              >
+                <p className="text-muted inline-flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] uppercase">
+                  <span
+                    className="kaspa-dot-pulse h-2 w-2 rounded-full"
+                    style={{ background: "rgb(118, 167, 158)" }}
+                  />
+                  {tNext("teaser.label")} · {tNext("featured.target")}
+                </p>
+                <h2 className="mt-4 text-[28px] leading-[1.02] font-medium tracking-[-0.02em] md:text-[36px]">
+                  {tNext("teaser.heading")}
+                </h2>
+                <p className="text-tertiary mt-4 max-w-xl text-[16px] leading-[1.7]">
+                  {tNext("teaser.body")}
+                </p>
+                <p className="text-muted mt-6 text-[12px] font-medium tracking-[0.08em] uppercase">
+                  {tNext("teaser.alsoLabel")}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {alsoInProgress.map((item) => (
+                    <span
+                      key={item.id}
+                      className="text-secondary border-subtle inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px]"
+                    >
+                      {tNext(`items.${item.id}.title`)}
+                      <span className="text-muted">
+                        · {tNext(`stages.${item.stage}.label`)}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+                <span className="text-primary mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium">
+                  {tNext("teaser.cta")}
+                  <span className="transition-transform group-hover:translate-x-0.5">
+                    <ChevronRightIcon />
+                  </span>
+                </span>
+              </Link>
+            </div>
+          </section>
+
+          {/* ── Keep exploring ── */}
+          <section id="explore" className="pb-24 lg:pb-40">
+            <div className="px-6 md:px-12 lg:max-w-[55vw] lg:px-20">
+              <p className="text-muted text-[13px] font-medium tracking-[0.08em] uppercase">
+                {tNext("explore.label")}
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {exploreCards.map((card) => (
+                  <Link
+                    key={card.id}
+                    href={card.href}
+                    className="group border-subtle flex flex-col rounded-[22px] border p-5 transition-colors hover:border-[var(--btn-ghost-hover-border)]"
+                    style={{ background: "var(--bg)" }}
+                  >
+                    <span className="flex items-center justify-between text-[20px] font-medium tracking-[0.02em] uppercase">
+                      {tNext(`explore.${card.id}.title`)}
+                      <span className="text-muted group-hover:text-primary transition-transform group-hover:translate-x-0.5">
+                        <ChevronRightIcon />
+                      </span>
+                    </span>
+                    <span className="text-tertiary mt-2 text-[14px] leading-[1.6]">
+                      {tNext(`explore.${card.id}.description`)}
+                    </span>
+                  </Link>
+                ))}
               </div>
             </div>
           </section>

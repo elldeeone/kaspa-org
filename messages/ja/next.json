@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "title": "NEXT | Kaspa",
+    "description": "What core developers are researching, planning, building and shipping for Kaspa, sourced from their own posts and repositories."
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — what's next"
+  },
+  "hero": {
+    "label": "Next",
+    "heading": "What's next for Kaspa",
+    "intro": "Work in research, planning, development and live on mainnet, taken from the core developers' own posts and repositories. Every item links to its source.",
+    "policy": "No deadlines. A date only appears when a core developer has stated a target, and targets can move.",
+    "checked": "Checked against sources on {date}"
+  },
+  "stages": {
+    "research": {
+      "label": "Research",
+      "description": "Ideas, papers and open questions"
+    },
+    "planning": {
+      "label": "Planning",
+      "description": "Designed and assigned, code not yet public"
+    },
+    "development": {
+      "label": "Development",
+      "description": "Code in progress, branches and testnets"
+    },
+    "live": {
+      "label": "Live",
+      "description": "Running on mainnet today"
+    }
+  },
+  "stageMeterAria": "Stage: {stage}",
+  "itemCount": "{count, plural, one {# item} other {# items}}",
+  "targetLabel": "Target",
+  "targetBy": "stated by {name}",
+  "partOf": "Part of the PQAI hard fork",
+  "sourcesLabel": "Sources",
+  "featured": {
+    "label": "Up next",
+    "title": "The PQAI hard fork",
+    "target": "End of January 2027",
+    "summary": "Core developers are working to move Kaspa entirely to hash-based cryptography. After AI-assisted cryptanalysis found weaknesses in widely used cryptography, they are less confident that Schnorr and ECDSA will stay secure against classical attacks for decades. The fork proposes native hash-based signatures and a hash-based UTXO commitment.",
+    "keepsWorking": "Existing Schnorr and ECDSA addresses keep working after the fork.",
+    "throughput": "Hash-based transactions are larger (about 1–2 kB against about 300 bytes today), and Kaspa should still process 800–1,800 transactions per second.",
+    "includes": "In the proposed fork",
+    "read": "Read Ori Newman's roadmap",
+    "consensusNote": "Consensus changes are subject to community discussion and adoption."
+  },
+  "items": {
+    "pqSignatures": {
+      "title": "Hash-based signatures",
+      "summary": "Native SPHINCS+ (SLH-DSA) and WOTS+C verification, so coins can be secured without elliptic-curve assumptions. An OpSphincsPlus opcode is running on testnet 14."
+    },
+    "starkOpcodes": {
+      "title": "STARK verification opcodes",
+      "summary": "BLAKE2s hashing, finite-field arithmetic (including M31) and OpHashChain, so covenants can verify STARK proofs from Stwo, the prover Starknet uses. Proposed as draft opcodes."
+    },
+    "quhash": {
+      "title": "QuHash UTXO commitment",
+      "summary": "Replaces MuHash with a hash-only, queue-based commitment to the UTXO set. The commitment is a single hash, and each insertion or deletion takes constant time. The paper is published and Michael Sutton is implementing it."
+    },
+    "kaa": {
+      "title": "Kaspa Account Abstraction",
+      "summary": "Accounts whose signing key rotates without changing the receiving address. With existing covenant rules it supports WOTS+C one-time signatures, so funds can move to hash-based signatures before the fork. Experimental code."
+    },
+    "hardwareWallets": {
+      "title": "Post-quantum hardware wallets",
+      "summary": "Native SPHINCS+ or WOTS+C where a device supports it. Elsewhere, Account Abstraction keeps each Schnorr or ECDSA public key behind a hash until spent and rotates it with every payment."
+    },
+    "dagknight": {
+      "title": "DAGKnight consensus",
+      "summary": "A parameterless consensus protocol that adapts to the network's actual latency and tolerates up to 49% adversarial hashrate. Block times of 40–25 milliseconds are targeted for the DAGKnight hard fork, with benchmarks pending. Under active development on its own branch.",
+      "target": "No date"
+    },
+    "vprogs": {
+      "title": "vProgs",
+      "summary": "Verifiable programs: composable apps that share state, are proven with zero-knowledge proofs and settle on Kaspa. The first version builds on Toccata's opcodes, and a later hard fork is planned to enshrine vProgs in L1. The framework is a prototype.",
+      "target": "No date"
+    },
+    "migration": {
+      "title": "Migrating Schnorr and ECDSA coins",
+      "summary": "Whether, when and on what terms to phase out elliptic-curve signatures needs broad community consensus, especially for coins that haven't moved. Signature lifting could let a holder migrate by proving knowledge of their wallet seed."
+    },
+    "bps100": {
+      "title": "100 blocks per second",
+      "summary": "10-millisecond blocks would likely need changes to how miners reference DAG tips, along with further node performance work.",
+      "target": "2027 hard fork"
+    },
+    "netsplit": {
+      "title": "Progress during netsplits",
+      "summary": "DAGKnight keeps confirmed transactions safe during a network split, but cannot confirm new ones until the split heals. The research aims for practical progress through on-chain payment channels and hashrate-adaptive finality windows.",
+      "target": "Toward the 2027 hard fork"
+    },
+    "toccata": {
+      "title": "Toccata: programmability on L1",
+      "summary": "Covenants (KIP-17), covenant IDs (KIP-20), zero-knowledge verification (KIP-16) and partitioned sequencing commitments for based apps (KIP-21). Activated at DAA score 474,165,565.",
+      "date": "June 30, 2026",
+      "note": "Update, Dec 11, 2026: core developers deprecated the Groth16 opcode (OpZkPrecompile) for new applications because of security concerns about the BN254 curve, and removed the SDK's proof-building tools."
+    },
+    "silverscript": {
+      "title": "SilverScript",
+      "summary": "A high-level language for writing covenants that compiles to Kaspa Script. v1.0.2 is the current release.",
+      "date": "v1.0.0, September 9, 2026"
+    },
+    "kcc20": {
+      "title": "KCC-20 fungible tokens",
+      "summary": "A finalized convention for issuing fungible tokens as covenants. KCCs are ecosystem standards, not consensus rules.",
+      "date": "Final"
+    },
+    "rustyKaspa21": {
+      "title": "Rusty Kaspa v2.1.0",
+      "summary": "Faster, more robust node sync and hardened P2P and stratum handling.",
+      "date": "September 22, 2026"
+    },
+    "crescendo": {
+      "title": "Crescendo: 10 blocks per second",
+      "summary": "Took mainnet from 1 to 10 blocks per second (KIP-14), together with storage mass, new transaction opcodes and sequencing commitments.",
+      "date": "May 5, 2025"
+    }
+  },
+  "follow": {
+    "label": "Follow along",
+    "title": "Watch the work happen",
+    "description": "Roadmaps go stale. These are where the work actually happens.",
+    "links": {
+      "telegram": "Core R&D Telegram",
+      "research": "Kaspa Research forum",
+      "kips": "KIPs",
+      "kccs": "KCCs",
+      "releases": "Rusty Kaspa releases"
+    },
+    "correction": "Something out of date? <link>Open a pull request</link>."
+  },
+  "teaser": {
+    "label": "Next",
+    "heading": "Kaspa is moving to hash-based cryptography",
+    "body": "Core developers are targeting the end of January 2027 for the PQAI hard fork: native hash-based signatures and a new UTXO commitment. Existing addresses keep working.",
+    "cta": "See what's next",
+    "alsoLabel": "Also in progress"
+  },
+  "explore": {
+    "label": "Keep exploring",
+    "lore": {
+      "title": "Lore",
+      "description": "How Kaspa works, where it came from, and who builds it."
+    },
+    "hodl": {
+      "title": "HODL",
+      "description": "Find a wallet, buy KAS, and keep it safe."
+    },
+    "build": {
+      "title": "BUIDL",
+      "description": "Run a node, use the SDKs, and write covenants."
+    },
+    "next": {
+      "title": "Next",
+      "description": "What's being researched, built and shipped."
+    }
+  }
+}
