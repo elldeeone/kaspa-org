@@ -132,31 +132,5 @@
       "releases": "Rusty Kaspa releases"
     },
     "correction": "Something out of date? <link>Open a pull request</link>."
-  },
-  "teaser": {
-    "label": "Next",
-    "heading": "Kaspa is moving to hash-based cryptography",
-    "body": "Core developers are targeting the end of January 2027 for the PQAI hard fork: native hash-based signatures and a new UTXO commitment. Existing addresses keep working.",
-    "cta": "See what's next",
-    "alsoLabel": "Also in progress"
-  },
-  "explore": {
-    "label": "Keep exploring",
-    "lore": {
-      "title": "Lore",
-      "description": "How Kaspa works, where it came from, and who builds it."
-    },
-    "hodl": {
-      "title": "HODL",
-      "description": "Find a wallet, buy KAS, and keep it safe."
-    },
-    "build": {
-      "title": "BUIDL",
-      "description": "Run a node, use the SDKs, and write covenants."
-    },
-    "next": {
-      "title": "Next",
-      "description": "What's being researched, built and shipped."
-    }
   }
 }

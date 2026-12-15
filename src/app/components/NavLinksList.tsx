@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/link";
-import { usePathname } from "@/i18n/navigation";
 
 import { navLinks } from "./navLinks";
 
@@ -21,7 +20,6 @@ export default function NavLinksList({
   tabIndex,
 }: NavLinksListProps): React.JSX.Element {
   const t = useTranslations("shared.navigation.links");
-  const pathname = usePathname();
 
   return (
     <>
@@ -55,16 +53,12 @@ export default function NavLinksList({
           );
         }
 
-        const isCurrent = pathname === link.href;
         return (
           <Link
             key={link.id}
             href={link.href}
             onClick={onNavigate}
-            className={
-              isCurrent ? `${linkClassName} nav-link-current` : linkClassName
-            }
-            aria-current={isCurrent ? "page" : undefined}
+            className={linkClassName}
             tabIndex={tabIndex}
           >
             {label}

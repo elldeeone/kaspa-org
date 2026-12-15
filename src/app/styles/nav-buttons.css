@@ -107,31 +107,3 @@
     line-height: normal;
   }
 }
-
-.nav-link-current {
-  color: var(--text-primary);
-}
-
-.nav-link.nav-link-current::after {
-  transform: scaleX(1);
-}
-
-.nav-strip {
-  scrollbar-width: none;
-  mask-image: linear-gradient(90deg, black 85%, transparent);
-}
-
-.nav-strip-link {
-  background: var(--overlay-bg);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.nav-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.nav-strip-link.nav-link-current {
-  border-color: rgba(118, 167, 158, 0.55);
-  background: rgba(118, 167, 158, 0.12);
-}

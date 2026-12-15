@@ -276,6 +276,7 @@ export function getSharedClientMessages(locale: Locale) {
           toggleMenu: navigation.toggleMenu,
           menu: navigation.menu,
           links: navigation.links,
+          continue: navigation.continue,
         },
         theme,
       },

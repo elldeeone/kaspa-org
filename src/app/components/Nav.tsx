@@ -22,11 +22,11 @@ import { useIsClient } from "./useIsClient";
 const navLinkDesktop =
   "nav-link inline-flex min-h-10 items-center whitespace-nowrap py-2 text-[15px] text-secondary hover:text-primary transition-colors duration-300";
 const navLinkMobile =
-  "nav-strip-link inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--border-subtle)] px-3.5 text-[13px] font-medium tracking-[0.04em] text-secondary transition-colors duration-200 hover:text-primary";
+  "nav-link inline-flex min-h-11 items-center whitespace-nowrap py-2 text-[17px] text-secondary hover:text-primary transition-colors duration-300";
 const navLinkDisabledDesktop =
   "inline-flex min-h-10 items-center whitespace-nowrap py-2 text-[15px] text-secondary";
 const navLinkDisabledMobile =
-  "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap px-3.5 text-[13px] text-secondary";
+  "inline-flex min-h-11 items-center whitespace-nowrap py-2 text-[17px] text-secondary";
 
 type LogoFlight = {
   id: number;
@@ -81,6 +81,7 @@ function KaspaGlyphLogo(): React.JSX.Element {
 export default function Nav() {
   const t = useTranslations("shared.navigation");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [logoReplaced, setLogoReplaced] = useState(false);
   const [logoFlight, setLogoFlight] = useState<LogoFlight | null>(null);
   const [logoMenu, setLogoMenu] = useState<LogoMenuPosition | null>(null);
@@ -228,10 +229,11 @@ export default function Nav() {
   return (
     <nav
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
-        scrolled ? "backdrop-blur-xl" : ""
+        scrolled || menuOpen ? "backdrop-blur-xl" : ""
       }`}
       style={{
-        backgroundColor: scrolled ? "var(--overlay-bg)" : "transparent",
+        backgroundColor:
+          scrolled || menuOpen ? "var(--overlay-bg)" : "transparent",
       }}
     >
       <div className="flex h-16 items-center justify-between px-5 sm:px-6 md:h-20 md:px-12 lg:px-20">
@@ -297,15 +299,48 @@ export default function Nav() {
         <div className="flex items-center gap-1 sm:gap-1.5 md:hidden">
           <LanguageSelector compact />
           <ThemeToggle compact />
+          <button
+            onClick={() => setMenuOpen((value) => !value)}
+            className="text-primary relative flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface)]"
+            aria-label={t("toggleMenu")}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-links"
+          >
+            <span className="sr-only">{t("menu")}</span>
+            <span
+              className={`absolute h-[1.5px] w-[18px] bg-current transition-all duration-300 ${
+                menuOpen ? "translate-y-0 rotate-45" : "-translate-y-[4.5px]"
+              }`}
+            />
+            <span
+              className={`absolute h-[1.5px] w-[18px] bg-current transition-all duration-300 ${
+                menuOpen ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <span
+              className={`absolute h-[1.5px] w-[18px] bg-current transition-all duration-300 ${
+                menuOpen ? "translate-y-0 -rotate-45" : "translate-y-[4.5px]"
+              }`}
+            />
+          </button>
         </div>
       </div>
 
-      {/* Mobile: sections stay visible instead of hiding behind a hamburger. */}
-      <div className="nav-strip -mt-1 overflow-x-auto pb-3 md:hidden">
-        <div className="flex w-max gap-2 px-5 sm:px-6">
+      <div
+        id="mobile-nav-links"
+        inert={!menuOpen}
+        className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
+          menuOpen
+            ? "max-h-[420px] opacity-100"
+            : "pointer-events-none max-h-0 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col gap-5 px-6 pb-6">
           <NavLinksList
             linkClassName={navLinkMobile}
             disabledClassName={navLinkDisabledMobile}
+            onNavigate={() => setMenuOpen(false)}
+            tabIndex={menuOpen ? 0 : -1}
           />
         </div>
       </div>
