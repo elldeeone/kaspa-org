@@ -324,6 +324,12 @@ export function getBuildClientMessages(locale: Locale) {
   };
 }
 
+/** NEXT is server-rendered apart from its "On this page" bar. */
+export function getNextClientMessages(locale: Locale) {
+  const { pageSections } = getMessages(locale).shared;
+  return { shared: { pageSections } };
+}
+
 export function getHodlClientMessages(locale: Locale) {
   const {
     buy,

@@ -1,99 +1,47 @@
+import { Fragment } from "react";
+import { NextIntlClientProvider } from "next-intl";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/locale-registry";
+import { getNextClientMessages } from "@/i18n/messages";
 
+import { MetaPill } from "../build/ui";
 import ExternalLink from "../components/ExternalLink";
+import SectionHeading from "../components/SectionHeading";
 import { ArrowUpRightIcon } from "../components/icons";
+import type { PageSectionLink } from "../components/page-sections/types";
+import NextSectionsNav from "./NextSectionsNav";
 import {
   ROADMAP_CHECKED_ON,
-  SITE_REPO_URL,
-  followLinks,
   itemsInStage,
   pqaiSources,
-  roadmapItems,
   sectionOrder,
-  stageOrder,
   type RoadmapItem,
-  type RoadmapSource,
   type RoadmapStage,
 } from "./roadmap";
 
-const ACCENT = "118, 167, 158";
+type NextSectionId = "pqai" | RoadmapStage;
 
-function StageMeter({
-  stage,
-  label,
-}: {
-  stage: RoadmapStage;
-  label: string;
-}): React.JSX.Element {
-  const reached = stageOrder.indexOf(stage);
-  return (
-    <span
-      role="img"
-      aria-label={label}
-      className="inline-flex items-center gap-1"
-    >
-      {stageOrder.map((step, index) => (
-        <span
-          key={step}
-          className={`h-1.5 w-4 rounded-full min-[360px]:w-5 ${
-            index === reached && stage !== "live" ? "next-meter-active" : ""
-          }`}
-          style={{
-            background:
-              index <= reached
-                ? `rgba(${ACCENT}, ${0.45 + index * 0.18})`
-                : "var(--track-bg)",
-          }}
-        />
-      ))}
-    </span>
-  );
-}
-
-function Pill({
+// The left column + rail layout of BUILD's Developments section.
+function SectionShell({
+  id,
+  heading,
   children,
-  accent = false,
 }: {
+  id: NextSectionId;
+  heading: React.ReactNode;
   children: React.ReactNode;
-  accent?: boolean;
 }): React.JSX.Element {
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium"
-      style={{
-        borderColor: accent ? `rgba(${ACCENT}, 0.35)` : "var(--border-subtle)",
-        background: accent ? `rgba(${ACCENT}, 0.08)` : "var(--surface)",
-        color: accent ? "var(--text-primary)" : "var(--text-secondary)",
-      }}
+    <section
+      id={id}
+      className="scroll-mt-32 px-6 py-16 md:scroll-mt-40 md:px-12 lg:px-20 lg:py-24"
     >
-      {children}
-    </span>
-  );
-}
-
-function SourceLinks({
-  label,
-  sources,
-}: {
-  label: string;
-  sources: readonly RoadmapSource[];
-}): React.JSX.Element {
-  return (
-    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-      <span className="text-tertiary tracking-[0.06em] uppercase">{label}</span>
-      {sources.map((source) => (
-        <ExternalLink
-          key={source.href}
-          href={source.href}
-          className="text-secondary hover:text-primary inline-flex items-center gap-1 underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:decoration-current"
-        >
-          {source.label}
-          <ArrowUpRightIcon size={10} />
-        </ExternalLink>
-      ))}
-    </div>
+      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
+        <div className="h-fit lg:sticky lg:top-32">{heading}</div>
+        <div className="mt-10 lg:mt-0">{children}</div>
+      </div>
+    </section>
   );
 }
 
@@ -106,307 +54,166 @@ export default async function NextContent({
   const format = await getFormatter({ locale });
   const checkedOn = format.dateTime(
     new Date(`${ROADMAP_CHECKED_ON}T00:00:00Z`),
-    {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC",
-    },
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
   );
-  const pqaiItems = roadmapItems.filter((item) => item.pqai);
+
+  const sectionLinks: PageSectionLink<NextSectionId>[] = [
+    {
+      id: "pqai",
+      label: "PQAI",
+      compactLabel: "PQAI",
+      href: "#pqai",
+      description: t("featured.title"),
+    },
+    ...sectionOrder.map((stage) => ({
+      id: stage,
+      label: t(`stages.${stage}.label`),
+      compactLabel: t(`stages.${stage}.label`),
+      href: `#${stage}` as const,
+      description: t(`stages.${stage}.description`),
+    })),
+  ];
 
   function renderItem(item: RoadmapItem): React.JSX.Element {
     const key = `items.${item.id}` as const;
-    const stageLabel = t(`stages.${item.stage}.label`);
     return (
-      <article
-        key={item.id}
-        id={item.id}
-        className="next-reveal border-subtle scroll-mt-32 rounded-[26px] border p-5 md:p-6"
-        style={{ background: "var(--bg)" }}
-      >
-        <div className="flex flex-wrap items-center gap-2">
-          <StageMeter
-            stage={item.stage}
-            label={t("stageMeterAria", { stage: stageLabel })}
-          />
-          <span className="text-tertiary ml-1 text-[12px] font-medium tracking-[0.06em] uppercase">
-            {stageLabel}
-          </span>
-          {item.pqai ? <Pill accent>{t("partOf")}</Pill> : null}
-        </div>
-
-        <h3 className="mt-4 text-[22px] leading-[1.15] font-medium tracking-[-0.02em]">
-          {t(`${key}.title`)}
-        </h3>
-        <p className="text-tertiary mt-3 max-w-2xl text-[15px] leading-[1.72]">
-          {t(`${key}.summary`)}
-        </p>
-
-        {item.hasDate ? (
-          <p className="text-secondary mt-4 text-[14px] font-medium">
-            {t(`${key}.date` as never)}
+      <div key={item.id} className="relative">
+        <span
+          className="absolute top-1/2 left-[-26px] h-3.5 w-3.5 -translate-y-1/2 rounded-full border md:left-[-40px]"
+          style={{
+            background: "var(--surface)",
+            borderColor: "var(--border-subtle)",
+          }}
+        />
+        <article
+          id={item.id}
+          className="border-subtle scroll-mt-32 rounded-[26px] border p-5 md:p-6"
+          style={{ background: "var(--bg)" }}
+        >
+          {item.pqai ? (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <MetaPill>{t("partOf")}</MetaPill>
+            </div>
+          ) : null}
+          <h3 className="text-[22px] font-medium tracking-[-0.02em]">
+            {t(`${key}.title`)}
+          </h3>
+          <p className="text-tertiary mt-3 max-w-2xl text-[15px] leading-[1.72]">
+            {t(`${key}.summary`)}
           </p>
-        ) : null}
-
-        {item.hasNote ? (
-          <p
-            className="text-secondary mt-4 rounded-2xl border px-4 py-3 text-[14px] leading-[1.6]"
-            style={{
-              borderColor: "rgba(214, 170, 92, 0.35)",
-              background: "rgba(214, 170, 92, 0.07)",
-            }}
-          >
-            {t(`${key}.note` as never)}
+          {item.hasDate ? (
+            <p className="text-secondary mt-3 text-[14px] font-medium">
+              {t(`${key}.date` as never)}
+            </p>
+          ) : null}
+          {item.hasNote ? (
+            <p className="text-tertiary mt-3 max-w-2xl text-[15px] leading-[1.72]">
+              {t(`${key}.note` as never)}
+            </p>
+          ) : null}
+          <p className="text-tertiary mt-4 text-[13px] leading-[1.7]">
+            {t("sourcesLabel")}:{" "}
+            {item.sources.map((source, index) => (
+              <Fragment key={source.href}>
+                {index > 0 ? " · " : null}
+                <ExternalLink
+                  href={source.href}
+                  className="text-secondary hover:text-primary underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:decoration-current"
+                >
+                  {source.label}
+                </ExternalLink>
+              </Fragment>
+            ))}
           </p>
-        ) : null}
-
-        <SourceLinks label={t("sourcesLabel")} sources={item.sources} />
-      </article>
+        </article>
+      </div>
     );
   }
 
   return (
     <>
+      <NextIntlClientProvider
+        locale={locale}
+        messages={getNextClientMessages(locale)}
+      >
+        <NextSectionsNav links={sectionLinks} />
+      </NextIntlClientProvider>
+
       {/* ── Hero ── */}
-      <section className="px-6 pt-28 pb-12 md:px-12 lg:px-20 lg:pt-40">
+      <section className="px-6 pt-24 pb-8 md:px-12 md:pt-28 md:pb-10 lg:px-20 lg:pt-36 lg:pb-14">
         <div className="mx-auto max-w-6xl">
-          <p className="text-tertiary text-[13px] font-medium tracking-[0.08em] uppercase">
-            {t("hero.label")}
+          <div className="max-w-2xl">
+            <h1 className="text-[40px] leading-[0.92] font-bold tracking-[-0.04em] sm:text-[46px] md:text-[60px] lg:text-[72px]">
+              {t("hero.heading")}
+            </h1>
+            <p className="text-secondary mt-5 text-[17px] leading-[1.7] sm:text-[18px] md:text-[20px]">
+              {t("hero.intro")}
+            </p>
+            <p className="text-tertiary mt-5 text-[14px]">
+              {t("hero.checked", { date: checkedOn })}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PQAI proposal ── */}
+      <SectionShell
+        id="pqai"
+        heading={
+          <SectionHeading
+            label={t("featured.label")}
+            title={t("featured.title")}
+            description={t("featured.summary")}
+          />
+        }
+      >
+        <div className="max-w-2xl space-y-4 text-[16px] leading-[1.72]">
+          <p className="text-tertiary">{t("featured.motivation")}</p>
+          <p className="text-tertiary">{t("featured.keepsWorking")}</p>
+          <p className="text-tertiary">{t("featured.throughput")}</p>
+          <p className="text-secondary pt-2 text-[15px] font-medium">
+            {t("targetLabel")}: {t("featured.target")}
           </p>
-          <h1 className="mt-3 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.04em]">
-            {t("hero.heading")}
-          </h1>
-          <p className="text-secondary mt-6 max-w-2xl text-[18px] leading-[1.6] md:text-[20px]">
-            {t("hero.intro")}
-          </p>
-          <p className="text-tertiary mt-4 max-w-2xl text-[15px] leading-[1.7]">
-            {t("hero.policy")}
-          </p>
-          <p className="text-tertiary mt-5 inline-flex items-center gap-2.5 text-[13px]">
-            <span
-              className="kaspa-dot-pulse h-2 w-2 rounded-full"
-              style={{ background: `rgb(${ACCENT})` }}
+        </div>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <ExternalLink
+            href={pqaiSources[0].href}
+            className="btn-primary w-full justify-center sm:w-auto"
+          >
+            {t("featured.read")} <ArrowUpRightIcon />
+          </ExternalLink>
+          <ExternalLink
+            href={pqaiSources[1].href}
+            className="btn-ghost w-full justify-center sm:w-auto"
+          >
+            {pqaiSources[1].label} <ArrowUpRightIcon />
+          </ExternalLink>
+        </div>
+        <p className="text-tertiary mt-6 max-w-2xl text-[14px] leading-[1.7]">
+          {t("featured.consensusNote")}
+        </p>
+      </SectionShell>
+
+      {/* ── Stages ── */}
+      {sectionOrder.map((stage) => (
+        <SectionShell
+          key={stage}
+          id={stage}
+          heading={
+            <SectionHeading
+              title={t(`stages.${stage}.label`)}
+              description={t(`stages.${stage}.description`)}
             />
-            {t("hero.checked", { date: checkedOn })}
-          </p>
-
-          {/* Stage pipeline */}
-          <nav
-            aria-label={t("hero.label")}
-            className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4"
-          >
-            {stageOrder.map((stage, index) => {
-              const count = itemsInStage(stage).length;
-              return (
-                <a
-                  key={stage}
-                  href={`#${stage}`}
-                  className="group border-subtle relative rounded-[22px] border p-3 transition-colors hover:border-[var(--btn-ghost-hover-border)] min-[380px]:p-4 md:p-5"
-                  style={{ background: "var(--surface)" }}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-tertiary text-[12px] font-medium tabular-nums">
-                      0{index + 1}
-                    </span>
-                    <StageMeter
-                      stage={stage}
-                      label={t("stageMeterAria", {
-                        stage: t(`stages.${stage}.label`),
-                      })}
-                    />
-                  </div>
-                  <p className="mt-6 text-[16px] font-medium tracking-[-0.02em] min-[380px]:text-[20px] md:text-[22px]">
-                    {t(`stages.${stage}.label`)}
-                  </p>
-                  <p className="text-tertiary mt-1 text-[13px] leading-[1.5]">
-                    {t(`stages.${stage}.description`)}
-                  </p>
-                  <p className="text-secondary mt-3 text-[13px] font-medium">
-                    {t("itemCount", { count })}
-                  </p>
-                </a>
-              );
-            })}
-          </nav>
-        </div>
-      </section>
-
-      {/* ── Featured: PQAI ── */}
-      <section className="px-6 pb-8 md:px-12 lg:px-20">
-        <div
-          className="next-featured relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border p-6 md:p-10"
-          style={{
-            borderColor: `rgba(${ACCENT}, 0.35)`,
-            background: `radial-gradient(120% 140% at 100% 0%, rgba(${ACCENT}, 0.16), transparent 55%), var(--surface)`,
-          }}
+          }
         >
-          <div className="flex flex-wrap items-center gap-2">
-            <Pill accent>
-              <span
-                className="kaspa-dot-pulse h-1.5 w-1.5 rounded-full"
-                style={{ background: `rgb(${ACCENT})` }}
-              />
-              {t("featured.label")}
-            </Pill>
-            <Pill>
-              {t("targetLabel")}: {t("featured.target")}
-            </Pill>
-          </div>
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
-            <div>
-              <h2 className="text-[34px] leading-[1] font-semibold tracking-[-0.03em] md:text-[52px]">
-                {t("featured.title")}
-              </h2>
-              <p className="text-secondary mt-5 text-[16px] leading-[1.7] md:text-[17px]">
-                {t("featured.summary")}
-              </p>
-              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
-                {t("featured.motivation")}
-              </p>
-              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
-                {t("featured.keepsWorking")}
-              </p>
-              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
-                {t("featured.throughput")}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ExternalLink
-                  href={pqaiSources[0].href}
-                  className="btn-primary py-3 text-[15px]"
-                >
-                  {t("featured.read")} <ArrowUpRightIcon size={12} />
-                </ExternalLink>
-                <ExternalLink
-                  href={pqaiSources[1].href}
-                  className="btn-ghost py-3 text-[15px]"
-                >
-                  {pqaiSources[1].label} <ArrowUpRightIcon size={12} />
-                </ExternalLink>
-              </div>
-              <p className="text-tertiary mt-5 text-[13px]">
-                {t("featured.consensusNote")}
-              </p>
-            </div>
-
-            <div>
-              <p className="text-tertiary text-[12px] font-medium tracking-[0.08em] uppercase">
-                {t("featured.includes")}
-              </p>
-              <ol className="mt-4 space-y-3">
-                {pqaiItems.map((item, index) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="group border-subtle flex items-center gap-4 rounded-[20px] border p-4 transition-colors hover:border-[var(--btn-ghost-hover-border)]"
-                      style={{ background: "var(--bg)" }}
-                    >
-                      <span className="text-tertiary w-5 text-[13px] tabular-nums">
-                        0{index + 1}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[17px] font-medium tracking-[-0.01em]">
-                          {t(`items.${item.id}.title`)}
-                        </span>
-                        <span className="mt-1.5 flex flex-wrap items-center gap-2">
-                          <StageMeter
-                            stage={item.stage}
-                            label={t("stageMeterAria", {
-                              stage: t(`stages.${item.stage}.label`),
-                            })}
-                          />
-                          <span className="text-tertiary text-[12px]">
-                            {t(`stages.${item.stage}.label`)}
-                          </span>
-                        </span>
-                      </span>
-                      <span className="text-tertiary group-hover:text-primary transition-transform group-hover:translate-y-0.5">
-                        ↓
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
+          <div className="relative pl-6 md:pl-10">
+            <div className="absolute top-2 bottom-2 left-[4px] w-0.5 bg-[var(--border-subtle)] md:left-[6px]" />
+            <div className="space-y-4">
+              {itemsInStage(stage).map(renderItem)}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Stage sections ── */}
-      {sectionOrder.map((stage) => {
-        const items = itemsInStage(stage);
-        return (
-          <section
-            key={stage}
-            id={stage}
-            className="scroll-mt-24 px-6 py-14 md:px-12 lg:px-20 lg:py-20"
-          >
-            <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-              <div className="h-fit lg:sticky lg:top-32">
-                <StageMeter
-                  stage={stage}
-                  label={t("stageMeterAria", {
-                    stage: t(`stages.${stage}.label`),
-                  })}
-                />
-                <h2 className="mt-4 text-[30px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[38px]">
-                  {t(`stages.${stage}.label`)}
-                </h2>
-                <p className="text-tertiary mt-3 text-[16px] leading-[1.7]">
-                  {t(`stages.${stage}.description`)}
-                </p>
-                <p className="text-tertiary mt-2 text-[13px]">
-                  {t("itemCount", { count: items.length })}
-                </p>
-              </div>
-              <div className="mt-8 space-y-4 lg:mt-0">
-                {items.map(renderItem)}
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* ── Follow along ── */}
-      <section className="px-6 pt-10 pb-24 md:px-12 lg:px-20 lg:pb-32">
-        <div
-          className="border-subtle mx-auto max-w-6xl rounded-[32px] border p-6 md:p-10"
-          style={{ background: "var(--surface)" }}
-        >
-          <p className="text-tertiary text-[13px] font-medium tracking-[0.08em] uppercase">
-            {t("follow.label")}
-          </p>
-          <h2 className="mt-3 text-[30px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[38px]">
-            {t("follow.title")}
-          </h2>
-          <p className="text-tertiary mt-3 text-[16px] leading-[1.7]">
-            {t("follow.description")}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {followLinks.map((link) => (
-              <ExternalLink
-                key={link.id}
-                href={link.href}
-                className="btn-ghost max-w-full py-2.5 text-center text-[14px] whitespace-normal"
-              >
-                {t(`follow.links.${link.id}`)} <ArrowUpRightIcon size={11} />
-              </ExternalLink>
-            ))}
-          </div>
-          <p className="text-tertiary mt-8 text-[14px]">
-            {t.rich("follow.correction", {
-              link: (chunks) => (
-                <ExternalLink
-                  href={SITE_REPO_URL}
-                  className="text-secondary hover:text-primary underline underline-offset-4"
-                >
-                  {chunks}
-                </ExternalLink>
-              ),
-            })}
-          </p>
-        </div>
-      </section>
+        </SectionShell>
+      ))}
     </>
   );
 }

@@ -251,16 +251,6 @@ export const pqaiSources: readonly RoadmapSource[] = [
   TESTNET_SIGNATURES,
 ];
 
-export const followLinks = [
-  { id: "telegram", href: "https://t.me/kasparnd" },
-  { id: "research", href: "https://research.kas.pa/" },
-  { id: "kips", href: "https://github.com/kaspanet/kips" },
-  { id: "kccs", href: "https://github.com/kaspanet/kccs" },
-  { id: "releases", href: "https://github.com/kaspanet/rusty-kaspa/releases" },
-] as const;
-
-export const SITE_REPO_URL = "https://github.com/kaspamedia/kaspa-org";
-
 export function itemsInStage(stage: RoadmapStage): RoadmapItem[] {
   return roadmapItems.filter((item) => item.stage === stage);
 }

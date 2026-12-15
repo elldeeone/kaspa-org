@@ -7,10 +7,8 @@
     "imageAlt": "Kaspa — Descentralização em tempo real"
   },
   "hero": {
-    "label": "Next",
     "heading": "What's next for Kaspa",
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1. Kaspa contributors are now working on hash-based signatures, faster confirmations and applications that can interact in a single transaction.",
-    "policy": "Each stage reflects the work described in the sources below. Developers' targets can change.",
     "checked": "Sources checked {date}"
   },
   "stages": {
@@ -31,8 +29,6 @@
       "description": "Mainnet upgrades, software releases and final standards"
     }
   },
-  "stageMeterAria": "Stage: {stage}",
-  "itemCount": "{count, plural, one {# item} other {# items}}",
   "targetLabel": "Ori Newman's target",
   "partOf": "Proposed for PQAI",
   "sourcesLabel": "Sources",
@@ -43,7 +39,6 @@
     "summary": "Ori Newman and other Kaspa contributors propose adding hash-based signatures for payments. Nodes would also switch from MuHash to QuHash to check the set of unspent coins.",
     "keepsWorking": "The findings did not break Schnorr or ECDSA. Existing addresses would keep working after the fork.",
     "throughput": "The trade-off is larger transactions. A Schnorr payment with one input and two outputs takes about 300 bytes. Newman estimates 1–2 kB for an optimized WOTS+C payment using native opcodes, with throughput of 800–1,800 transactions per second.",
-    "includes": "Proposed changes",
     "read": "Read Ori Newman's roadmap",
     "consensusNote": "Changes to Kaspa's consensus rules require community discussion and adoption.",
     "motivation": "Schnorr, ECDSA and MuHash all rely on the difficulty of computing discrete logarithms. The aim is to rely on hashes alone. Advances in AI-assisted cryptanalysis have made the contributors less confident that today's signatures will hold up for decades against classical computers."
@@ -115,18 +110,5 @@
       "summary": "The Rust rewrite made the higher block rate possible on mainnet. Crescendo also changed how Kaspa accounts for storage, let scripts inspect transaction details and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
-  },
-  "follow": {
-    "label": "Primary sources",
-    "title": "Follow the work",
-    "description": "Read the research, join the discussion or check what shipped in the latest node release.",
-    "links": {
-      "telegram": "Kaspa Core R&D on Telegram",
-      "research": "Kaspa Research forum",
-      "kips": "Kaspa Improvement Proposals",
-      "kccs": "Kaspa Calls for Conventions",
-      "releases": "Rusty Kaspa releases"
-    },
-    "correction": "See something out of date? <link>Suggest a correction on GitHub</link>."
   }
 }

@@ -423,47 +423,6 @@ body {
   }
 }
 
-/* ── /next roadmap ── */
-.next-meter-active {
-  animation: nextMeterPulse 2.4s ease-in-out infinite;
-}
-
-@keyframes nextMeterPulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .next-reveal {
-    animation: nextReveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
-}
-
-@keyframes nextReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .next-meter-active,
-  .next-reveal {
-    animation: none;
-  }
-}
-
 /* ── Continuous site (one document, all pages) ── */
 /* Pages stream in above the reader after first paint; DeferredStackPage
    corrects the scroll position itself, so the browser's scroll anchoring
@@ -474,7 +433,8 @@ html[data-active-page] body {
 }
 /* Each page's floating section nav only shows while that page is in view. */
 html:not([data-active-page="hodl"]) #page-hodl .page-sections-scope,
-html:not([data-active-page="build"]) #page-build .page-sections-scope {
+html:not([data-active-page="build"]) #page-build .page-sections-scope,
+html:not([data-active-page="next"]) #page-next .page-sections-scope {
   display: none;
 }
 
