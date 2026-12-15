@@ -60,6 +60,25 @@ export const routeManifest = defineRouteManifest({
 });
 
 export type RouteId = Extract<keyof typeof routeManifest, string>;
+
+/**
+ * Routes rendered together as one continuous document, in menu order. Each of
+ * these routes serves the whole stack and opens at its own page.
+ */
+export const continuousSiteRouteIds = [
+  "home",
+  "lore",
+  "hodl",
+  "build",
+  "next",
+] as const satisfies readonly RouteId[];
+
+export function isContinuousSiteRoute(routeId: RouteId | null): boolean {
+  return (
+    routeId !== null &&
+    (continuousSiteRouteIds as readonly RouteId[]).includes(routeId)
+  );
+}
 export const routeIds = Object.freeze(Object.keys(routeManifest) as RouteId[]);
 
 export const stablePathnames = routeIds.map(

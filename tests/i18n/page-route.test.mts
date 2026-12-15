@@ -13,6 +13,7 @@ test("the route manifest drives next-intl pathnames", () => {
     "/build": "/build",
     "/assets": "/assets",
     "/hodl": "/hodl",
+    "/next": "/next",
   });
   assert.deepEqual(routing.pathnames, stablePathnameMap);
 });

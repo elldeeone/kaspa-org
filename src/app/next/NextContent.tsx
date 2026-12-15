@@ -82,7 +82,7 @@ function SourceLinks({
 }): React.JSX.Element {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-      <span className="text-muted tracking-[0.06em] uppercase">{label}</span>
+      <span className="text-tertiary tracking-[0.06em] uppercase">{label}</span>
       {sources.map((source) => (
         <ExternalLink
           key={source.href}
@@ -130,7 +130,7 @@ export default async function NextContent({
             stage={item.stage}
             label={t("stageMeterAria", { stage: stageLabel })}
           />
-          <span className="text-muted ml-1 text-[12px] font-medium tracking-[0.06em] uppercase">
+          <span className="text-tertiary ml-1 text-[12px] font-medium tracking-[0.06em] uppercase">
             {stageLabel}
           </span>
           {item.pqai ? <Pill accent>{t("partOf")}</Pill> : null}
@@ -145,12 +145,12 @@ export default async function NextContent({
 
         {item.hasTarget ? (
           <p className="mt-4 text-[14px]">
-            <span className="text-muted">{t("targetLabel")}: </span>
+            <span className="text-tertiary">{t("targetLabel")}: </span>
             <span className="text-primary font-medium">
               {t(`${key}.target` as never)}
             </span>
             {item.targetBy ? (
-              <span className="text-muted">
+              <span className="text-tertiary">
                 {" "}
                 · {t("targetBy", { name: item.targetBy })}
               </span>
@@ -160,11 +160,11 @@ export default async function NextContent({
 
         {item.pqai ? (
           <p className="mt-4 text-[14px]">
-            <span className="text-muted">{t("targetLabel")}: </span>
+            <span className="text-tertiary">{t("targetLabel")}: </span>
             <span className="text-primary font-medium">
               {t("featured.target")}
             </span>
-            <span className="text-muted">
+            <span className="text-tertiary">
               {" "}
               · {t("targetBy", { name: "Ori Newman" })}
             </span>
@@ -199,7 +199,7 @@ export default async function NextContent({
       {/* ── Hero ── */}
       <section className="px-6 pt-28 pb-12 md:px-12 lg:px-20 lg:pt-40">
         <div className="mx-auto max-w-6xl">
-          <p className="text-muted text-[13px] font-medium tracking-[0.08em] uppercase">
+          <p className="text-tertiary text-[13px] font-medium tracking-[0.08em] uppercase">
             {t("hero.label")}
           </p>
           <h1 className="mt-3 text-[clamp(2.4rem,7vw,5.5rem)] leading-[0.95] font-bold tracking-[-0.04em]">
@@ -211,7 +211,7 @@ export default async function NextContent({
           <p className="text-tertiary mt-4 max-w-2xl text-[15px] leading-[1.7]">
             {t("hero.policy")}
           </p>
-          <p className="text-muted mt-5 inline-flex items-center gap-2.5 text-[13px]">
+          <p className="text-tertiary mt-5 inline-flex items-center gap-2.5 text-[13px]">
             <span
               className="kaspa-dot-pulse h-2 w-2 rounded-full"
               style={{ background: `rgb(${ACCENT})` }}
@@ -234,7 +234,7 @@ export default async function NextContent({
                   style={{ background: "var(--surface)" }}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-muted text-[12px] font-medium tabular-nums">
+                    <span className="text-tertiary text-[12px] font-medium tabular-nums">
                       0{index + 1}
                     </span>
                     <StageMeter
@@ -313,13 +313,13 @@ export default async function NextContent({
                   {pqaiSources[1].label} <ArrowUpRightIcon size={12} />
                 </ExternalLink>
               </div>
-              <p className="text-muted mt-5 text-[13px]">
+              <p className="text-tertiary mt-5 text-[13px]">
                 {t("featured.consensusNote")}
               </p>
             </div>
 
             <div>
-              <p className="text-muted text-[12px] font-medium tracking-[0.08em] uppercase">
+              <p className="text-tertiary text-[12px] font-medium tracking-[0.08em] uppercase">
                 {t("featured.includes")}
               </p>
               <ol className="mt-4 space-y-3">
@@ -330,7 +330,7 @@ export default async function NextContent({
                       className="group border-subtle flex items-center gap-4 rounded-[20px] border p-4 transition-colors hover:border-[var(--btn-ghost-hover-border)]"
                       style={{ background: "var(--bg)" }}
                     >
-                      <span className="text-muted w-5 text-[13px] tabular-nums">
+                      <span className="text-tertiary w-5 text-[13px] tabular-nums">
                         0{index + 1}
                       </span>
                       <span className="flex-1">
@@ -344,12 +344,12 @@ export default async function NextContent({
                               stage: t(`stages.${item.stage}.label`),
                             })}
                           />
-                          <span className="text-muted text-[12px]">
+                          <span className="text-tertiary text-[12px]">
                             {t(`stages.${item.stage}.label`)}
                           </span>
                         </span>
                       </span>
-                      <span className="text-muted group-hover:text-primary transition-transform group-hover:translate-y-0.5">
+                      <span className="text-tertiary group-hover:text-primary transition-transform group-hover:translate-y-0.5">
                         ↓
                       </span>
                     </a>
@@ -384,7 +384,7 @@ export default async function NextContent({
                 <p className="text-tertiary mt-3 text-[16px] leading-[1.7]">
                   {t(`stages.${stage}.description`)}
                 </p>
-                <p className="text-muted mt-2 text-[13px]">
+                <p className="text-tertiary mt-2 text-[13px]">
                   {t("itemCount", { count: items.length })}
                 </p>
               </div>
@@ -402,7 +402,7 @@ export default async function NextContent({
           className="border-subtle mx-auto max-w-6xl rounded-[32px] border p-6 md:p-10"
           style={{ background: "var(--surface)" }}
         >
-          <p className="text-muted text-[13px] font-medium tracking-[0.08em] uppercase">
+          <p className="text-tertiary text-[13px] font-medium tracking-[0.08em] uppercase">
             {t("follow.label")}
           </p>
           <h2 className="mt-3 text-[30px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[38px]">
@@ -422,7 +422,7 @@ export default async function NextContent({
               </ExternalLink>
             ))}
           </div>
-          <p className="text-muted mt-8 text-[14px]">
+          <p className="text-tertiary mt-8 text-[14px]">
             {t.rich("follow.correction", {
               link: (chunks) => (
                 <ExternalLink

@@ -3,23 +3,40 @@
 import { useEffect } from "react";
 
 import type { StackPageId } from "./stack";
+import {
+  isScrollLocked,
+  loadDeferredPages,
+  noteStackScroll,
+} from "./stackLoader";
 
 // The page whose box crosses this line (as a fraction of viewport height)
 // counts as the one being read.
 const READING_LINE = 0.35;
 // How long a menu-initiated smooth scroll may take before URL syncing resumes.
 const PROGRAMMATIC_SCROLL_MAX_MS = 1600;
+// Start streaming in a page once its placeholder is this many viewports away.
+const URGENT_LOAD_VIEWPORTS = 1.5;
+const SAVE_OFFSET_DELAY_MS = 250;
+
+declare global {
+  interface Window {
+    __kaspaStackOpened?: boolean;
+  }
+}
 
 /**
  * Keeps the continuous site in step with the URL:
  * - as the reader scrolls, the address bar and title follow the page in view;
  * - menu and logo links to a stacked page smooth-scroll instead of navigating;
- * - back/forward scroll to the page for that URL.
+ * - back/forward scroll to the page for that URL;
+ * - the other pages stream in after first paint (see stackLoader).
  */
 export default function SiteStackController({
   initialPage,
+  locale,
 }: {
   initialPage: StackPageId;
+  locale: string;
 }): null {
   useEffect(() => {
     const root = document.documentElement;
@@ -36,8 +53,28 @@ export default function SiteStackController({
     let current: string = initialPage;
     let frame = 0;
     let programmaticUntil = 0;
+    let saveTimer = 0;
+    let idleHandle = 0;
 
     root.dataset.activePage = initialPage;
+
+    const loadRest = (urgent: boolean): Promise<void> =>
+      loadDeferredPages(locale, initialPage, urgent);
+
+    // The inline script opens a full page load at the right page. After a
+    // client-side navigation into the stack (e.g. from /assets) it never ran.
+    if (window.__kaspaStackOpened) {
+      window.__kaspaStackOpened = false;
+    } else {
+      const hashTarget = window.location.hash
+        ? document.getElementById(
+            decodeURIComponent(window.location.hash.slice(1)),
+          )
+        : null;
+      (
+        hashTarget ?? document.getElementById(`page-${initialPage}`)
+      )?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
 
     const pageInView = (): HTMLElement | undefined => {
       const line = window.innerHeight * READING_LINE;
@@ -64,8 +101,33 @@ export default function SiteStackController({
       current = id;
     };
 
+    const saveOffset = (): void => {
+      if (isScrollLocked()) return;
+      const page = document.getElementById(`page-${current}`);
+      if (!page) return;
+      const stackOffset = Math.round(-page.getBoundingClientRect().top);
+      window.history.replaceState(
+        { ...(window.history.state ?? {}), stackOffset },
+        "",
+      );
+    };
+
+    const placeholderNearby = (): boolean => {
+      const reach = window.innerHeight * URGENT_LOAD_VIEWPORTS;
+      return Array.from(
+        document.querySelectorAll("[data-stack-placeholder]"),
+      ).some((placeholder) => {
+        const rect = placeholder.getBoundingClientRect();
+        return rect.top < window.innerHeight + reach && rect.bottom > -reach;
+      });
+    };
+
     const sync = (): void => {
       frame = 0;
+      // Sheets and overlays pin the body (useBodyScrollLock), which makes the
+      // page geometry meaningless until they close.
+      if (isScrollLocked()) return;
+      loadRest(placeholderNearby()).catch(() => {});
       if (performance.now() < programmaticUntil) return;
       const page = pageInView();
       if (!page || page.dataset.stackPage === current) return;
@@ -73,7 +135,10 @@ export default function SiteStackController({
     };
 
     const onScroll = (): void => {
+      noteStackScroll();
       if (!frame) frame = window.requestAnimationFrame(sync);
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(saveOffset, SAVE_OFFSET_DELAY_MS);
     };
 
     const onScrollEnd = (): void => {
@@ -81,12 +146,38 @@ export default function SiteStackController({
       onScroll();
     };
 
-    const scrollToTarget = (target: HTMLElement): void => {
+    // Hash targets may live in a page that hasn't streamed in yet, so look
+    // them up only once everything is in place. If loading fails, fall back
+    // to a normal page load.
+    const scrollToUrl = (
+      page: HTMLElement,
+      url: URL,
+      restoreOffset?: number,
+    ): void => {
       programmaticUntil = performance.now() + PROGRAMMATIC_SCROLL_MAX_MS;
-      target.scrollIntoView({
-        behavior: reducedMotion ? "instant" : "smooth",
-        block: "start",
-      });
+      loadRest(true).then(
+        () => {
+          const hashTarget = url.hash
+            ? document.getElementById(decodeURIComponent(url.hash.slice(1)))
+            : null;
+          programmaticUntil = performance.now() + PROGRAMMATIC_SCROLL_MAX_MS;
+          if (restoreOffset !== undefined) {
+            window.scrollTo({
+              top:
+                page.getBoundingClientRect().top +
+                window.scrollY +
+                restoreOffset,
+              behavior: reducedMotion ? "instant" : "smooth",
+            });
+            return;
+          }
+          (hashTarget ?? page).scrollIntoView({
+            behavior: reducedMotion ? "instant" : "smooth",
+            block: "start",
+          });
+        },
+        () => window.location.assign(url.href),
+      );
     };
 
     const onClick = (event: MouseEvent): void => {
@@ -114,10 +205,6 @@ export default function SiteStackController({
       // Let the link's own onClick run (e.g. closing the mobile menu); Next's
       // Link skips navigation for default-prevented clicks.
       event.preventDefault();
-      const hashTarget = url.hash
-        ? document.getElementById(decodeURIComponent(url.hash.slice(1)))
-        : null;
-      const target = hashTarget ?? page;
       const nextUrl = `${url.pathname}${url.search}${url.hash}`;
       if (
         nextUrl !== `${location.pathname}${location.search}${location.hash}`
@@ -125,20 +212,34 @@ export default function SiteStackController({
         window.history.pushState(null, "", nextUrl);
       }
       activate(page, null);
-      scrollToTarget(target);
+      scrollToUrl(page, url);
     };
 
     const onPopState = (): void => {
       const page = byPath.get(window.location.pathname);
       if (!page) return;
-      const hashTarget = window.location.hash
-        ? document.getElementById(
-            decodeURIComponent(window.location.hash.slice(1)),
-          )
-        : null;
       activate(page, null);
-      scrollToTarget(hashTarget ?? page);
+      const saved: unknown = window.history.state?.stackOffset;
+      scrollToUrl(
+        page,
+        new URL(window.location.href),
+        typeof saved === "number" ? saved : undefined,
+      );
     };
+
+    // Stream the rest of the site in once the first page has settled.
+    const hasIdleCallback = "requestIdleCallback" in globalThis;
+    const startIdleLoad = (): void => {
+      const run = (): void => {
+        loadRest(false).catch(() => {});
+      };
+      // Safari has no requestIdleCallback.
+      idleHandle = hasIdleCallback
+        ? window.requestIdleCallback(run, { timeout: 2000 })
+        : window.setTimeout(run, 1200);
+    };
+    if (document.readyState === "complete") startIdleLoad();
+    else window.addEventListener("load", startIdleLoad, { once: true });
 
     window.addEventListener("click", onClick, true);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -151,9 +252,13 @@ export default function SiteStackController({
       window.removeEventListener("scrollend", onScrollEnd);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("load", startIdleLoad);
       if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(saveTimer);
+      if (hasIdleCallback) window.cancelIdleCallback(idleHandle);
+      else window.clearTimeout(idleHandle);
     };
-  }, [initialPage]);
+  }, [initialPage, locale]);
 
   return null;
 }

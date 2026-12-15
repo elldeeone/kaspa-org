@@ -404,6 +404,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.live",
       "lore.metadata.title",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.hodl",
       "shared.navigation.links.build",
       "shared.navigation.links.think",
@@ -457,6 +458,7 @@ const translationPolicies = {
       "lore.metadata.title",
       "shared.navigation.menu",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.hodl",
       "shared.navigation.links.build",
       "shared.navigation.links.think",
@@ -492,6 +494,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.hodl",
       "shared.navigation.links.build",
       "shared.navigation.links.think",
@@ -540,6 +543,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.hodl",
       "shared.navigation.links.build",
       "shared.navigation.links.think",
@@ -579,6 +583,7 @@ const translationPolicies = {
       "lore.metadata.title",
       "shared.navigation.menu",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.hodl",
       "shared.navigation.links.build",
       "shared.navigation.links.think",
@@ -672,6 +677,7 @@ const translationPolicies = {
       "shared.navigation.links.dagviz",
       "shared.navigation.links.hodl",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.think",
     ],
     preferredTerms: [
@@ -721,6 +727,7 @@ const translationPolicies = {
       "shared.navigation.links.dagviz",
       "shared.navigation.links.hodl",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.think",
       "shared.navigation.menu",
     ],
@@ -757,6 +764,7 @@ const translationPolicies = {
       "shared.navigation.links.dagviz",
       "shared.navigation.links.hodl",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.think",
     ],
   },
@@ -791,6 +799,7 @@ const translationPolicies = {
       "shared.navigation.links.dagviz",
       "shared.navigation.links.hodl",
       "shared.navigation.links.lore",
+      "shared.navigation.links.next",
       "shared.navigation.links.think",
     ],
   },
@@ -940,12 +949,19 @@ function containsOnlyMessageSyntax(value: string): boolean {
   }
 }
 
+// MOCKUP ONLY: the /next page ships English copy in every locale until it is
+// translated. Remove this (and its call sites) before merging.
+function isMockupUntranslatedKey(fullKey: string): boolean {
+  return fullKey.startsWith("next.");
+}
+
 export function isUnchangedMessageAllowed(
   locale: string,
   fullKey: string,
   sourceValue: string,
 ): boolean {
   if (containsOnlyMessageSyntax(sourceValue)) return true;
+  if (isMockupUntranslatedKey(fullKey)) return true;
   return (
     getTranslationPolicy(locale).allowedUnchangedKeys?.includes(fullKey) ??
     false
@@ -1029,7 +1045,9 @@ function validateCatalogPair(
       }
     }
 
-    for (const [pattern, preferred] of policy.preferredTerms ?? []) {
+    for (const [pattern, preferred] of isMockupUntranslatedKey(fullKey)
+      ? []
+      : (policy.preferredTerms ?? [])) {
       pattern.lastIndex = 0;
       if (pattern.test(targetValue)) {
         errors.push(

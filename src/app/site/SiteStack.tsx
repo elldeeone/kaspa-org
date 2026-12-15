@@ -1,32 +1,46 @@
-import { NextIntlClientProvider } from "next-intl";
-
-import { HomeContent, HomeFixedLayer } from "@/app/HomePage";
-import BuildPage from "@/app/build/BuildPage";
+import { HomeFixedLayer } from "@/app/HomePage";
 import Footer from "@/app/components/Footer";
 import LocalizedAiLauncherEntry from "@/app/components/LocalizedAiLauncherEntry";
 import Nav from "@/app/components/Nav";
 import { DagPlaybackProvider } from "@/app/components/DagPlayback";
-import HodlPage from "@/app/hodl/HodlPage";
-import LoreArticle from "@/app/lore/LoreArticle";
-import { getContributors } from "@/app/lore/contributors";
-import NextContent from "@/app/next/NextContent";
 import type { Locale } from "@/i18n/locale-registry";
 import { routeManifest } from "@/i18n/manifest";
-import {
-  getBuildClientMessages,
-  getHodlClientMessages,
-  getRouteMessages,
-} from "@/i18n/messages";
+import { getRouteMessages } from "@/i18n/messages";
 import { localizePathname } from "@/i18n/pathname";
 import { isAiAvailable } from "@/i18n/site-capabilities";
-import { getLocalizedWallets } from "@/i18n/wallets";
 
+import DeferredStackPage from "./DeferredStackPage";
 import SiteStackController from "./SiteStackController";
+import { renderStackPageContent } from "./pageContent";
 import { stackPageIds, type StackPageId } from "./stack";
 
 /**
- * The whole site as one continuous document. Every menu page is rendered in
- * place, in menu order, so readers can scroll straight through. Each route
+ * Runs before first paint. A fresh visit to /hodl (or /build#developments)
+ * opens at that page. Reloads and back/forward return to the reader's offset
+ * within the page (saved in history.state by the controller); the browser's
+ * own restoration can't, because the other pages aren't in the HTML yet.
+ */
+function openAtPageScript(initialPage: StackPageId): string {
+  const pageId = JSON.stringify(`page-${initialPage}`);
+  const page = JSON.stringify(initialPage);
+  return `(function(){try{
+document.documentElement.dataset.activePage=${page};
+window.__kaspaStackOpened=true;
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+var p=document.getElementById(${pageId});
+var nav=performance.getEntriesByType("navigation")[0];
+var restoring=nav&&(nav.type==="reload"||nav.type==="back_forward");
+var off=restoring&&history.state&&typeof history.state.stackOffset==="number"?history.state.stackOffset:null;
+if(off!==null){window.scrollTo({top:p.getBoundingClientRect().top+window.scrollY+off,behavior:"instant"});return;}
+var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+if(!h&&${page}==="home")return;
+(h||p).scrollIntoView({block:"start",behavior:"instant"});
+}catch(e){}})();`;
+}
+
+/**
+ * The whole site as one continuous document: every menu page in menu order,
+ * so readers can scroll straight through. Each route
  * (/, /lore, /hodl, /build, /next) renders this same stack and opens at its
  * own page; the controller keeps the URL and title in step while scrolling
  * and turns menu clicks into smooth scrolls.
@@ -39,7 +53,6 @@ export default async function SiteStack({
   initialPage: StackPageId;
 }): Promise<React.JSX.Element> {
   const aiAvailable = isAiAvailable(initialPage, locale);
-  const { shown, total } = await getContributors();
 
   const pages = stackPageIds.map((id) => {
     const pathname =
@@ -49,36 +62,9 @@ export default async function SiteStack({
     return { id, pathname, title };
   });
 
-  const content: Record<StackPageId, React.ReactNode> = {
-    home: <HomeContent locale={locale} />,
-    lore: (
-      <LoreArticle
-        contributors={shown}
-        locale={locale}
-        totalContributors={total}
-      />
-    ),
-    hodl: (
-      <NextIntlClientProvider
-        locale={locale}
-        messages={getHodlClientMessages(locale)}
-      >
-        <HodlPage
-          aiAvailable={isAiAvailable("hodl", locale)}
-          wallets={getLocalizedWallets(locale)}
-        />
-      </NextIntlClientProvider>
-    ),
-    build: (
-      <NextIntlClientProvider
-        locale={locale}
-        messages={getBuildClientMessages(locale)}
-      >
-        <BuildPage aiAvailable={isAiAvailable("build", locale)} />
-      </NextIntlClientProvider>
-    ),
-    next: <NextContent locale={locale} />,
-  };
+  // Only this URL's page is in the HTML; the rest load right after first
+  // paint (or as soon as the reader heads for them).
+  const initialContent = await renderStackPageContent(initialPage, locale);
 
   return (
     <DagPlaybackProvider>
@@ -96,7 +82,15 @@ export default async function SiteStack({
               data-stack-title={page.title}
               className="stack-page"
             >
-              {content[page.id]}
+              {page.id === initialPage ? (
+                initialContent
+              ) : (
+                <DeferredStackPage
+                  id={page.id}
+                  initialPage={initialPage}
+                  locale={locale}
+                />
+              )}
             </div>
           ))}
         </main>
@@ -109,10 +103,10 @@ export default async function SiteStack({
           /hodl doesn't flash the home page first. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{var h=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));var t=h||document.getElementById(${JSON.stringify(`page-${initialPage}`)});document.documentElement.dataset.activePage=${JSON.stringify(initialPage)};if(${JSON.stringify(initialPage !== "home")}||h){history.scrollRestoration="manual";t.scrollIntoView({block:"start",behavior:"instant"});}}catch(e){}})();`,
+          __html: openAtPageScript(initialPage),
         }}
       />
-      <SiteStackController initialPage={initialPage} />
+      <SiteStackController initialPage={initialPage} locale={locale} />
     </DagPlaybackProvider>
   );
 }

@@ -1,6 +1,7 @@
 import ExternalLink from "../components/ExternalLink";
 
-const ARTICLE_LINK_CLASS_NAME = "text-[#1f5b91] underline underline-offset-2";
+const ARTICLE_LINK_CLASS_NAME =
+  "text-[#1f5b91] underline dark:text-[#7cb4e8] underline-offset-2";
 
 type LoreLinkProps = {
   children: React.ReactNode;

@@ -77,7 +77,7 @@ The original Golang node was rewritten from scratch in Rust. The rewrite was bac
 
 That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks per second on mainnet without it. Crescendo is where the thesis became live. [Crescendo reference](https://medium.com/@michaelsuttonil/unveiling-the-crescendo-hard-fork-roadmap-10bps-and-more-6072329e177f) · [Release notes](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0)
 
-[View Rusty Kaspa contributors on GitHub+31 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
+[View Rusty Kaspa contributors on GitHub+33 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
 
 * * *
 
@@ -123,7 +123,7 @@ Everything you need to start building on Kaspa. Mainnet programmability, WASM SD
 
 On this page
 
-[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#help)
+[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#build-help)
 
 Build
 
@@ -135,7 +135,7 @@ Current
 
 Overview and the fastest way into the stack.
 
-](https://kaspa.org/build#start)[
+](https://kaspa.org/build#build-start)[
 
 Try live
 
@@ -177,7 +177,7 @@ Help
 
 Docs and community channels when you get stuck.
 
-](https://kaspa.org/build#help)
+](https://kaspa.org/build#build-help)
 
 [Rusty Kaspa v2.1.0View release→](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)
 
@@ -790,6 +790,223 @@ Track a transaction
 Explorer
 
 ](https://explorer.kaspa.org/)
+
+---
+
+# NEXT | Kaspa
+
+Source: https://kaspa.org/next
+
+What core developers are researching, planning, building and shipping for Kaspa, sourced from their own posts and repositories.
+
+Next
+
+# What's next for Kaspa
+
+Work in research, planning, development and live on mainnet, taken from the core developers' own posts and repositories. Every item links to its source.
+
+No deadlines. A date only appears when a core developer has stated a target, and targets can move.
+
+Checked against sources on December 16, 2026
+
+Up nextTarget: End of January 2027
+
+## The PQAI hard fork
+
+Core developers are working to move Kaspa entirely to hash-based cryptography. After AI-assisted cryptanalysis found weaknesses in widely used cryptography, they are less confident that Schnorr and ECDSA will stay secure against classical attacks for decades. The fork proposes native hash-based signatures and a hash-based UTXO commitment.
+
+-   ✓Existing Schnorr and ECDSA addresses keep working after the fork.
+-   ✓Hash-based transactions are larger (about 1–2 kB against about 300 bytes today), and Kaspa should still process 800–1,800 transactions per second.
+
+[Read Ori Newman's roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) [pq-activation branch (testnet 14)](https://github.com/kaspanet/rusty-kaspa/tree/pq-activation)
+
+Consensus changes are subject to community discussion and adoption.
+
+In the proposed fork
+
+1.  [01Hash-based signaturesDevelopment↓](https://kaspa.org/next#pqSignatures)
+2.  [02STARK verification opcodesDevelopment↓](https://kaspa.org/next#starkOpcodes)
+3.  [03QuHash UTXO commitmentPlanning↓](https://kaspa.org/next#quhash)
+
+## Development
+
+Code in progress, branches and testnets
+
+5 items
+
+DevelopmentPart of the PQAI hard fork
+
+### Hash-based signatures
+
+Native SPHINCS+ (SLH-DSA) and WOTS+C verification, so coins can be secured without elliptic-curve assumptions. An OpSphincsPlus opcode is running on testnet 14.
+
+Target: End of January 2027 · stated by Ori Newman
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)[rusty-kaspa #1199 (testnet 14)](https://github.com/kaspanet/rusty-kaspa/pull/1199)
+
+DevelopmentPart of the PQAI hard fork
+
+### STARK verification opcodes
+
+BLAKE2s hashing, finite-field arithmetic (including M31) and OpHashChain, so covenants can verify STARK proofs from Stwo, the prover Starknet uses. Proposed as draft opcodes.
+
+Target: End of January 2027 · stated by Ori Newman
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)[rusty-kaspa #1195](https://github.com/kaspanet/rusty-kaspa/pull/1195)
+
+Development
+
+### Kaspa Account Abstraction
+
+Accounts whose signing key rotates without changing the receiving address. With existing covenant rules it supports WOTS+C one-time signatures, so funds can move to hash-based signatures before the fork. Experimental code.
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)[KAA on GitHub](https://github.com/hmoog/kaa)
+
+Development
+
+### DAGKnight consensus
+
+A parameterless consensus protocol that adapts to the network's actual latency and tolerates up to 49% adversarial hashrate. Block times of 40–25 milliseconds are targeted for the DAGKnight hard fork, with benchmarks pending. Under active development on its own branch.
+
+Target: No date
+
+Sources[KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md)[dagknight branch](https://github.com/kaspanet/rusty-kaspa/tree/dagknight)[Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+Development
+
+### vProgs
+
+Verifiable programs: composable apps that share state, are proven with zero-knowledge proofs and settle on Kaspa. The first version builds on Toccata's opcodes, and a later hard fork is planned to enshrine vProgs in L1. The framework is a prototype.
+
+Target: No date
+
+Sources[vprogs on GitHub](https://github.com/kaspanet/vprogs)[Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+## Planning
+
+Designed and assigned, code not yet public
+
+2 items
+
+PlanningPart of the PQAI hard fork
+
+### QuHash UTXO commitment
+
+Replaces MuHash with a hash-only, queue-based commitment to the UTXO set. The commitment is a single hash, and each insertion or deletion takes constant time. The paper is published and Michael Sutton is implementing it.
+
+Target: End of January 2027 · stated by Ori Newman
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)[QuHash paper](https://arxiv.org/abs/2612.16808)
+
+Planning
+
+### Post-quantum hardware wallets
+
+Native SPHINCS+ or WOTS+C where a device supports it. Elsewhere, Account Abstraction keeps each Schnorr or ECDSA public key behind a hash until spent and rotates it with every payment.
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
+
+## Research
+
+Ideas, papers and open questions
+
+3 items
+
+Research
+
+### 100 blocks per second
+
+10-millisecond blocks would likely need changes to how miners reference DAG tips, along with further node performance work.
+
+Target: 2027 hard fork · stated by Yonatan Sompolinsky
+
+Sources[Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+Research
+
+### Progress during netsplits
+
+DAGKnight keeps confirmed transactions safe during a network split, but cannot confirm new ones until the split heals. The research aims for practical progress through on-chain payment channels and hashrate-adaptive finality windows.
+
+Target: Toward the 2027 hard fork · stated by Yonatan Sompolinsky
+
+Sources[Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+Research
+
+### Migrating Schnorr and ECDSA coins
+
+Whether, when and on what terms to phase out elliptic-curve signatures needs broad community consensus, especially for coins that haven't moved. Signature lifting could let a holder migrate by proving knowledge of their wallet seed.
+
+Sources[Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)[Signature lifting paper](https://arxiv.org/abs/2303.06754)
+
+## Live
+
+Running on mainnet today
+
+5 items
+
+Live
+
+### Toccata: programmability on L1
+
+Covenants (KIP-17), covenant IDs (KIP-20), zero-knowledge verification (KIP-16) and partitioned sequencing commitments for based apps (KIP-21). Activated at DAA score 474,165,565.
+
+June 30, 2026
+
+Update, Dec 11, 2026: core developers deprecated the Groth16 opcode (OpZkPrecompile) for new applications because of security concerns about the BN254 curve, and removed the SDK's proof-building tools.
+
+Sources[Rusty Kaspa v2.0.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.0.0)[rusty-kaspa #1196](https://github.com/kaspanet/rusty-kaspa/pull/1196)
+
+Live
+
+### SilverScript
+
+A high-level language for writing covenants that compiles to Kaspa Script. v1.0.2 is the current release.
+
+v1.0.0, September 9, 2026
+
+Sources[SilverScript releases](https://github.com/kaspanet/silverscript/releases)
+
+Live
+
+### KCC-20 fungible tokens
+
+A finalized convention for issuing fungible tokens as covenants. KCCs are ecosystem standards, not consensus rules.
+
+Final
+
+Sources[KCC-20](https://github.com/kaspanet/kccs/blob/master/kcc-0020.md)
+
+Live
+
+### Rusty Kaspa v2.1.0
+
+Faster, more robust node sync and hardened P2P and stratum handling.
+
+September 22, 2026
+
+Sources[Rusty Kaspa v2.1.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)
+
+Live
+
+### Crescendo: 10 blocks per second
+
+Took mainnet from 1 to 10 blocks per second (KIP-14), together with storage mass, new transaction opcodes and sequencing commitments.
+
+May 5, 2025
+
+Sources[KIP-14](https://github.com/kaspanet/kips/blob/master/kip-0014.md)
+
+Follow along
+
+## Watch the work happen
+
+Roadmaps go stale. These are where the work actually happens.
+
+[Core R&D Telegram](https://t.me/kasparnd) [Kaspa Research forum](https://research.kas.pa/) [KIPs](https://github.com/kaspanet/kips) [KCCs](https://github.com/kaspanet/kccs) [Rusty Kaspa releases](https://github.com/kaspanet/rusty-kaspa/releases)
+
+Something out of date? [Open a pull request](https://github.com/kaspamedia/kaspa-org).
 
 ## Other languages
 

@@ -465,6 +465,13 @@ body {
 }
 
 /* ── Continuous site (one document, all pages) ── */
+/* Pages stream in above the reader after first paint; DeferredStackPage
+   corrects the scroll position itself, so the browser's scroll anchoring
+   must not adjust it a second time. */
+html[data-active-page],
+html[data-active-page] body {
+  overflow-anchor: none;
+}
 /* Each page's floating section nav only shows while that page is in view. */
 html:not([data-active-page="hodl"]) #page-hodl .page-sections-scope,
 html:not([data-active-page="build"]) #page-build .page-sections-scope {

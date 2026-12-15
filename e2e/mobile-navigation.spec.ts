@@ -21,10 +21,10 @@ test("mobile section nav opens after scrolling and navigates to a section", asyn
   const sectionSheet = page.getByRole("dialog", { name: /page sections/i });
   await expect(sectionSheet).toBeVisible();
 
-  await sectionSheet.locator('a[href="#help"]').click();
+  await sectionSheet.locator('a[href="#build-help"]').click();
 
-  await expect(page).toHaveURL(/\/build#help$/);
-  await expect(page.locator("#help")).toBeInViewport();
+  await expect(page).toHaveURL(/\/build#build-help$/);
+  await expect(page.locator("#build-help")).toBeInViewport();
 });
 
 test("mobile navigation only exposes links when the menu is open", async ({
