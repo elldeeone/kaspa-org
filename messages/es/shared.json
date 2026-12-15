@@ -13,17 +13,6 @@
       "next": "NEXT",
       "think": "THINK",
       "dagviz": "DAGVIZ"
-    },
-    "continue": {
-      "upNext": "Up next",
-      "upNextAria": "Up next: {page}",
-      "keepScrolling": "Keep scrolling",
-      "descriptions": {
-        "lore": "How Kaspa works, where it came from, and who builds it.",
-        "hodl": "Find a wallet, buy KAS, and keep it safe.",
-        "build": "Run a node, use the SDKs, and write covenants.",
-        "next": "What core developers are researching, building and shipping."
-      }
     }
   },
   "theme": {

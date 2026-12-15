@@ -3,8 +3,6 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locale-registry";
 
 import ExternalLink from "../components/ExternalLink";
-import LocalizedAiLauncherEntry from "../components/LocalizedAiLauncherEntry";
-import MarketingPageShell from "../components/MarketingPageShell";
 import { ArrowUpRightIcon } from "../components/icons";
 import {
   ROADMAP_CHECKED_ON,
@@ -99,11 +97,9 @@ function SourceLinks({
   );
 }
 
-export default async function NextPage({
-  aiAvailable,
+export default async function NextContent({
   locale,
 }: {
-  aiAvailable: boolean;
   locale: Locale;
 }): Promise<React.JSX.Element> {
   const t = await getTranslations({ locale, namespace: "next" });
@@ -199,11 +195,7 @@ export default async function NextPage({
   }
 
   return (
-    <MarketingPageShell
-      afterFooter={
-        aiAvailable ? <LocalizedAiLauncherEntry locale={locale} /> : null
-      }
-    >
+    <>
       {/* ── Hero ── */}
       <section className="px-6 pt-28 pb-12 md:px-12 lg:px-20 lg:pt-40">
         <div className="mx-auto max-w-6xl">
@@ -444,6 +436,6 @@ export default async function NextPage({
           </p>
         </div>
       </section>
-    </MarketingPageShell>
+    </>
   );
 }

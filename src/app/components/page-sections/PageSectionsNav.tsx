@@ -44,7 +44,8 @@ export default function PageSectionsNav<T extends string>({
     sectionNavIdle && !mobileNavOpen ? "opacity-[0.78]" : "opacity-100";
 
   return (
-    <>
+    // Scoped so the continuous site can hide it while another page is in view.
+    <div className="page-sections-scope">
       <SectionNavDesktop
         sectionLinks={sectionLinks}
         activeSection={activeSection}
@@ -72,6 +73,6 @@ export default function PageSectionsNav<T extends string>({
         onHashClick={onHashClick}
         sheetLinkLabelKey={sheetLinkLabelKey}
       />
-    </>
+    </div>
   );
 }

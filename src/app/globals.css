@@ -464,24 +464,21 @@ body {
   }
 }
 
-/* ── Continuous scroll hand-off ── */
-.continuous-next-hint {
-  display: inline-block;
-  animation: continuousHint 1.6s ease-in-out infinite;
+/* ── Continuous site (one document, all pages) ── */
+/* Each page's floating section nav only shows while that page is in view. */
+html:not([data-active-page="hodl"]) #page-hodl .page-sections-scope,
+html:not([data-active-page="build"]) #page-build .page-sections-scope {
+  display: none;
 }
 
-@keyframes continuousHint {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(3px);
-  }
+/* The home DAG is fixed to the viewport; fade it out past the home page. */
+.home-fixed-layer > * {
+  transition:
+    opacity 400ms ease,
+    visibility 400ms;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .continuous-next-hint {
-    animation: none;
-  }
+html[data-active-page]:not([data-active-page="home"]) .home-fixed-layer > * {
+  opacity: 0;
+  visibility: hidden;
 }

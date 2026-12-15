@@ -29,7 +29,7 @@ export default function BuildPage({ aiAvailable }: { aiAvailable: boolean }) {
 
   const nav = useFloatingSectionNav<SectionId>({
     links: mobileSectionLinks,
-    initialSection: "start",
+    initialSection: "build-start",
   });
 
   const handleOpenAi = (prompt?: string) => {
@@ -48,7 +48,7 @@ export default function BuildPage({ aiAvailable }: { aiAvailable: boolean }) {
         sectionNavIdle={nav.sectionNavIdle}
         mobileNavOpen={nav.mobileNavOpen}
         mobileCurrentLabel={
-          nav.activeSection === "start"
+          nav.activeSection === "build-start"
             ? t("current")
             : nav.activeSectionLink.label
         }
