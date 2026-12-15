@@ -37,7 +37,7 @@ function StageMeter({
       {stageOrder.map((step, index) => (
         <span
           key={step}
-          className={`h-1.5 w-5 rounded-full ${
+          className={`h-1.5 w-4 rounded-full min-[360px]:w-5 ${
             index === reached && stage !== "live" ? "next-meter-active" : ""
           }`}
           style={{
@@ -61,7 +61,7 @@ function Pill({
 }): React.JSX.Element {
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] font-medium"
       style={{
         borderColor: accent ? `rgba(${ACCENT}, 0.35)` : "var(--border-subtle)",
         background: accent ? `rgba(${ACCENT}, 0.08)` : "var(--surface)",
@@ -143,34 +143,6 @@ export default async function NextContent({
           {t(`${key}.summary`)}
         </p>
 
-        {item.hasTarget ? (
-          <p className="mt-4 text-[14px]">
-            <span className="text-tertiary">{t("targetLabel")}: </span>
-            <span className="text-primary font-medium">
-              {t(`${key}.target` as never)}
-            </span>
-            {item.targetBy ? (
-              <span className="text-tertiary">
-                {" "}
-                · {t("targetBy", { name: item.targetBy })}
-              </span>
-            ) : null}
-          </p>
-        ) : null}
-
-        {item.pqai ? (
-          <p className="mt-4 text-[14px]">
-            <span className="text-tertiary">{t("targetLabel")}: </span>
-            <span className="text-primary font-medium">
-              {t("featured.target")}
-            </span>
-            <span className="text-tertiary">
-              {" "}
-              · {t("targetBy", { name: "Ori Newman" })}
-            </span>
-          </p>
-        ) : null}
-
         {item.hasDate ? (
           <p className="text-secondary mt-4 text-[14px] font-medium">
             {t(`${key}.date` as never)}
@@ -230,7 +202,7 @@ export default async function NextContent({
                 <a
                   key={stage}
                   href={`#${stage}`}
-                  className="group border-subtle relative rounded-[22px] border p-4 transition-colors hover:border-[var(--btn-ghost-hover-border)] md:p-5"
+                  className="group border-subtle relative rounded-[22px] border p-3 transition-colors hover:border-[var(--btn-ghost-hover-border)] min-[380px]:p-4 md:p-5"
                   style={{ background: "var(--surface)" }}
                 >
                   <div className="flex items-center justify-between">
@@ -244,7 +216,7 @@ export default async function NextContent({
                       })}
                     />
                   </div>
-                  <p className="mt-6 text-[20px] font-medium tracking-[-0.02em] md:text-[22px]">
+                  <p className="mt-6 text-[16px] font-medium tracking-[-0.02em] min-[380px]:text-[20px] md:text-[22px]">
                     {t(`stages.${stage}.label`)}
                   </p>
                   <p className="text-tertiary mt-1 text-[13px] leading-[1.5]">
@@ -289,16 +261,15 @@ export default async function NextContent({
               <p className="text-secondary mt-5 text-[16px] leading-[1.7] md:text-[17px]">
                 {t("featured.summary")}
               </p>
-              <ul className="text-secondary mt-5 space-y-2 text-[15px] leading-[1.6]">
-                <li className="flex gap-3">
-                  <span style={{ color: `rgb(${ACCENT})` }}>✓</span>
-                  {t("featured.keepsWorking")}
-                </li>
-                <li className="flex gap-3">
-                  <span style={{ color: `rgb(${ACCENT})` }}>✓</span>
-                  {t("featured.throughput")}
-                </li>
-              </ul>
+              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
+                {t("featured.motivation")}
+              </p>
+              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
+                {t("featured.keepsWorking")}
+              </p>
+              <p className="text-secondary mt-4 text-[15px] leading-[1.65]">
+                {t("featured.throughput")}
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ExternalLink
                   href={pqaiSources[0].href}
@@ -333,11 +304,11 @@ export default async function NextContent({
                       <span className="text-tertiary w-5 text-[13px] tabular-nums">
                         0{index + 1}
                       </span>
-                      <span className="flex-1">
+                      <span className="min-w-0 flex-1">
                         <span className="block text-[17px] font-medium tracking-[-0.01em]">
                           {t(`items.${item.id}.title`)}
                         </span>
-                        <span className="mt-1.5 flex items-center gap-2">
+                        <span className="mt-1.5 flex flex-wrap items-center gap-2">
                           <StageMeter
                             stage={item.stage}
                             label={t("stageMeterAria", {
@@ -416,7 +387,7 @@ export default async function NextContent({
               <ExternalLink
                 key={link.id}
                 href={link.href}
-                className="btn-ghost py-2.5 text-[14px]"
+                className="btn-ghost max-w-full py-2.5 text-center text-[14px] whitespace-normal"
               >
                 {t(`follow.links.${link.id}`)} <ArrowUpRightIcon size={11} />
               </ExternalLink>

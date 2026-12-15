@@ -42,6 +42,8 @@ export function extractPage(html: string, url: string) {
     image.replaceWith($("<span>").text(image.attr("alt") ?? ""));
   });
   main.find("source, video, audio").remove();
+  // Roadmap pills, stage labels and citations rely on CSS gaps in the browser.
+  main.find("#page-next .flex > span, #page-next .flex > a").after(" ");
   const markdown = new TurndownService({
     headingStyle: "atx",
     codeBlockStyle: "fenced",

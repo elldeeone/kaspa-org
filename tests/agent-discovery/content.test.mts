@@ -66,3 +66,18 @@ test("image-only links keep their labels and animated replacement letters are om
   assert.match(page.markdown, /\[Exchange name\]\(https:\/\/example.com\/\)/);
   assert.doesNotMatch(page.markdown, /HKODL|logo.svg/);
 });
+
+test("NEXT exports separate stage labels, targets and source links", () => {
+  const page = extractPage(
+    document(
+      '<div id="page-next"><h1>What is next for Kaspa</h1><div class="flex"><span>Proposal</span><span>Target date</span></div><div class="flex"><span>Sources</span><a href="https://example.org/paper">Paper</a><a href="https://example.org/code">Code</a></div></div>',
+    ),
+    "https://kaspa.org/next",
+  );
+  assert.ok(page.markdown.includes("Proposal Target date"));
+  assert.ok(
+    page.markdown.includes(
+      "Sources [Paper](https://example.org/paper) [Code](https://example.org/code)",
+    ),
+  );
+});

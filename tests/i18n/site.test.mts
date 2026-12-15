@@ -244,7 +244,7 @@ test("published route contexts and English metadata share one authority", () => 
       pathname: "/next",
       title: "NEXT | Kaspa",
       description:
-        "What core developers are researching, planning, building and shipping for Kaspa, sourced from their own posts and repositories.",
+        "Kaspa runs at 10 blocks per second. Follow the proposed PQAI hard fork, DAGKnight and vProgs through the developers' posts, papers and code.",
     },
   } as const;
 

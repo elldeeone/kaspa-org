@@ -2,8 +2,8 @@
 //
 // Sourcing rule: every item must trace to a core-developer primary source
 // (their own posts, kaspanet repositories, KIPs/KCCs, papers they authored).
-// Third-party explainers are not sources. A `target` only appears when a core
-// developer has stated one, and it names who stated it.
+// Third-party explainers are not sources. Attribute future targets to the contributor
+// who proposed them. A target for a fork is not a schedule for each feature.
 
 export const ROADMAP_CHECKED_ON = "2026-12-16";
 
@@ -48,9 +48,6 @@ export type RoadmapItem = {
   stage: RoadmapStage;
   /** Part of the proposed PQAI hard fork (Ori Newman, Dec 13, 2026). */
   pqai?: boolean;
-  /** Who stated the target, when the item's `target` message is a dated target. */
-  targetBy?: string;
-  hasTarget?: boolean;
   hasDate?: boolean;
   hasNote?: boolean;
   sources: readonly RoadmapSource[];
@@ -59,6 +56,10 @@ export type RoadmapItem = {
 const ORI_PQAI: RoadmapSource = {
   label: "Ori Newman, Dec 13, 2026",
   href: "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
+};
+const TESTNET_SIGNATURES: RoadmapSource = {
+  label: "Testnet 14 proposal #1199",
+  href: "https://github.com/kaspanet/rusty-kaspa/pull/1199",
 };
 const YONATAN_FEB_2026: RoadmapSource = {
   label: "Yonatan Sompolinsky, Feb 16, 2026",
@@ -71,13 +72,7 @@ export const roadmapItems: readonly RoadmapItem[] = [
     id: "pqSignatures",
     stage: "development",
     pqai: true,
-    sources: [
-      ORI_PQAI,
-      {
-        label: "rusty-kaspa #1199 (testnet 14)",
-        href: "https://github.com/kaspanet/rusty-kaspa/pull/1199",
-      },
-    ],
+    sources: [ORI_PQAI, TESTNET_SIGNATURES],
   },
   {
     id: "starkOpcodes",
@@ -86,7 +81,7 @@ export const roadmapItems: readonly RoadmapItem[] = [
     sources: [
       ORI_PQAI,
       {
-        label: "rusty-kaspa #1195",
+        label: "Stwo opcodes PR #1195",
         href: "https://github.com/kaspanet/rusty-kaspa/pull/1195",
       },
     ],
@@ -102,25 +97,28 @@ export const roadmapItems: readonly RoadmapItem[] = [
   {
     id: "dagknight",
     stage: "development",
-    hasTarget: true,
     sources: [
       {
         label: "KIP-2",
         href: "https://github.com/kaspanet/kips/blob/master/kip-0002.md",
       },
       {
-        label: "dagknight branch",
+        label: "DAGKnight branch",
         href: "https://github.com/kaspanet/rusty-kaspa/tree/dagknight",
       },
+      { label: "DAGKnight paper", href: "https://eprint.iacr.org/2022/1494" },
       YONATAN_FEB_2026,
     ],
   },
   {
     id: "vprogs",
     stage: "development",
-    hasTarget: true,
     sources: [
-      { label: "vprogs on GitHub", href: "https://github.com/kaspanet/vprogs" },
+      {
+        label: "Sompolinsky and Sutton, vProgs design",
+        href: "https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387",
+      },
+      { label: "vProgs on GitHub", href: "https://github.com/kaspanet/vprogs" },
       YONATAN_FEB_2026,
     ],
   },
@@ -143,15 +141,11 @@ export const roadmapItems: readonly RoadmapItem[] = [
   {
     id: "bps100",
     stage: "research",
-    hasTarget: true,
-    targetBy: "Yonatan Sompolinsky",
     sources: [YONATAN_FEB_2026],
   },
   {
     id: "netsplit",
     stage: "research",
-    hasTarget: true,
-    targetBy: "Yonatan Sompolinsky",
     sources: [YONATAN_FEB_2026],
   },
   {
@@ -177,7 +171,15 @@ export const roadmapItems: readonly RoadmapItem[] = [
         href: "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.0.0",
       },
       {
-        label: "rusty-kaspa #1196",
+        label: "Michael Sutton, Dec 11 update",
+        href: "https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b",
+      },
+      {
+        label: "OpZkPrecompile deprecation",
+        href: "https://github.com/kaspanet/rusty-kaspa/blob/eb30fc43b56c33662c45cd3d1ee69c35fc652690/crypto/txscript/src/opcodes/mod.rs#L758-L772",
+      },
+      {
+        label: "ZK SDK removal #1196",
         href: "https://github.com/kaspanet/rusty-kaspa/pull/1196",
       },
     ],
@@ -188,7 +190,11 @@ export const roadmapItems: readonly RoadmapItem[] = [
     hasDate: true,
     sources: [
       {
-        label: "SilverScript releases",
+        label: "Silverscript compiler",
+        href: "https://github.com/kaspanet/silverscript",
+      },
+      {
+        label: "Silverscript releases",
         href: "https://github.com/kaspanet/silverscript/releases",
       },
     ],
@@ -199,8 +205,12 @@ export const roadmapItems: readonly RoadmapItem[] = [
     hasDate: true,
     sources: [
       {
+        label: "KCC conventions",
+        href: "https://github.com/kaspanet/kccs",
+      },
+      {
         label: "KCC-20",
-        href: "https://github.com/kaspanet/kccs/blob/master/kcc-0020.md",
+        href: "https://github.com/kaspanet/kccs/blob/main/kcc-0020.md",
       },
     ],
   },
@@ -221,6 +231,14 @@ export const roadmapItems: readonly RoadmapItem[] = [
     hasDate: true,
     sources: [
       {
+        label: "Rusty Kaspa v1.0.0",
+        href: "https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0",
+      },
+      {
+        label: "KIP-15",
+        href: "https://github.com/kaspanet/kips/blob/master/kip-0015.md",
+      },
+      {
         label: "KIP-14",
         href: "https://github.com/kaspanet/kips/blob/master/kip-0014.md",
       },
@@ -230,10 +248,7 @@ export const roadmapItems: readonly RoadmapItem[] = [
 
 export const pqaiSources: readonly RoadmapSource[] = [
   ORI_PQAI,
-  {
-    label: "pq-activation branch (testnet 14)",
-    href: "https://github.com/kaspanet/rusty-kaspa/tree/pq-activation",
-  },
+  TESTNET_SIGNATURES,
 ];
 
 export const followLinks = [
