@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "The proposed PQAI hard fork, work on DAGKnight consensus, and a possible direction for verifiable programs on Kaspa."
+    "description": "The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Децентрализация в реальном времени"
@@ -9,7 +9,6 @@
   "hero": {
     "heading": "What's next for Kaspa",
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
-    "checked": "Sources checked {date}",
     "navigation": "Roadmap"
   },
   "sourcesLabel": "Sources",
@@ -21,7 +20,7 @@
       "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have made Ori Newman and other Kaspa contributors less confident that this assumption will hold for decades. They want to rely on hashes alone.",
       "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
       "target": "Ori Newman is targeting the end of January 2027. Activation depends on community adoption.",
-      "read": "Read Ori Newman's roadmap"
+      "read": "Read the PQAI roadmap"
     },
     "dagknight": {
       "title": "DAGKnight",
@@ -32,7 +31,7 @@
     },
     "vprogs": {
       "title": "vProgs",
-      "label": "Possible future direction",
+      "label": "Future direction",
       "description": "Verifiable programs that can interact in a single transaction.",
       "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove its updates to Kaspa.",
       "implementation": "The Rust framework is a prototype. In February 2026, Yonatan Sompolinsky proposed starting with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork."

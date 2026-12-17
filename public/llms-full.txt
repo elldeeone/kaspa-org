@@ -805,13 +805,11 @@ Explorer
 
 Source: https://kaspa.org/next
 
-The proposed PQAI hard fork, work on DAGKnight consensus, and a possible direction for verifiable programs on Kaspa.
+The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa.
 
 # What's next for Kaspa
 
 Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.
-
-Sources checked December 16, 2026
 
 Proposed hard fork
 
@@ -825,7 +823,7 @@ Existing Schnorr and ECDSA addresses would still work after the fork.
 
 Ori Newman is targeting the end of January 2027. Activation depends on community adoption.
 
-[Read Ori Newman's roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
+[Read the PQAI roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
 
 ### Proposed changes
 
@@ -895,7 +893,7 @@ DAGKnight protects transactions confirmed well before a network split. New confi
 
 Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
-Possible future direction
+Future direction
 
 ## vProgs
 

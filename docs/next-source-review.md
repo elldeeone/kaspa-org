@@ -4,7 +4,7 @@ Reviewed December 16, 2026. Covers the English page, its metadata, the four stag
 
 ## December 17 layout update
 
-NEXT now groups the work by topic. PQAI separates proposed consensus changes from wallet and migration work. DAGKnight separates implementation from further research. vProgs is a possible direction. The language about existing addresses describes compatibility under the proposal. Earlier releases are available in a disclosure below the roadmap. The review below records the December 16 version.
+NEXT now groups the work by topic. PQAI separates proposed consensus changes from wallet and migration work. DAGKnight separates implementation from further research. vProgs is labeled “Future direction.” The language about existing addresses describes compatibility under the proposal. Earlier releases are available in a disclosure below the roadmap. The review below records the December 16 version.
 
 ## How to read the December 16 page
 
@@ -14,7 +14,7 @@ The four stages are editorial judgments. Research covers open questions. Plannin
 
 ## The featured proposal
 
-[Ori Newman's December 13 roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) describes work by a group of contributors. End of January 2027 is their target for the proposed fork. The community still decides whether to adopt the rules. Removed the check marks, the unconditional “Up next” label and the repeated date on individual features. Neither that post nor [Sompolinsky's February essay](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402) establishes a settled order for PQAI and DAGKnight.
+[PQAI roadmap, December 13](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) describes work by a group of contributors. End of January 2027 is their target for the proposed fork. The community still decides whether to adopt the rules. Removed the check marks, the unconditional “Up next” label and the repeated date on individual features. Neither that post nor [Sompolinsky's February essay](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402) establishes a settled order for PQAI and DAGKnight.
 
 - **Security.** Moving entirely to hashes is a longer-term aim. The proposed fork would retain existing signature schemes. Newman explicitly distinguishes a change in confidence about future classical attacks from an actual break of Schnorr or ECDSA. The [joint statement he cites](https://openai.com/index/joint-statement-recent-advances-cryptography/) provides context for his concern.
 - **Size and capacity.** The comparison is one Schnorr P2PK input and two outputs versus an optimized native WOTS+C transaction. The 1–2 kB figure cannot be generalized to SPHINCS+ or every hash-based payment. The 800–1,800 transactions per second figure is Newman's estimate. There is no benchmark in the cited post.

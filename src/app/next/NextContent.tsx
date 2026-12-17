@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { NextIntlClientProvider } from "next-intl";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
 import type { Locale } from "@/i18n/locale-registry";
 import { getNextClientMessages } from "@/i18n/messages";
@@ -11,7 +11,6 @@ import { ArrowUpRightIcon, ChevronRightIcon } from "../components/icons";
 import type { PageSectionLink } from "../components/page-sections/types";
 import NextSectionsNav from "./NextSectionsNav";
 import {
-  ROADMAP_CHECKED_ON,
   ORI_PQAI,
   groups,
   itemSources,
@@ -28,12 +27,6 @@ export default async function NextContent({
   locale: Locale;
 }): Promise<React.JSX.Element> {
   const t = await getTranslations({ locale, namespace: "next" });
-  const format = await getFormatter({ locale });
-  const checkedOn = format.dateTime(
-    new Date(`${ROADMAP_CHECKED_ON}T00:00:00Z`),
-    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
-  );
-
   const sectionLinks: PageSectionLink<Topic>[] = topics.map((id) => ({
     id,
     href: `#${id}`,
@@ -121,9 +114,6 @@ export default async function NextContent({
             </h1>
             <p className="text-secondary mt-5 max-w-lg text-[17px] leading-[1.6] md:text-[20px]">
               {t("hero.intro")}
-            </p>
-            <p className="text-tertiary mt-4 text-[14px]">
-              {t("hero.checked", { date: checkedOn })}
             </p>
           </div>
           <nav

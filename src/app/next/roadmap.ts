@@ -5,8 +5,6 @@
 // Third-party explainers are not sources. Attribute future targets to the contributor
 // who proposed them. A target for a fork is not a schedule for each feature.
 
-export const ROADMAP_CHECKED_ON = "2026-12-16";
-
 export const topics = ["pqai", "dagknight", "vprogs"] as const;
 export type Topic = (typeof topics)[number];
 export type RoadmapSource = { label: string; href: string };

@@ -97,19 +97,21 @@ test("NEXT separates the three roadmap topics from earlier releases", async ({
 }) => {
   await page.goto("/next");
   const roadmap = page.locator("#page-next");
+  await expect(roadmap).not.toContainText("Sources checked");
   await expect(roadmap.locator("h2")).toHaveText([
     "PQAI",
     "DAGKnight",
     "vProgs",
   ]);
+  await expect(
+    roadmap.getByRole("link", { name: "Read the PQAI roadmap" }),
+  ).toBeVisible();
   await expect(roadmap.locator("#pqai article")).toHaveCount(6);
   await expect(roadmap.locator("#pqai")).toContainText(
     "Existing Schnorr and ECDSA addresses would still work after the fork.",
   );
   await expect(roadmap.locator("#dagknight #netsplit")).toBeAttached();
-  await expect(roadmap.locator("#vprogs")).toContainText(
-    "Possible future direction",
-  );
+  await expect(roadmap.locator("#vprogs")).toContainText("Future direction");
   const nav = roadmap.getByRole("navigation", { name: "Roadmap" });
   await expect(nav.getByRole("link")).toHaveCount(3);
   await nav.getByRole("link", { name: /DAGKnight/ }).click();

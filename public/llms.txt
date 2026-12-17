@@ -11,7 +11,7 @@ English content generated from the website during the build. External resources 
 - [Kaspa Developer Docs, SDKs, APIs, and Node Access | Kaspa](https://kaspa.org/build): Everything you need to start building on Kaspa. Mainnet programmability, WASM SDK, Rust libraries, live API playground, node access, and developer tooling.
 - [Kaspa Logos & Assets | Kaspa](https://kaspa.org/assets): Download the official Kaspa logo set — horizontal and stacked lockups, the icon, and brand colors. SVG and high-resolution PNG.
 - [Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa](https://kaspa.org/hodl): Get a wallet, buy KAS, and transfer to self-custody.
-- [NEXT | Kaspa](https://kaspa.org/next): The proposed PQAI hard fork, work on DAGKnight consensus, and a possible direction for verifiable programs on Kaspa.
+- [NEXT | Kaspa](https://kaspa.org/next): The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa.
 
 ## Developer resources
 
