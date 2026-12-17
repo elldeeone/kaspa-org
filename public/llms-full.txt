@@ -179,7 +179,7 @@ Docs and community channels when you get stuck.
 
 ](https://kaspa.org/build#help)
 
-[Rusty Kaspa v2.1.0View release→](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)
+[Rusty Kaspa v2.3.0View release→](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
 
 # Build on Kaspa
 
@@ -213,13 +213,13 @@ Try live
 
 ## Run the Rusty Kaspa browser examples
 
-The examples below are served from the Rusty Kaspa v2.0.0 browser SDK release, so you can see the SDK behave without leaving the page.
+The examples below are served from the Rusty Kaspa v2.3.0 browser SDK release, so you can see the SDK behave without leaving the page.
 
 ### Get server info
 
 Connect through the public resolver and fetch basic node information directly from the browser.
 
-[Open standalone](https://kaspa.org/vendor/kaspa-wasm/2.0.0/examples/web/get-server-info.html?returnTo=%2Fbuild%23try-live)[View source](https://github.com/kaspanet/rusty-kaspa/blob/v2.0.0/wasm/examples/web/get-server-info.html)
+[Open standalone](https://kaspa.org/vendor/kaspa-wasm/2.3.0/examples/web/get-server-info.html?returnTo=%2Fbuild%23try-live)[View source](https://github.com/kaspanet/rusty-kaspa/blob/v2.3.0/wasm/examples/web/get-server-info.html)
 
 Runs against the [Public Node Network](https://kaspa.aspectron.org/rpc/pnn.html), a decentralized pool of community-operated nodes fronted by the Kaspa Resolver. May take a few seconds to initialize, and is not recommended for large-scale production use.
 
@@ -235,7 +235,7 @@ App SDK
 
 Use the upstream browser and Node.js bindings for wallet flows, transactions, and RPC access.
 
-[WASM SDK docs](https://kaspa.aspectron.org/docs/)[Upstream examples](https://github.com/kaspanet/rusty-kaspa/tree/v2.0.0/wasm/examples)
+[WASM SDK docs](https://kaspa.aspectron.org/docs/)[Upstream examples](https://github.com/kaspanet/rusty-kaspa/tree/v2.3.0/wasm/examples)
 
 Native Rust
 
@@ -249,7 +249,7 @@ Programmable apps
 
 ### Build programmable apps
 
-Compare Covenants, Based Apps, and specialist Inline ZK. Full vProgs remain the future direction for composition between independent apps.
+Compare Covenants and Based Apps. Full vProgs remain the future direction for composition between independent apps.
 
 [Choose a model](https://docs.kaspa.org/programmability)[Toccata developer guide](https://docs.kaspa.org/toccata)
 
@@ -259,7 +259,7 @@ Node
 
 Use Rusty Kaspa for full access, UTXO indexing, and production infrastructure.
 
-[Latest release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)[Rusty Kaspa repo](https://github.com/kaspanet/rusty-kaspa)
+[Latest release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)[Rusty Kaspa repo](https://github.com/kaspanet/rusty-kaspa)
 
 Community APIFor quick reads or constrained environments, a community-hosted API is available. Best-effort, no SLA.
 
@@ -282,6 +282,12 @@ docker run -d --name kaspad -p 16110:16110 kaspanet/rusty-kaspad:latest
 ```
 
 [Docker Hub](https://hub.docker.com/r/kaspanet/rusty-kaspad)[Compile from source](https://github.com/kaspanet/rusty-kaspa)
+
+[Rusty Kaspa v2.3.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
+
+On first start with `--utxoindex`, v2.3.0 prompts you to rebuild older indexes from local data. Allow extra time. For covenant lookups, also enable `--covenant-index`.
+
+On pruned nodes, `--rocksdb-preset=lowio` reduces disk writes at the cost of extra RAM.
 
 Tooling
 
@@ -389,9 +395,9 @@ Query the network through public tools and the lightweight community-hosted API.
 
 ### Node and RPC
 
-Run full infrastructure or go deeper into the node stack.
+Page through UTXOs by address, look them up by covenant ID, or fetch transactions by ID and accepting block.
 
-[Rusty Kaspa](https://github.com/kaspanet/rusty-kaspa)[Latest release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)
+[Rusty Kaspa](https://github.com/kaspanet/rusty-kaspa)[Latest release](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
 
 ### Testnet
 
@@ -441,7 +447,7 @@ Live on mainnet
 
 ### Toccata programmability
 
-Toccata added programmable UTXOs to Kaspa through covenants, transaction introspection, ZK verification, and sequencing support for based apps. It has been live on mainnet since June 30, 2026.
+Toccata brought programmable UTXOs to Kaspa. Avoid Kaspa’s native Groth16 and RISC Zero STARK verifiers in new production deployments. Rusty Kaspa v2.3.0 removed the ZK SDK.
 
 ](https://docs.kaspa.org/toccata)
 

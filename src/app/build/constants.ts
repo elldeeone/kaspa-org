@@ -1,4 +1,5 @@
-export const KASPA_VERSION = "Rusty Kaspa v2.1.0";
+const RELEASE_TAG = "v2.3.0";
+export const KASPA_VERSION = `Rusty Kaspa ${RELEASE_TAG}`;
 export const WASM_SDK_DOCS_URL = "https://kaspa.aspectron.org/docs/";
 export const DOCS_URL = "https://docs.kaspa.org";
 export const PROGRAMMABILITY_URL = `${DOCS_URL}/programmability`;
@@ -7,8 +8,7 @@ export const REST_API_URL = "https://api.kaspa.org/docs";
 export const RUSTY_KASPA_URL = "https://github.com/kaspanet/rusty-kaspa";
 export const TELEGRAM_RND_URL = "https://t.me/kasparnd";
 export const KASPA_ACCENT = "118, 167, 158";
-export const RUSTY_RELEASE_URL =
-  "https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0";
+export const RUSTY_RELEASE_URL = `${RUSTY_KASPA_URL}/releases/tag/${RELEASE_TAG}`;
 export const DOCKER_HUB_URL = "https://hub.docker.com/r/kaspanet/rusty-kaspad";
 export const DOCKER_RUN_COMMAND =
   "docker run -d --name kaspad -p 16110:16110 kaspanet/rusty-kaspad:latest";
@@ -44,7 +44,6 @@ export const BUILD_TERMS = {
   kips: "KIPs",
   node: "Node",
   nodeJs: "Node.js",
-  inlineZk: "Inline ZK",
   p2p: "P2P",
   publicNodeNetwork: "Public Node Network",
   python: "Python",

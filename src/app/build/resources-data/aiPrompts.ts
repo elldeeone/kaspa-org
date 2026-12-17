@@ -24,7 +24,6 @@ export function useAiPrompts(): string[] {
       t("programmability", {
         basedApps: BUILD_TERMS.basedApps,
         covenants: BUILD_TERMS.covenants,
-        inlineZk: BUILD_TERMS.inlineZk,
       }),
       t("silverscript", { silverscript: BUILD_TERMS.silverscript }),
       t("testing"),

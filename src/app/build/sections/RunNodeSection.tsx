@@ -9,9 +9,15 @@ import {
   DOCKER_HUB_URL,
   DOCKER_RUN_COMMAND,
   RUSTY_KASPA_URL,
+  KASPA_VERSION,
+  RUSTY_RELEASE_URL,
 } from "../content";
 import { ArrowUpRightIcon, CheckIcon, ClipboardIcon } from "../icons";
 import { MetaPill } from "../ui";
+
+function renderFlag(value: React.ReactNode) {
+  return <code className="text-[0.9em] whitespace-nowrap">{value}</code>;
+}
 
 export default function RunNodeSection() {
   const t = useTranslations("build.runNode");
@@ -101,6 +107,17 @@ export default function RunNodeSection() {
                 </span>
               </ExternalLink>
             </div>
+          </div>
+          <div className="text-secondary mt-6 space-y-3 text-[15px] leading-[1.7] [overflow-wrap:anywhere]">
+            <ExternalLink
+              href={RUSTY_RELEASE_URL}
+              className="text-primary inline-flex items-center gap-2 font-medium hover:underline"
+            >
+              {KASPA_VERSION}
+              <ArrowUpRightIcon size={10} />
+            </ExternalLink>
+            <p>{t.rich("upgrade", { flag: renderFlag })}</p>
+            <p>{t.rich("storage", { flag: renderFlag })}</p>
           </div>
         </div>
       </div>

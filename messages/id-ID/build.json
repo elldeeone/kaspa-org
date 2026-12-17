@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "Aplikasi terprogram",
         "title": "Bangun aplikasi terprogram",
-        "description": "Bandingkan {covenants}, {basedApps}, dan {inlineZk} khusus. {fullVprogs} tetap menjadi arah masa depan untuk komposisi antar-aplikasi independen.",
+        "description": "Bandingkan {covenants} dan {basedApps}. {fullVprogs} tetap menjadi arah masa depan untuk komposisi antar-aplikasi independen.",
         "guide": "Pilih model",
         "toccata": "Panduan pengembang Toccata"
       },
@@ -226,7 +226,9 @@
     "copyCommand": "Salin perintah {docker}",
     "commandCopied": "Perintah {docker} disalin",
     "dockerHub": "{dockerHub}",
-    "compile": "Kompilasi dari kode sumber"
+    "compile": "Kompilasi dari kode sumber",
+    "upgrade": "Saat pertama dijalankan dengan <flag>--utxoindex</flag>, v2.3.0 meminta Anda membangun ulang indeks lama dari data lokal. Siapkan waktu tambahan. Untuk kueri covenant, aktifkan juga <flag>--covenant-index</flag>.",
+    "storage": "Pada node yang menjalankan pruning, <flag>--rocksdb-preset=lowio</flag> mengurangi penulisan ke disk tetapi membutuhkan lebih banyak RAM."
   },
   "tooling": {
     "heading": {
@@ -321,7 +323,7 @@
       },
       "node": {
         "title": "Node dan {rpc}",
-        "description": "Jalankan infrastruktur penuh atau pelajari stack node lebih dalam.",
+        "description": "Telusuri UTXO per halaman berdasarkan alamat, cari berdasarkan ID covenant, atau ambil transaksi berdasarkan ID transaksi dan blok yang menerimanya.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Rilis terbaru"
@@ -360,7 +362,7 @@
       "toccata": {
         "label": "Tersedia di mainnet",
         "title": "Programabilitas {toccata}",
-        "description": "{toccata} menambahkan UTXO terprogram ke {kaspa} melalui covenant, introspeksi transaksi, verifikasi ZK, dan dukungan pengurutan untuk Based Apps. Fitur ini aktif di mainnet sejak 30 Juni 2026."
+        "description": "{toccata} menghadirkan UTXO yang dapat diprogram di {kaspa}. Hindari verifikator bawaan Kaspa untuk Groth16 dan RISC Zero STARK dalam penerapan baru di lingkungan produksi. Rusty Kaspa v2.3.0 menghapus SDK ZK."
       },
       "silverscript": {
         "label": "Alat covenant",
@@ -422,7 +424,7 @@
       "hardware": "Perangkat keras apa yang saya perlukan untuk node?",
       "toccata": "Apa yang berubah dengan {toccata}, dan apa yang sudah aktif di mainnet?",
       "covenants": "Apa itu covenant di {kaspa}?",
-      "programmability": "Haruskah saya menggunakan {covenants}, {basedApps}, atau {inlineZk}?",
+      "programmability": "Haruskah saya menggunakan {covenants} atau {basedApps}?",
       "silverscript": "Apa itu {silverscript}?",
       "testing": "Bagaimana cara menguji aplikasi Kaspa terprogram sebelum menerapkannya?"
     }

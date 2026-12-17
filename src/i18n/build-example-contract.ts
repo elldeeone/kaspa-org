@@ -4,7 +4,7 @@ import {
   type Locale,
 } from "./locale-registry.ts";
 
-const sdkVersion = "2.0.0";
+const sdkVersion = "2.3.0";
 const sdkPublicBasePath = `/vendor/kaspa-wasm/${sdkVersion}`;
 const examplesPublicBasePath = `${sdkPublicBasePath}/examples/web`;
 const sourceBaseUrl = `https://github.com/kaspanet/rusty-kaspa/blob/v${sdkVersion}/wasm/examples/web`;

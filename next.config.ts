@@ -52,10 +52,12 @@ const withNextIntl = createNextIntlPlugin({
 });
 
 export default async function createNextConfig(): Promise<NextConfig> {
-  const [manifest, siteValidation] = await Promise.all([
-    import("./src/i18n/manifest.ts"),
-    import("./src/i18n/site-validation.ts"),
-  ]);
+  const [manifest, siteValidation, { buildExampleContract: sdk }] =
+    await Promise.all([
+      import("./src/i18n/manifest.ts"),
+      import("./src/i18n/site-validation.ts"),
+      import("./src/i18n/build-example-contract.ts"),
+    ]);
   for (const locale of supportedLocaleCodes) {
     siteValidation.assertLocaleComplete(locale);
   }
@@ -94,11 +96,27 @@ export default async function createNextConfig(): Promise<NextConfig> {
       ];
     },
     async redirects() {
-      return legacyRedirects.map(({ source, destination }) => ({
-        source,
-        destination,
-        permanent: true,
-      }));
+      // Keep shared demo links working, including localized pages and returnTo.
+      const demos = [
+        ...sdk.examples.map(({ name }) => `${name}.html`),
+        ...sdk.artifactManifest.localizedPaths.filter((path) =>
+          path.endsWith(".html"),
+        ),
+      ];
+      return [
+        ...legacyRedirects.map((route) => ({ ...route, permanent: true })),
+        ...demos.map((file) => ({
+          source: `/vendor/kaspa-wasm/2.0.0/examples/web/${file}`,
+          destination: `${sdk.examplesPublicBasePath}/${file}`,
+          permanent: true,
+        })),
+        // Cached supply workers still request this pair of RPC files.
+        ...["kaspa.js", "kaspa_bg.wasm"].map((file) => ({
+          source: `/vendor/kaspa-wasm/2.0.0/web/kaspa-rpc/${file}`,
+          destination: `${sdk.sdkPublicBasePath}/web/kaspa-rpc/${file}`,
+          permanent: false,
+        })),
+      ];
     },
     async rewrites() {
       return {
