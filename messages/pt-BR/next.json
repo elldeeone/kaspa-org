@@ -33,14 +33,14 @@
       "label": "In development",
       "description": "A consensus protocol that lets confirmation times follow network conditions.",
       "summary": "When blocks travel quickly, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes an honest majority of mining power and lets each client set its own bound on network delay.",
-      "implementation": "Work is underway on the DAGKnight branch of Rusty Kaspa. In February 2026, Yonatan Sompolinsky proposed 25–40 milliseconds between blocks, subject to benchmarks."
+      "implementation": "Work is underway on the DAGKnight branch of Rusty Kaspa. The February 2026 target was 25–40 milliseconds between blocks, subject to benchmarks."
     },
     "vprogs": {
       "title": "vProgs",
       "label": "Future direction",
       "description": "Verifiable programs that can interact in a single transaction.",
       "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove its updates to Kaspa.",
-      "implementation": "The Rust framework is a prototype. In February 2026, Yonatan Sompolinsky proposed starting with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork."
+      "implementation": "The Rust framework is a prototype. The approach outlined in February 2026 would start with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork."
     }
   },
   "groups": {
@@ -77,7 +77,7 @@
     },
     "bps100": {
       "title": "100 blocks per second",
-      "summary": "Crescendo cut the average time between blocks to 100 milliseconds. Reaching 10 milliseconds would likely take faster node software and changes to how miners reference DAG tips. In February 2026, Sompolinsky proposed this as a target for a 2027 hard fork."
+      "summary": "Crescendo cut the average time between blocks to 100 milliseconds. The February 2026 outlook identified 10 milliseconds as a target for a 2027 hard fork. Reaching that rate would likely take faster node software and changes to how miners reference DAG tips."
     },
     "netsplit": {
       "title": "Payments during a network split",

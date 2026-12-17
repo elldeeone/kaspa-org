@@ -6,6 +6,10 @@ Reviewed December 16, 2026. Covers the English page, its metadata, the four stag
 
 NEXT now groups the work by topic. PQAI separates proposed consensus changes from wallet and migration work. DAGKnight separates implementation from further research. vProgs is labeled “Future direction.” The language about existing addresses describes compatibility under the proposal. Earlier releases are available in a disclosure below the roadmap. The review below records the December 16 version.
 
+## December 17 attribution review
+
+[The DAGKnight proposal](https://github.com/kaspanet/kips/blob/master/kip-0002.md) and [the vProgs design](https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387) credit both Yonatan Sompolinsky and Michael Sutton. The [February essay](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402) describes the block interval targets and the rollup approach. NEXT dates those plans and credits the authors in the source links. The question about local payments during a split remains open.
+
 ## How to read the December 16 page
 
 LORE starts with what Kaspa does on mainnet, then explains the mechanism and its consequence. NEXT follows that pattern. It separates a user's experience, such as keeping a receiving address, from the underlying change, such as rotating a signing key. LORE supplies the voice. The linked authors and implementations supply the evidence.

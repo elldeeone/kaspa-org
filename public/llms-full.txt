@@ -887,7 +887,7 @@ A consensus protocol that lets confirmation times follow network conditions.
 
 When blocks travel quickly, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes an honest majority of mining power and lets each client set its own bound on network delay.
 
-Work is underway on the DAGKnight branch of Rusty Kaspa. In February 2026, Yonatan Sompolinsky proposed 25–40 milliseconds between blocks, subject to benchmarks.
+Work is underway on the DAGKnight branch of Rusty Kaspa. The February 2026 target was 25–40 milliseconds between blocks, subject to benchmarks.
 
 Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [DAGKnight branch](https://github.com/kaspanet/rusty-kaspa/tree/dagknight) · [DAGKnight paper](https://eprint.iacr.org/2022/1494) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
@@ -897,7 +897,7 @@ Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [D
 
 Research
 
-Crescendo cut the average time between blocks to 100 milliseconds. Reaching 10 milliseconds would likely take faster node software and changes to how miners reference DAG tips. In February 2026, Sompolinsky proposed this as a target for a 2027 hard fork.
+Crescendo cut the average time between blocks to 100 milliseconds. The February 2026 outlook identified 10 milliseconds as a target for a 2027 hard fork. Reaching that rate would likely take faster node software and changes to how miners reference DAG tips.
 
 Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
@@ -917,7 +917,7 @@ Verifiable programs that can interact in a single transaction.
 
 A transaction could read one program's state and use it to update another's. Each program would control its own state and prove its updates to Kaspa.
 
-The Rust framework is a prototype. In February 2026, Yonatan Sompolinsky proposed starting with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork.
+The Rust framework is a prototype. The approach outlined in February 2026 would start with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork.
 
 Sources: [Sompolinsky and Sutton, vProgs design](https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387) · [vProgs on GitHub](https://github.com/kaspanet/vprogs) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
 
