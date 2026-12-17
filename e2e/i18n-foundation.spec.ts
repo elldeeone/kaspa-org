@@ -44,7 +44,7 @@ const englishRouteExpectations = {
   next: {
     title: "NEXT | Kaspa",
     description:
-      "Kaspa runs at 10 blocks per second. Track the proposed PQAI hard fork, DAGKnight, and vProgs, straight from core developers' posts, papers, and code.",
+      "The proposed PQAI hard fork, work on DAGKnight consensus, and a possible direction for verifiable programs on Kaspa.",
   },
 } as const satisfies Record<PublicRouteId, EnglishRouteExpectation>;
 

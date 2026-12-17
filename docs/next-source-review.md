@@ -2,7 +2,11 @@
 
 Reviewed December 16, 2026. Covers the English page, its metadata, the four stage descriptions, the PQAI feature, all 15 entries, link labels and the closing invitation. The other locales currently reuse this English copy and retain their localized image descriptions.
 
-## How to read the page
+## December 17 layout update
+
+NEXT now groups the work by topic. PQAI separates proposed consensus changes from wallet and migration work. DAGKnight separates implementation from further research. vProgs is a possible direction. The language about existing addresses describes compatibility under the proposal. Earlier releases are available in a disclosure below the roadmap. The review below records the December 16 version.
+
+## How to read the December 16 page
 
 LORE starts with what Kaspa does on mainnet, then explains the mechanism and its consequence. NEXT follows that pattern. It separates a user's experience, such as keeping a receiving address, from the underlying change, such as rotating a signing key. LORE supplies the voice. The linked authors and implementations supply the evidence.
 

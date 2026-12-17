@@ -805,159 +805,115 @@ Explorer
 
 Source: https://kaspa.org/next
 
-Kaspa runs at 10 blocks per second. Track the proposed PQAI hard fork, DAGKnight, and vProgs, straight from core developers' posts, papers, and code.
-
-On this page
-
-[PQAI](https://kaspa.org/next#pqai) [Development](https://kaspa.org/next#development) [Planning](https://kaspa.org/next#planning) [Research](https://kaspa.org/next#research) [Live](https://kaspa.org/next#live)
-
-PQAI
-
-[
-
-PQAI
-
-Current
-
-The PQAI hard fork
-
-](https://kaspa.org/next#pqai)[
-
-Development
-
-Being built and tested.
-
-](https://kaspa.org/next#development)[
-
-Planning
-
-Designed, not yet built.
-
-](https://kaspa.org/next#planning)[
-
-Research
-
-Ideas and open questions.
-
-](https://kaspa.org/next#research)[
-
-Live
-
-On mainnet, released, or finalized.
-
-](https://kaspa.org/next#live)
+The proposed PQAI hard fork, work on DAGKnight consensus, and a possible direction for verifiable programs on Kaspa.
 
 # What's next for Kaspa
 
-Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1. Next up: the proposed PQAI hard fork, DAGKnight, and vProgs.
+Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.
 
 Sources checked December 16, 2026
 
-Proposal
+Proposed hard fork
 
-## The PQAI hard fork
+## PQAI
 
-A proposed hard fork that adds hash-based signatures for payments and replaces MuHash with QuHash as the commitment to the UTXO set.
+Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.
 
-Schnorr, ECDSA, and MuHash all rest on the hardness of discrete logarithms. AI-assisted cryptanalysis has made it harder to bet on that holding for decades, even against classical computers. PQAI moves Kaspa onto hashes alone.
+Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have made Ori Newman and other Kaspa contributors less confident that this assumption will hold for decades. They want to rely on hashes alone.
 
-Schnorr and ECDSA remain unbroken, and existing addresses keep working after the fork.
+Existing Schnorr and ECDSA addresses would still work after the fork.
 
-The cost is size. A one-input, two-output Schnorr payment is about 300 bytes. An optimized WOTS+C payment using native opcodes is an estimated 1–2 kB, for 800–1,800 transactions per second.
+Ori Newman is targeting the end of January 2027. Activation depends on community adoption.
 
-Target: End of January 2027 (Ori Newman)
+[Read Ori Newman's roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
 
-[Read Ori Newman's roadmap](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) [Testnet 14 proposal #1199](https://github.com/kaspanet/rusty-kaspa/pull/1199)
+### Proposed changes
 
-Like any consensus change, it activates only with community adoption.
+#### Hash-based signatures
 
-## Development
+One SPHINCS+ key can sign many payments. A WOTS+C key signs once, with a smaller signature that verifies faster. The open Testnet 14 pull request adds verification for SLH-DSA-SHA2-128s, a standardized SPHINCS+ variant.
 
-Being built and tested.
-
-PQAI proposal
-
-### Hash-based signatures
-
-Native SPHINCS+ and WOTS+C signatures. One SPHINCS+ key can sign many payments. A WOTS+C key signs once, with a smaller signature that verifies faster. Verification for SLH-DSA-SHA2-128s, the standardized form of SPHINCS+, is in an open pull request for Testnet 14.
+A Schnorr payment with one input and two outputs takes about 300 bytes. Newman estimates an optimized WOTS+C payment would take 1–2 kB with native support. He estimates Kaspa could still process 800–1,800 transactions per second.
 
 Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [Testnet 14 proposal #1199](https://github.com/kaspanet/rusty-kaspa/pull/1199)
 
-PQAI proposal
+#### QuHash UTXO commitment
 
-### Stwo proofs in Kaspa Script
-
-Lets a covenant verify a Stwo STARK proof directly in Kaspa Script. Adds BLAKE2s hashing, finite-field arithmetic including M31, and OpHashChain for faster Merkle proof checks. The pull request includes a test that verifies a Stwo proof.
-
-Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [Stwo opcodes PR #1195](https://github.com/kaspanet/rusty-kaspa/pull/1195)
-
-### Kaspa Account Abstraction (KAA)
-
-Keep the same receiving address while the signing key changes. In KAA's example, each spend installs the next one-time hash-based key for the whole account, including unspent coins. It works with today's covenant rules, before PQAI. Unaudited prototype, not for real funds.
-
-Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [KAA on GitHub](https://github.com/hmoog/kaa)
-
-### DAGKnight consensus
-
-Confirmation times that follow the network: faster when blocks propagate quickly, slower when it lags. Assumes an honest majority of hashrate and lets clients set their own delay bounds. In development on the dagknight branch. Target: 25–40 ms between blocks, pending benchmarks (Yonatan Sompolinsky, February 2026).
-
-Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [DAGKnight branch](https://github.com/kaspanet/rusty-kaspa/tree/dagknight) · [DAGKnight paper](https://eprint.iacr.org/2022/1494) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
-
-### Verifiable programs (vProgs)
-
-Programs that own their state and prove every update to Kaspa, so a single transaction can read one program's state and update another's. The Rust framework is a prototype. Version one runs as a rollup ordered by Kaspa, with native L1 support proposed for a later hard fork.
-
-Sources: [Sompolinsky and Sutton, vProgs design](https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387) · [vProgs on GitHub](https://github.com/kaspanet/vprogs) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
-
-## Planning
-
-Designed, not yet built.
-
-PQAI proposal
-
-### QuHash UTXO commitment
-
-Replaces MuHash as the commitment that syncing nodes check incoming UTXOs against. QuHash keeps the whole set as a single hash, updated through a queue, so the cost of each update stays bounded however large the set grows.
+When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. QuHash would replace MuHash. It uses a queue to update the commitment with a bounded number of hash operations, however large the set grows.
 
 Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [QuHash paper](https://arxiv.org/abs/2612.16808)
 
-### Hardware wallet support
+#### Stwo proofs in Kaspa Script
 
-Some devices may sign with SPHINCS+ or WOTS+C directly. For the rest, the proposal uses KAA to hide a Schnorr or ECDSA public key behind a hash until it's spent, rotating the key on every spend. Those devices still sign with elliptic curves.
+A covenant could verify a STARK proof generated by Stwo directly in Kaspa Script. The proposed opcodes add BLAKE2s hashing, finite-field arithmetic including M31, and OpHashChain for faster Merkle proof checks.
+
+Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [Stwo opcodes PR #1195](https://github.com/kaspanet/rusty-kaspa/pull/1195)
+
+### Wallets and migration
+
+#### Kaspa Account Abstraction (KAA)
+
+The receiving address stays the same as the signing key changes. In KAA's one-time signature example, each spend installs the next key for the whole account. The prototype uses existing covenant rules. It runs locally and is unaudited. Do not use it with real funds.
+
+Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [KAA on GitHub](https://github.com/hmoog/kaa)
+
+#### Hardware wallet support
+
+Some devices may sign with SPHINCS+ or WOTS+C directly. For others, Newman proposes using KAA to keep a Schnorr or ECDSA public key behind a hash until the owner spends. Each spend would rotate the key.
 
 Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e)
 
-## Research
+#### Migrating existing KAS
 
-Ideas and open questions.
-
-### 100 blocks per second
-
-Crescendo cut the time between blocks to 100 ms. Reaching 10 ms likely needs faster node software and changes to how miners reference DAG tips. Target: a 2027 hard fork (Yonatan Sompolinsky, February 2026).
-
-Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
-
-### Payments during a network split
-
-DAGKnight protects transactions confirmed well before a split. New transactions wait until the network reconnects. Open question for 2027: whether on-chain payment channels and finality windows that adapt to hashrate can keep local payments flowing.
-
-Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
-
-### Migrating existing KAS
-
-Phasing out Schnorr or ECDSA would need broad community agreement, including what happens to coins that never move. Signature lifting is one recovery path: with a compatible wallet, an owner proves knowledge of the seed behind their signing key and moves the KAS to a hash-based address.
+Any phaseout of Schnorr or ECDSA would need a separate community decision. One proposal for coins left behind is signature lifting. With a compatible wallet, an owner could prove knowledge of the seed behind the signing key and move the KAS to a hash-based address.
 
 Sources: [Ori Newman, Dec 13, 2026](https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e) · [Signature lifting paper](https://arxiv.org/abs/2303.06754)
 
-## Live
+In development
 
-On mainnet, released, or finalized.
+## DAGKnight
+
+A consensus protocol that lets confirmation times follow network conditions.
+
+When blocks travel quickly, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes an honest majority of mining power and lets each client set its own bound on network delay.
+
+Work is underway on the DAGKnight branch of Rusty Kaspa. In February 2026, Yonatan Sompolinsky proposed 25–40 milliseconds between blocks, subject to benchmarks.
+
+Sources: [KIP-2](https://github.com/kaspanet/kips/blob/master/kip-0002.md) · [DAGKnight branch](https://github.com/kaspanet/rusty-kaspa/tree/dagknight) · [DAGKnight paper](https://eprint.iacr.org/2022/1494) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+### Further research
+
+#### 100 blocks per second
+
+Crescendo cut the average time between blocks to 100 milliseconds. Reaching 10 milliseconds would likely take faster node software and changes to how miners reference DAG tips. In February 2026, Sompolinsky proposed this as a target for a 2027 hard fork.
+
+Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+#### Payments during a network split
+
+DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to hashrate keep local payments moving during a split?
+
+Sources: [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+Possible future direction
+
+## vProgs
+
+Verifiable programs that can interact in a single transaction.
+
+A transaction could read one program's state and use it to update another's. Each program would control its own state and prove its updates to Kaspa.
+
+The Rust framework is a prototype. In February 2026, Yonatan Sompolinsky proposed starting with a rollup that uses Kaspa to order transactions. Native support on L1 would require a separate hard fork.
+
+Sources: [Sompolinsky and Sutton, vProgs design](https://research.kas.pa/t/concrete-proposal-for-a-synchronously-composable-verifiable-programs-architecture/387) · [vProgs on GitHub](https://github.com/kaspanet/vprogs) · [Yonatan Sompolinsky, Feb 16, 2026](https://hashdag.medium.com/in-which-it-was-never-my-choice-to-hold-the-fire-we-found-937314149402)
+
+Earlier upgrades and releases
 
 ### Toccata
 
-Programmability on L1. Covenants carry state from one transaction to the next, and covenant IDs let nodes track the outputs that belong together. Toccata also added zero-knowledge proof verification and proofs of each application's transaction order. Activated at DAA score 474,165,565.
-
 June 30, 2026
+
+Programmability on L1. Covenants carry state from one transaction to the next, and covenant IDs let nodes track the outputs that belong together. Toccata also added zero-knowledge proof verification and proofs of each application's transaction order. Activated at DAA score 474,165,565.
 
 December 11, 2026: OpZkPrecompile is deprecated for new scripts, and the ZK SDK has been removed from Rusty Kaspa. Developers advise against both ZK verification paths for new deployments. Groth16 depends on the BN254 curve, whose security is in question, and the native RISC Zero STARK verifier can accept invalid proofs. KAS transfers and non-ZK covenants are not affected.
 
@@ -965,33 +921,33 @@ Sources: [Rusty Kaspa v2.0.0](https://github.com/kaspanet/rusty-kaspa/releases/t
 
 ### Silverscript
 
-A high-level language for covenant rules that compiles to Kaspa Script. The first stable release, v1.0.0, shipped September 9, 2026.
+v1.0.2 released November 23, 2026
 
-Latest: v1.0.2, November 23, 2026
+A high-level language for covenant rules that compiles to Kaspa Script. The first stable release, v1.0.0, shipped September 9, 2026.
 
 Sources: [Silverscript compiler](https://github.com/kaspanet/silverscript) · [Silverscript releases](https://github.com/kaspanet/silverscript/releases)
 
 ### KCC-20 fungible tokens
 
-A standard way for fungible-token covenants to describe balances and transfers, giving wallets one interface across tokens. No consensus change required.
-
 Specification finalized
+
+A standard way for fungible-token covenants to describe balances and transfers, giving wallets one interface across tokens. No consensus change required.
 
 Sources: [KCC conventions](https://github.com/kaspanet/kccs) · [KCC-20](https://github.com/kaspanet/kccs/blob/main/kcc-0020.md)
 
 ### Rusty Kaspa v2.1.0
 
-More reliable sync, with large batches downloaded in 20 MiB chunks to avoid timeouts. Also tightens limits on incoming peer messages and fixes connection leaks in the Stratum bridge.
-
 September 22, 2026
+
+More reliable sync, with large batches downloaded in 20 MiB chunks to avoid timeouts. Also tightens limits on incoming peer messages and fixes connection leaks in the Stratum bridge.
 
 Sources: [Rusty Kaspa v2.1.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.1.0)
 
 ### Crescendo
 
-Took mainnet from 1 to 10 blocks per second, made possible by the Rust rewrite. Also changed storage accounting, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.
-
 May 5, 2025
+
+Took mainnet from 1 to 10 blocks per second, made possible by the Rust rewrite. Also changed storage accounting, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.
 
 Sources: [Rusty Kaspa v1.0.0](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0) · [KIP-15](https://github.com/kaspanet/kips/blob/master/kip-0015.md) · [KIP-14](https://github.com/kaspanet/kips/blob/master/kip-0014.md)
 

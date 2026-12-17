@@ -5,45 +5,22 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/locale-registry";
 import { getNextClientMessages } from "@/i18n/messages";
 
-import { MetaPill } from "../build/ui";
 import ExternalLink from "../components/ExternalLink";
 import SectionHeading from "../components/SectionHeading";
-import { ArrowUpRightIcon } from "../components/icons";
+import { ArrowUpRightIcon, ChevronRightIcon } from "../components/icons";
 import type { PageSectionLink } from "../components/page-sections/types";
 import NextSectionsNav from "./NextSectionsNav";
 import {
   ROADMAP_CHECKED_ON,
-  itemsInStage,
-  pqaiSources,
-  sectionOrder,
-  type RoadmapItem,
-  type RoadmapStage,
+  ORI_PQAI,
+  groups,
+  itemSources,
+  topics,
+  topicSources,
+  type RoadmapItemId,
+  type RoadmapSource,
+  type Topic,
 } from "./roadmap";
-
-type NextSectionId = "pqai" | RoadmapStage;
-
-// The left column + rail layout of BUILD's Developments section.
-function SectionShell({
-  id,
-  heading,
-  children,
-}: {
-  id: NextSectionId;
-  heading: React.ReactNode;
-  children: React.ReactNode;
-}): React.JSX.Element {
-  return (
-    <section
-      id={id}
-      className="scroll-mt-32 px-6 py-16 md:scroll-mt-40 md:px-12 lg:px-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-        <div className="h-fit lg:sticky lg:top-32">{heading}</div>
-        <div className="mt-10 lg:mt-0">{children}</div>
-      </div>
-    </section>
-  );
-}
 
 export default async function NextContent({
   locale,
@@ -57,75 +34,72 @@ export default async function NextContent({
     { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
   );
 
-  const sectionLinks: PageSectionLink<NextSectionId>[] = [
-    {
-      id: "pqai",
-      label: "PQAI",
-      compactLabel: "PQAI",
-      href: "#pqai",
-      description: t("featured.title"),
-    },
-    ...sectionOrder.map((stage) => ({
-      id: stage,
-      label: t(`stages.${stage}.label`),
-      compactLabel: t(`stages.${stage}.label`),
-      href: `#${stage}` as const,
-      description: t(`stages.${stage}.description`),
-    })),
-  ];
+  const sectionLinks: PageSectionLink<Topic>[] = topics.map((id) => ({
+    id,
+    href: `#${id}`,
+    label: t(`topics.${id}.title`),
+    compactLabel: t(`topics.${id}.title`),
+    description: t(`topics.${id}.label`),
+  }));
 
-  function renderItem(item: RoadmapItem): React.JSX.Element {
-    const key = `items.${item.id}` as const;
+  function renderSources(sources: readonly RoadmapSource[]) {
     return (
-      <div key={item.id} className="relative">
-        <span
-          className="absolute top-1/2 left-[-26px] h-3.5 w-3.5 -translate-y-1/2 rounded-full border md:left-[-40px]"
-          style={{
-            background: "var(--surface)",
-            borderColor: "var(--border-subtle)",
-          }}
-        />
-        <article
-          id={item.id}
-          className="border-subtle scroll-mt-32 rounded-[26px] border p-5 md:p-6"
-          style={{ background: "var(--bg)" }}
-        >
-          {item.pqai ? (
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <MetaPill>{t("partOf")}</MetaPill>
-            </div>
-          ) : null}
-          <h3 className="text-[22px] font-medium tracking-[-0.02em]">
-            {t(`${key}.title`)}
-          </h3>
-          <p className="text-tertiary mt-3 max-w-2xl text-[15px] leading-[1.72]">
-            {t(`${key}.summary`)}
+      <p className="text-tertiary mt-3 text-[13px] leading-[1.8]">
+        {t("sourcesLabel")}:{" "}
+        {sources.map((source, index) => (
+          <Fragment key={source.href}>
+            {index > 0 ? " · " : null}
+            <ExternalLink
+              href={source.href}
+              className="text-secondary hover:text-primary underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:decoration-current"
+            >
+              {source.label}
+            </ExternalLink>
+          </Fragment>
+        ))}
+      </p>
+    );
+  }
+
+  function renderItem(id: RoadmapItemId) {
+    const historyId = groups.history.find((item) => item === id);
+    const Heading = historyId ? "h3" : "h4";
+    return (
+      <article
+        key={id}
+        id={id}
+        className="scroll-mt-36 py-5 first:pt-0 last:pb-0"
+      >
+        <Heading className="text-[19px] font-medium tracking-[-0.02em]">
+          {t(`items.${id}.title`)}
+        </Heading>
+        {historyId && (
+          <p className="text-tertiary mt-1 text-sm">
+            {t(`items.${historyId}.date`)}
           </p>
-          {item.hasDate ? (
-            <p className="text-secondary mt-3 text-[14px] font-medium">
-              {t(`${key}.date` as never)}
-            </p>
-          ) : null}
-          {item.hasNote ? (
-            <p className="text-tertiary mt-3 max-w-2xl text-[15px] leading-[1.72]">
-              {t(`${key}.note` as never)}
-            </p>
-          ) : null}
-          <p className="text-tertiary mt-4 text-[13px] leading-[1.7]">
-            {t("sourcesLabel")}:{" "}
-            {item.sources.map((source, index) => (
-              <Fragment key={source.href}>
-                {index > 0 ? " · " : null}
-                <ExternalLink
-                  href={source.href}
-                  className="text-secondary hover:text-primary underline decoration-[var(--border-subtle)] underline-offset-4 transition-colors hover:decoration-current"
-                >
-                  {source.label}
-                </ExternalLink>
-              </Fragment>
-            ))}
+        )}
+        <p className="text-tertiary mt-2 text-[15px] leading-[1.72]">
+          {t(`items.${id}.summary`)}
+        </p>
+        {(id === "toccata" || id === "pqSignatures") && (
+          <p className="text-tertiary mt-3 text-[15px] leading-[1.72]">
+            {t(`items.${id}.note`)}
           </p>
-        </article>
+        )}
+        {renderSources(itemSources[id])}
+      </article>
+    );
+  }
+
+  function renderGroup(group: Exclude<keyof typeof groups, "history">) {
+    return (
+      <div className="mt-10">
+        <h3 className="mb-5 text-[24px] font-medium tracking-[-0.025em]">
+          {t(`groups.${group}`)}
+        </h3>
+        <div className="border-subtle divide-y divide-[var(--border-subtle)] rounded-[26px] border p-5 md:p-7">
+          {groups[group].map(renderItem)}
+        </div>
       </div>
     );
   }
@@ -139,81 +113,109 @@ export default async function NextContent({
         <NextSectionsNav links={sectionLinks} />
       </NextIntlClientProvider>
 
-      {/* ── Hero ── */}
-      <section className="px-6 pt-24 pb-8 md:px-12 md:pt-28 md:pb-10 lg:px-20 lg:pt-36 lg:pb-14">
-        <div className="mx-auto max-w-6xl">
+      <section className="px-6 pt-32 pb-10 md:px-12 md:pt-28 lg:px-20 lg:pt-36 lg:pb-16">
+        <div className="mx-auto grid max-w-6xl gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
           <div className="max-w-2xl">
-            <h1 className="text-[40px] leading-[0.92] font-bold tracking-[-0.04em] sm:text-[46px] md:text-[60px] lg:text-[72px]">
+            <h1 className="text-[40px] leading-[0.96] font-bold tracking-[-0.04em] sm:text-[46px] md:text-[60px] lg:text-[72px]">
               {t("hero.heading")}
             </h1>
-            <p className="text-secondary mt-5 text-[17px] leading-[1.7] sm:text-[18px] md:text-[20px]">
+            <p className="text-secondary mt-5 max-w-lg text-[17px] leading-[1.6] md:text-[20px]">
               {t("hero.intro")}
             </p>
-            <p className="text-tertiary mt-5 text-[14px]">
+            <p className="text-tertiary mt-4 text-[14px]">
               {t("hero.checked", { date: checkedOn })}
             </p>
           </div>
+          <nav
+            aria-label={t("hero.navigation")}
+            className="divide-y divide-[var(--border-subtle)]"
+          >
+            {sectionLinks.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                className="group flex items-center justify-between gap-3 py-4"
+              >
+                <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-lg font-medium tracking-tight underline-offset-4 group-hover:underline">
+                    {link.label}
+                  </span>
+                  <span className="text-tertiary text-sm">
+                    {link.description}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-secondary rotate-90">
+                  <ChevronRightIcon size={16} />
+                </span>
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* ── PQAI proposal ── */}
-      <SectionShell
-        id="pqai"
-        heading={
-          <SectionHeading
-            label={t("featured.label")}
-            title={t("featured.title")}
-            description={t("featured.summary")}
-          />
-        }
-      >
-        <div className="max-w-2xl space-y-4 text-[16px] leading-[1.72]">
-          <p className="text-tertiary">{t("featured.motivation")}</p>
-          <p className="text-tertiary">{t("featured.keepsWorking")}</p>
-          <p className="text-tertiary">{t("featured.throughput")}</p>
-          <p className="text-secondary pt-2 text-[15px] font-medium">
-            {t("targetLabel")}: {t("featured.target")}
-          </p>
-        </div>
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <ExternalLink
-            href={pqaiSources[0].href}
-            className="btn-primary w-full justify-center sm:w-auto"
-          >
-            {t("featured.read")} <ArrowUpRightIcon />
-          </ExternalLink>
-          <ExternalLink
-            href={pqaiSources[1].href}
-            className="btn-ghost w-full justify-center sm:w-auto"
-          >
-            {pqaiSources[1].label} <ArrowUpRightIcon />
-          </ExternalLink>
-        </div>
-        <p className="text-tertiary mt-6 max-w-2xl text-[14px] leading-[1.7]">
-          {t("featured.consensusNote")}
-        </p>
-      </SectionShell>
-
-      {/* ── Stages ── */}
-      {sectionOrder.map((stage) => (
-        <SectionShell
-          key={stage}
-          id={stage}
-          heading={
-            <SectionHeading
-              title={t(`stages.${stage}.label`)}
-              description={t(`stages.${stage}.description`)}
-            />
-          }
+      {topics.map((id) => (
+        <section
+          key={id}
+          id={id}
+          className="scroll-mt-28 px-6 md:px-12 lg:scroll-mt-32 lg:px-20"
         >
-          <div className="relative pl-6 md:pl-10">
-            <div className="absolute top-2 bottom-2 left-[4px] w-0.5 bg-[var(--border-subtle)] md:left-[6px]" />
-            <div className="space-y-4">
-              {itemsInStage(stage).map(renderItem)}
+          <div className="border-subtle mx-auto grid max-w-6xl gap-5 border-t py-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16 lg:py-20">
+            <div className="h-fit lg:sticky lg:top-36">
+              <p className="text-tertiary mb-3 text-[13px] font-medium tracking-[0.08em] uppercase">
+                {t(`topics.${id}.label`)}
+              </p>
+              <SectionHeading
+                title={t(`topics.${id}.title`)}
+                description={t(`topics.${id}.description`)}
+              />
+            </div>
+            <div className="max-w-2xl min-w-0">
+              <p className="text-secondary text-[16px] leading-[1.72]">
+                {t(`topics.${id}.summary`)}
+              </p>
+              {id === "pqai" ? (
+                <>
+                  <p className="text-primary mt-4 text-[16px] leading-[1.72] font-medium">
+                    {t("topics.pqai.compatibility")}
+                  </p>
+                  <p className="text-secondary mt-4 text-[16px] leading-[1.72]">
+                    {t("topics.pqai.target")}
+                  </p>
+                  <ExternalLink
+                    href={ORI_PQAI.href}
+                    className="btn-primary mt-6"
+                  >
+                    {t("topics.pqai.read")} <ArrowUpRightIcon />
+                  </ExternalLink>
+                  {renderGroup("fork")}
+                  {renderGroup("wallets")}
+                </>
+              ) : (
+                <>
+                  <p className="text-secondary mt-4 text-[16px] leading-[1.72]">
+                    {t(`topics.${id}.implementation`)}
+                  </p>
+                  {renderSources(topicSources[id])}
+                  {id === "dagknight" && renderGroup("consensus")}
+                </>
+              )}
             </div>
           </div>
-        </SectionShell>
+        </section>
       ))}
+      <div className="px-6 pb-24 md:px-12 lg:px-20">
+        <details
+          id="live"
+          className="border-subtle mx-auto max-w-6xl scroll-mt-36 border-y"
+        >
+          <summary className="text-secondary cursor-pointer py-5 text-[16px] font-medium">
+            {t("groups.history")}
+          </summary>
+          <div className="max-w-2xl divide-y divide-[var(--border-subtle)] py-6 lg:ml-[344px]">
+            {groups.history.map(renderItem)}
+          </div>
+        </details>
+      </div>
     </>
   );
 }
