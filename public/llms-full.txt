@@ -85,7 +85,9 @@ That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks 
 
 Toccata activated on mainnet on June 30, 2026, at DAA score 474,165,565. Programmability on L1. Covenants -- the construction coined by Gregory Maxwell in a 2013 BitcoinTalk post -- are spending rules that carry state forward across transactions. They restrict who can spend and how. This is what programmability means in a UTXO-principled, verification-oriented environment like Bitcoin or Kaspa. Covenants open the way to vaults, smart wallets, and native assets. [BitcoinTalk, 2013](https://bitcointalk.org/index.php?topic=278122.msg2970937#msg2970937)
 
-Toccata is a ground-up design of OP\_CAT, the heatedly debated Bitcoin opcode. It ships a ZK proof verifier as a native opcode -- Groth16 and RISC Zero STARK verification at L1, the only L1 with native STARK verification. Block headers carry a designated sequencing commitment to application transaction ordering, enabling ZK-enforced based-apps.
+Toccata expanded Kaspa Script with native covenants, new opcodes and enabled OP\_CAT, the heatedly debated Bitcoin opcode. Block headers carry a sequencing commitment to application transaction ordering, providing infrastructure for based applications.
+
+Toccata also introduced native verification of Groth16 and RISC Zero STARK proofs at L1. Both verification paths remain active on mainnet. Rusty Kaspa has deprecated the opcode they share. Developers [advise against using either](https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b) for new production deployments. KAS transfers and non-ZK covenants are unaffected.
 
 #### Silverscript
 

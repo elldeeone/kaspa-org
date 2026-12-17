@@ -33,6 +33,15 @@ export async function LoreRoadmapSection({
       <p className="text-secondary mt-3 text-[15px] leading-[1.72]">
         {t("toccata.implementation")}
       </p>
+      <p className="text-secondary mt-3 text-[15px] leading-[1.72]">
+        {t.rich("toccata.verification", {
+          advisory: (chunks) => (
+            <LoreLink href="https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b">
+              {chunks}
+            </LoreLink>
+          ),
+        })}
+      </p>
       <h4 className="text-primary mt-5 text-[15px] font-bold">Silverscript</h4>
       <p className="text-secondary mt-2 text-[15px] leading-[1.72]">
         {t.rich("toccata.silverscript", {

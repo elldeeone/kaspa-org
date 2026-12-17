@@ -34,7 +34,8 @@
       "toccata": {
         "heading": "Toccata ハードフォーク",
         "overview": "Toccata は 2026年6月30日、メインネットの DAA スコアが 474,165,565 に達した時点で有効化されました。L1 のプログラマビリティを実現しました。コベナント -- Gregory Maxwell が 2013 年の BitcoinTalk 投稿で名付けた仕組み -- は、トランザクションをまたいで状態を引き継ぐ支出ルールです。誰がどのようにコインを使えるかを制限します。Bitcoin や Kaspa のような、UTXO の原則に基づき検証を重視する環境では、これがプログラマビリティの意味です。コベナントは、ボールト、スマートウォレット、ネイティブアセットへの道を開きます。<bitcoinTalk>BitcoinTalk、2013 年</bitcoinTalk>",
-        "implementation": "Toccata は、激しい議論の対象となっている Bitcoin のオペコード OP_CAT を根本から設計し直したものです。ZK 証明の検証器をネイティブオペコードとして搭載し、L1 で Groth16 と RISC Zero の STARK を検証します。ネイティブな STARK 検証を備える唯一の L1 です。ブロックヘッダーには、アプリケーションのトランザクション順序に対する専用のシーケンシングコミットメントが含まれ、ZK によってルールが強制される Based Apps の実現を可能にします。",
+        "implementation": "Toccata は Kaspa Script にネイティブのコベナントと新しいオペコードを追加し、Bitcoin で激しい議論を呼んだ OP_CAT を有効にしました。ブロックヘッダーにはアプリケーションのトランザクションの順序に対する暗号学的コミットメントが含まれ、Based Apps の基盤となります。",
+        "verification": "Toccata は、Groth16 と RISC Zero STARK の証明を L1 でネイティブに検証する機能も導入しました。どちらの検証方式もメインネットで引き続き有効です。Rusty Kaspa では、両方式に共通するオペコードが非推奨となりました。開発者は、新たに本番環境に導入する際に<advisory>どちらの方式も使用しないよう勧告しています</advisory>。KAS の送金と ZK を使わないコベナントに影響はありません。",
         "silverscript": "Silverscript は、Kaspa でコベナントのロジックを書くためのコンパイラです。高水準言語で書かれたコベナントのロジックを Kaspa Script にコンパイルします。v1.0.0 はタグ付けされ、公開されています。<github>Silverscript GitHub</github>"
       },
       "dagKnight": {
