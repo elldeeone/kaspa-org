@@ -107,6 +107,21 @@ test("NEXT separates the three roadmap topics from earlier releases", async ({
     roadmap.getByRole("link", { name: "Read the PQAI roadmap" }),
   ).toBeVisible();
   await expect(roadmap.locator("#pqai article")).toHaveCount(6);
+  await expect(roadmap.locator("#pqai [data-stage]")).toHaveText([
+    "Development",
+    "Planning",
+    "Development",
+    "Development",
+    "Planning",
+    "Research",
+  ]);
+  await expect(roadmap.locator("#dagknight [data-stage]")).toHaveText([
+    "Research",
+    "Research",
+  ]);
+  await expect(
+    roadmap.locator("#vprogs [data-stage], #live [data-stage]"),
+  ).toHaveCount(0);
   await expect(roadmap.locator("#pqai")).toContainText(
     "Existing Schnorr and ECDSA addresses would still work after the fork.",
   );

@@ -12,6 +12,12 @@
     "navigation": "Roadmap"
   },
   "sourcesLabel": "Sources",
+  "stages": {
+    "research": "Research",
+    "planning": "Planning",
+    "development": "Development",
+    "live": "Live"
+  },
   "topics": {
     "pqai": {
       "title": "PQAI",

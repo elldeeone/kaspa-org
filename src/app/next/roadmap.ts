@@ -53,6 +53,25 @@ export const groups = {
 } as const;
 export type RoadmapItemId = (typeof groups)[keyof typeof groups][number];
 
+// Editorial stages describe the evidence for a task, not a completion percentage.
+// Past releases already have dates or a final status in the history disclosure.
+export const stages = ["research", "planning", "development", "live"] as const;
+type TaskId = Exclude<RoadmapItemId, (typeof groups.history)[number]>;
+export const taskStages = {
+  pqSignatures: "development",
+  quhash: "planning",
+  starkOpcodes: "development",
+  kaa: "development",
+  hardwareWallets: "planning",
+  migration: "research",
+  bps100: "research",
+  netsplit: "research",
+} satisfies Record<TaskId, (typeof stages)[number]>;
+
+export function isTask(id: RoadmapItemId): id is TaskId {
+  return id in taskStages;
+}
+
 export const itemSources = {
   pqSignatures: [ORI_PQAI, TESTNET_SIGNATURES],
   quhash: [

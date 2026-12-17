@@ -13,7 +13,10 @@ import NextSectionsNav from "./NextSectionsNav";
 import {
   ORI_PQAI,
   groups,
+  isTask,
   itemSources,
+  stages,
+  taskStages,
   topics,
   topicSources,
   type RoadmapItemId,
@@ -55,21 +58,37 @@ export default async function NextContent({
   }
 
   function renderItem(id: RoadmapItemId) {
-    const historyId = groups.history.find((item) => item === id);
-    const Heading = historyId ? "h3" : "h4";
+    const stage = isTask(id) ? taskStages[id] : null;
+    const Heading = stage ? "h4" : "h3";
     return (
       <article
         key={id}
         id={id}
         className="scroll-mt-36 py-5 first:pt-0 last:pb-0"
       >
-        <Heading className="text-[19px] font-medium tracking-[-0.02em]">
-          {t(`items.${id}.title`)}
-        </Heading>
-        {historyId && (
-          <p className="text-tertiary mt-1 text-sm">
-            {t(`items.${historyId}.date`)}
-          </p>
+        <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <Heading className="text-[19px] font-medium tracking-[-0.02em]">
+            {t(`items.${id}.title`)}
+          </Heading>
+          {stage && (
+            <span
+              data-stage={stage}
+              className="text-secondary inline-flex shrink-0 items-center gap-2 text-xs sm:min-w-32"
+            >
+              <span aria-hidden="true" className="inline-flex gap-1">
+                {stages.map((step, index) => (
+                  <span
+                    key={step}
+                    className={`size-[7px] rounded-full ${index <= stages.indexOf(stage) ? "bg-[var(--accent)]" : "bg-[var(--track-bg)]"}`}
+                  />
+                ))}
+              </span>
+              {t(`stages.${stage}`)}
+            </span>
+          )}
+        </div>
+        {!isTask(id) && (
+          <p className="text-tertiary mt-1 text-sm">{t(`items.${id}.date`)}</p>
         )}
         <p className="text-tertiary mt-2 text-[15px] leading-[1.72]">
           {t(`items.${id}.summary`)}
