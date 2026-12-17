@@ -106,6 +106,9 @@ test("NEXT separates the three roadmap topics from earlier releases", async ({
   await expect(
     roadmap.getByRole("link", { name: "Read the PQAI roadmap" }),
   ).toBeVisible();
+  await expect(roadmap.locator("#pqai")).toContainText(
+    "The core developers working on PQAI are targeting the end of January 2027.",
+  );
   await expect(roadmap.locator("#pqai article")).toHaveCount(6);
   await expect(roadmap.locator("#pqai [data-stage]")).toHaveText([
     "Development",

@@ -23,9 +23,9 @@
       "title": "PQAI",
       "label": "Proposed hard fork",
       "description": "Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.",
-      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have made Ori Newman and other Kaspa contributors less confident that this assumption will hold for decades. They want to rely on hashes alone.",
+      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The goal of PQAI is to rely on hashes alone.",
       "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
-      "target": "Ori Newman is targeting the end of January 2027. Activation depends on community adoption.",
+      "target": "The core developers working on PQAI are targeting the end of January 2027. Activation depends on community adoption.",
       "read": "Read the PQAI roadmap"
     },
     "dagknight": {
@@ -53,7 +53,7 @@
     "pqSignatures": {
       "title": "Hash-based signatures",
       "summary": "One SPHINCS+ key can sign many payments. A WOTS+C key signs once, with a smaller signature that verifies faster. The open Testnet 14 pull request adds verification for SLH-DSA-SHA2-128s, a standardized SPHINCS+ variant.",
-      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. Newman estimates an optimized WOTS+C payment would take 1–2 kB with native support. He estimates Kaspa could still process 800–1,800 transactions per second."
+      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. The developers estimate that an optimized WOTS+C payment would take 1–2 kB with native support and that Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
       "title": "Stwo proofs in Kaspa Script",
@@ -69,7 +69,7 @@
     },
     "hardwareWallets": {
       "title": "Hardware wallet support",
-      "summary": "Some devices may sign with SPHINCS+ or WOTS+C directly. For others, Newman proposes using KAA to keep a Schnorr or ECDSA public key behind a hash until the owner spends. Each spend would rotate the key."
+      "summary": "Some devices may sign with SPHINCS+ or WOTS+C directly. For other devices, the plan is to use KAA to keep each Schnorr or ECDSA public key behind a hash until the owner spends. Each spend would rotate the key."
     },
     "migration": {
       "title": "Migrating existing KAS",

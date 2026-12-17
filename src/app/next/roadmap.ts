@@ -2,15 +2,16 @@
 //
 // Sourcing rule: every item must trace to a core-developer primary source
 // (their own posts, kaspanet repositories, KIPs/KCCs, papers they authored).
-// Third-party explainers are not sources. Attribute future targets to the contributor
-// who proposed them. A target for a fork is not a schedule for each feature.
+// Third-party explainers are not sources. Attribute targets to the people
+// proposing them. A post’s byline alone does not establish who set a target.
+// A target for a fork is not a schedule for each feature.
 
 export const topics = ["pqai", "dagknight", "vprogs"] as const;
 export type Topic = (typeof topics)[number];
 export type RoadmapSource = { label: string; href: string };
 
 export const ORI_PQAI: RoadmapSource = {
-  label: "Ori Newman, Dec 13, 2026",
+  label: "PQAI roadmap by Ori Newman, Dec 13, 2026",
   href: "https://someone235.medium.com/kaspas-roadmap-to-the-pqai-era-f8a2560c194e",
 };
 const TESTNET_SIGNATURES: RoadmapSource = {
