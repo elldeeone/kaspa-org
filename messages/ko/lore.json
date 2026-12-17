@@ -34,7 +34,8 @@
       "toccata": {
         "heading": "Toccata 하드포크",
         "overview": "Toccata는 2026년 6월 30일 DAA 점수가 474,165,565일 때 메인넷에서 활성화됐다. L1에서 프로그래밍이 가능해졌다. 커버넌트 -- Gregory Maxwell이 2013년 BitcoinTalk 게시물에서 이름 붙인 구조 -- 는 트랜잭션 간에 상태를 이어 가는 지출 규칙이다. 누가 어떤 방식으로 코인을 사용할 수 있는지 제한한다. Bitcoin이나 Kaspa처럼 UTXO 원칙을 따르고 검증을 중시하는 환경에서 이것이 프로그래밍 가능성의 의미다. 커버넌트는 볼트, 스마트 지갑, 네이티브 자산으로 가는 길을 연다. <bitcoinTalk>BitcoinTalk, 2013</bitcoinTalk>",
-        "implementation": "Toccata는 논쟁이 많은 Bitcoin 옵코드 OP_CAT을 처음부터 새로 설계한 것이다. Groth16과 RISC Zero STARK를 L1에서 검증하는 ZK 증명 검증기를 네이티브 옵코드로 제공하며, 네이티브 STARK 검증을 제공하는 유일한 L1이다. 블록 머리말에는 애플리케이션 트랜잭션 순서를 위한 전용 시퀀싱 커밋먼트가 담겨 ZK로 규칙을 강제하는 Based Apps를 구현할 수 있다.",
+        "implementation": "Toccata는 Kaspa Script에 네이티브 커버넌트와 새로운 옵코드를 추가하고 Bitcoin에서 많은 논쟁을 불러온 OP_CAT을 활성화했다. 블록 헤더에는 애플리케이션의 트랜잭션 순서에 대한 암호학적 커밋먼트가 포함되어 Based Apps의 기반을 제공한다.",
+        "verification": "Toccata는 Groth16과 RISC Zero STARK 증명을 L1에서 네이티브로 검증하는 기능도 도입했다. 두 검증 방식 모두 메인넷에서 여전히 활성화되어 있다. Rusty Kaspa는 두 방식이 공통으로 사용하는 옵코드를 비권장으로 지정했다. 개발자들은 운영 환경에 새로 배포할 때 <advisory>두 방식 모두 사용하지 않도록 권고한다</advisory>. KAS 전송과 ZK를 사용하지 않는 커버넌트에는 영향이 없다.",
         "silverscript": "Silverscript는 Kaspa에서 커버넌트 로직을 작성하는 컴파일러다. 고급 언어로 작성된 커버넌트 로직을 Kaspa Script로 컴파일한다. v1.0.0 버전에 태그가 붙었고 현재 사용 가능하다. <github>Silverscript GitHub</github>"
       },
       "dagKnight": {

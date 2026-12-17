@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "可编程应用",
         "title": "构建可编程应用",
-        "description": "比较 {covenants}、{basedApps} 和专用的 {inlineZk}。{fullVprogs} 仍是独立应用之间实现组合性的未来方向。",
+        "description": "比较 {covenants} 和 {basedApps}。{fullVprogs} 仍是独立应用之间实现组合性的未来方向。",
         "guide": "选择模型",
         "toccata": "Toccata 开发者指南"
       },
@@ -226,7 +226,9 @@
     "copyCommand": "复制 {docker} 命令",
     "commandCopied": "已复制 {docker} 命令",
     "dockerHub": "{dockerHub}",
-    "compile": "从源代码编译"
+    "compile": "从源代码编译",
+    "upgrade": "首次使用 <flag>--utxoindex</flag> 启动 v2.3.0 时，系统会提示你用本地数据重建旧索引。请预留额外时间。如需按契约查询，请同时启用 <flag>--covenant-index</flag>。",
+    "storage": "在剪枝节点上，<flag>--rocksdb-preset=lowio</flag> 可减少磁盘写入，但会占用更多内存。"
   },
   "tooling": {
     "heading": {
@@ -321,7 +323,7 @@
       },
       "node": {
         "title": "节点与 {rpc}",
-        "description": "运行完整基础设施，或深入探索节点技术栈。",
+        "description": "按地址分页查询 UTXO，按契约 ID 查找 UTXO，或按交易 ID 和接受交易的区块获取交易。",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "最新版本"
@@ -360,7 +362,7 @@
       "toccata": {
         "label": "已在主网上线",
         "title": "{toccata} 可编程能力",
-        "description": "{toccata} 通过契约、交易内省、ZK 验证和面向 Based Apps 的排序支持，为 {kaspa} 引入了可编程 UTXO。该功能自 2026 年 6 月 30 日起已在主网上线。"
+        "description": "{toccata} 为 {kaspa} 引入了可编程 UTXO。在生产环境中新部署应用时，请避免使用 Kaspa 的 Groth16 和 RISC Zero STARK 原生验证器。Rusty Kaspa v2.3.0 已移除 ZK SDK。"
       },
       "silverscript": {
         "label": "契约工具",
@@ -422,7 +424,7 @@
       "hardware": "运行节点需要什么硬件？",
       "toccata": "{toccata} 带来了哪些变化，主网上已启用哪些功能？",
       "covenants": "{kaspa} 中的契约是什么？",
-      "programmability": "我应该使用 {covenants}、{basedApps} 还是 {inlineZk}？",
+      "programmability": "我应该使用 {covenants} 还是 {basedApps}？",
       "silverscript": "什么是 {silverscript}？",
       "testing": "部署可编程 Kaspa 应用前应该如何测试？"
     }

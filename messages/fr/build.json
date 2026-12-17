@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "Applications programmables",
         "title": "Développer des applications programmables",
-        "description": "Comparez {covenants}, {basedApps} et l’option spécialisée {inlineZk}. {fullVprogs} reste l’orientation future pour la composition entre applications indépendantes.",
+        "description": "Comparez {covenants} et {basedApps}. {fullVprogs} reste l’orientation future pour la composition entre applications indépendantes.",
         "guide": "Choisir un modèle",
         "toccata": "Guide de développement Toccata"
       },
@@ -226,7 +226,9 @@
     "copyCommand": "Copier la commande {docker}",
     "commandCopied": "Commande {docker} copiée",
     "dockerHub": "{dockerHub}",
-    "compile": "Compiler depuis le code source"
+    "compile": "Compiler depuis le code source",
+    "upgrade": "Au premier démarrage avec <flag>--utxoindex</flag>, la version v2.3.0 propose de reconstruire les anciens index à partir des données locales. Prévoyez un délai supplémentaire. Pour interroger les covenants, activez aussi <flag>--covenant-index</flag>.",
+    "storage": "Sur les nœuds élagués, <flag>--rocksdb-preset=lowio</flag> réduit les écritures sur disque mais utilise plus de RAM."
   },
   "tooling": {
     "heading": {
@@ -321,7 +323,7 @@
       },
       "node": {
         "title": "Nœud et {rpc}",
-        "description": "Exécutez une infrastructure complète ou explorez plus en profondeur la pile des nœuds.",
+        "description": "Parcourez les UTXO par adresse avec pagination, recherchez-les par identifiant de covenant ou récupérez les transactions à partir de leurs identifiants et du bloc qui les a acceptées.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "Dernière version"
@@ -360,7 +362,7 @@
       "toccata": {
         "label": "Actif sur le réseau principal",
         "title": "Programmabilité de {toccata}",
-        "description": "{toccata} a ajouté des UTXO programmables à {kaspa} grâce aux covenants, à l’introspection des transactions, à la vérification ZK et à la prise en charge de l’ordonnancement pour les Based Apps. Il est actif sur le réseau principal depuis le 30 juin 2026."
+        "description": "{toccata} a introduit les UTXO programmables sur {kaspa}. Évitez les vérificateurs natifs de Kaspa pour Groth16 et RISC Zero STARK lors des nouvelles mises en production. Rusty Kaspa v2.3.0 a retiré le SDK ZK."
       },
       "silverscript": {
         "label": "Outils de covenant",
@@ -422,7 +424,7 @@
       "hardware": "De quel matériel ai-je besoin pour un nœud ?",
       "toccata": "Quels changements {toccata} a-t-il apportés et qu’est-ce qui est actif sur le réseau principal ?",
       "covenants": "Que sont les covenants dans {kaspa} ?",
-      "programmability": "Dois-je utiliser {covenants}, {basedApps} ou {inlineZk} ?",
+      "programmability": "Dois-je utiliser {covenants} ou {basedApps} ?",
       "silverscript": "Qu’est-ce que {silverscript} ?",
       "testing": "Comment tester une application Kaspa programmable avant son déploiement ?"
     }

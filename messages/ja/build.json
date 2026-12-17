@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "プログラマブルアプリ",
         "title": "プログラマブルアプリを構築",
-        "description": "{covenants}、{basedApps}、専門的な {inlineZk} を比較できます。{fullVprogs} は、独立したアプリ間のコンポジションに向けた将来の方向性です。",
+        "description": "{covenants}と{basedApps} を比較できます。{fullVprogs} は、独立したアプリ間のコンポジションに向けた将来の方向性です。",
         "guide": "モデルを選ぶ",
         "toccata": "Toccata 開発者ガイド"
       },
@@ -226,7 +226,9 @@
     "copyCommand": "{docker} コマンドをコピー",
     "commandCopied": "{docker} コマンドをコピーしました",
     "dockerHub": "{dockerHub}",
-    "compile": "ソースからコンパイル"
+    "compile": "ソースからコンパイル",
+    "upgrade": "v2.3.0 を <flag>--utxoindex</flag> 付きで初めて起動すると、古いインデックスをローカルデータから再構築するか確認されます。通常より時間がかかります。コベナントの検索には <flag>--covenant-index</flag> も有効にしてください。",
+    "storage": "剪定済みノードでは <flag>--rocksdb-preset=lowio</flag> でディスクへの書き込みを減らせますが、RAM の使用量は増えます。"
   },
   "tooling": {
     "heading": {
@@ -321,7 +323,7 @@
       },
       "node": {
         "title": "ノードと {rpc}",
-        "description": "ノードインフラを一式運用するか、ノードスタックをさらに詳しく調べます。",
+        "description": "アドレス別に UTXO をページ単位で取得したり、コベナント ID で検索したり、取引 ID とその取引を承認したブロックを指定して取引を取得したりできます。",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "最新リリース"
@@ -360,7 +362,7 @@
       "toccata": {
         "label": "メインネットで稼働中",
         "title": "{toccata} プログラマビリティ",
-        "description": "{toccata} は、コベナント、トランザクションのイントロスペクション、ZK 検証、Based Apps 向けシーケンシング対応を通じて、{kaspa} にプログラマブル UTXO を追加しました。2026年6月30日からメインネットで稼働しています。"
+        "description": "{toccata} で {kaspa} にプログラム可能な UTXO が導入されました。新たに本番環境に導入する際は、Kaspa の Groth16 と RISC Zero STARK のネイティブ検証機能を避けてください。Rusty Kaspa v2.3.0 で ZK SDK は削除されました。"
       },
       "silverscript": {
         "label": "コベナントツール",
@@ -422,7 +424,7 @@
       "hardware": "ノードにはどのようなハードウェアが必要ですか？",
       "toccata": "{toccata} で何が変わり、メインネットでは何が有効になっていますか？",
       "covenants": "{kaspa} のコベナントとは何ですか？",
-      "programmability": "{covenants}、{basedApps}、{inlineZk} のどれを使うべきですか？",
+      "programmability": "{covenants}と{basedApps} のどちらを使うべきですか？",
       "silverscript": "{silverscript} とは何ですか？",
       "testing": "プログラマブルな Kaspa アプリはデプロイ前にどのようにテストすればよいですか？"
     }

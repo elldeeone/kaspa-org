@@ -34,7 +34,8 @@
       "toccata": {
         "heading": "Toccata 硬分叉",
         "overview": "Toccata 于 2026 年 6 月 30 日在主网激活，当时 DAA 分数为 474,165,565。L1 由此具备可编程性。契约——Gregory Maxwell 在 2013 年一篇 BitcoinTalk 帖子中提出的概念——是在交易之间延续状态的花费规则。它限制谁可以花费，以及如何花费。在 Bitcoin 或 Kaspa 这样遵循 UTXO 原则、重视验证的环境中，这就是可编程性的含义。契约为保险库、智能钱包和原生资产开辟了道路。<bitcoinTalk>BitcoinTalk，2013 年</bitcoinTalk>",
-        "implementation": "Toccata 从头设计了备受争议的 Bitcoin 操作码 OP_CAT。它将 ZK 证明验证器作为原生操作码提供，可在 L1 验证 Groth16 和 RISC Zero STARK，是唯一支持原生 STARK 验证的 L1。区块头包含专门针对应用交易顺序的排序承诺，使通过 ZK 强制执行规则的 Based Apps 成为可能。",
+        "implementation": "Toccata 为 Kaspa Script 新增了原生契约和新的操作码，并启用了在 Bitcoin 社区引发激烈讨论的 OP_CAT。区块头包含对应用交易顺序的密码学承诺，为 Based Apps 提供了基础设施。",
+        "verification": "Toccata 还引入了在 L1 原生验证 Groth16 和 RISC Zero STARK 证明的功能。两种验证方式在主网上仍然有效。Rusty Kaspa 已将两者共用的操作码标记为弃用。开发者建议在生产环境中新部署应用时<advisory>避免使用这两种方式</advisory>。KAS 转账和不使用 ZK 的契约不受影响。",
         "silverscript": "Silverscript 是用于在 Kaspa 上编写契约逻辑的编译器。它将高级语言编写的契约逻辑编译为 Kaspa Script。v1.0.0 已打上版本标签，现已可用。<github>Silverscript GitHub</github>"
       },
       "dagKnight": {

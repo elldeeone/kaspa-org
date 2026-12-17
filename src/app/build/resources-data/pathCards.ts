@@ -58,7 +58,6 @@ export function useChoosePathCards(): PathCard[] {
           basedApps: terms.basedApps,
           covenants: terms.covenants,
           fullVprogs: terms.fullVprogs,
-          inlineZk: terms.inlineZk,
         }),
         links: [
           {

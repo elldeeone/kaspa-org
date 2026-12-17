@@ -196,7 +196,7 @@
       "programmability": {
         "tier": "프로그래머블 앱",
         "title": "프로그래머블 앱 구축",
-        "description": "{covenants}, {basedApps}, 전문 옵션인 {inlineZk}를 비교하세요. {fullVprogs}는 독립 앱 간 컴포지션을 위한 미래 방향입니다.",
+        "description": "{covenants}와 {basedApps}를 비교하세요. {fullVprogs}는 독립 앱 간 컴포지션을 위한 미래 방향입니다.",
         "guide": "방식 선택",
         "toccata": "Toccata 개발자 가이드"
       },
@@ -226,7 +226,9 @@
     "copyCommand": "{docker} 명령 복사",
     "commandCopied": "{docker} 명령이 복사되었습니다",
     "dockerHub": "{dockerHub}",
-    "compile": "소스에서 컴파일"
+    "compile": "소스에서 컴파일",
+    "upgrade": "v2.3.0을 <flag>--utxoindex</flag> 옵션으로 처음 시작하면 로컬 데이터로 이전 인덱스를 다시 빌드할지 확인합니다. 추가 시간이 필요합니다. 커버넌트 조회에는 <flag>--covenant-index</flag>도 활성화하세요.",
+    "storage": "프루닝 노드에서 <flag>--rocksdb-preset=lowio</flag>를 사용하면 디스크 쓰기가 줄지만 RAM 사용량이 늘어납니다."
   },
   "tooling": {
     "heading": {
@@ -321,7 +323,7 @@
       },
       "node": {
         "title": "노드 및 {rpc}",
-        "description": "전체 인프라를 실행하거나 노드 스택을 더 깊이 살펴보세요.",
+        "description": "주소별로 UTXO를 페이지 단위로 조회하거나, 커버넌트 ID로 검색하거나, 트랜잭션 ID와 해당 트랜잭션을 승인한 블록을 지정해 트랜잭션을 가져올 수 있습니다.",
         "links": {
           "rustyKaspa": "{rustyKaspa}",
           "release": "최신 릴리스"
@@ -360,7 +362,7 @@
       "toccata": {
         "label": "메인넷에서 사용 가능",
         "title": "{toccata} 프로그래머빌리티",
-        "description": "{toccata}는 커버넌트, 트랜잭션 내부 조회, ZK 검증 및 Based Apps용 시퀀싱 지원을 통해 {kaspa}에 프로그래밍 가능한 UTXO를 추가했습니다. 2026년 6월 30일부터 메인넷에서 가동 중입니다."
+        "description": "{toccata}로 {kaspa}에 프로그래밍 가능한 UTXO가 도입되었습니다. 새로운 운영 환경에 배포할 때는 Kaspa의 Groth16 및 RISC Zero STARK 네이티브 검증기를 피하세요. Rusty Kaspa v2.3.0에서 ZK SDK가 제거되었습니다."
       },
       "silverscript": {
         "label": "커버넌트 도구",
@@ -422,7 +424,7 @@
       "hardware": "노드에 어떤 하드웨어가 필요한가요?",
       "toccata": "{toccata}로 어떤 변경이 있었고 메인넷에서 무엇이 활성화되었나요?",
       "covenants": "{kaspa}의 커버넌트란 무엇인가요?",
-      "programmability": "{covenants}, {basedApps}, {inlineZk} 중 무엇을 사용해야 하나요?",
+      "programmability": "{covenants}와 {basedApps} 중 무엇을 사용해야 하나요?",
       "silverscript": "{silverscript}란 무엇인가요?",
       "testing": "프로그래머블 Kaspa 앱을 배포하기 전에 어떻게 테스트해야 하나요?"
     }
