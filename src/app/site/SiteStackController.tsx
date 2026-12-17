@@ -101,6 +101,23 @@ export default function SiteStackController({
       current = id;
     };
 
+    // Next can finish committing the initial route's metadata after the reader
+    // has already scrolled into a different page. Only correct that stale title.
+    const initialTitle = document.getElementById(`page-${initialPage}`)?.dataset
+      .stackTitle;
+    const titleObserver = new MutationObserver(() => {
+      if (current === initialPage || document.title !== initialTitle) return;
+      const page = byPath.get(window.location.pathname);
+      if (page?.dataset.stackPage !== current) return;
+      const title = page.dataset.stackTitle;
+      if (title && title !== document.title) document.title = title;
+    });
+    titleObserver.observe(document.head, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
     const saveOffset = (): void => {
       if (isScrollLocked()) return;
       const page = document.getElementById(`page-${current}`);
@@ -247,6 +264,7 @@ export default function SiteStackController({
     window.addEventListener("resize", onScroll);
     window.addEventListener("popstate", onPopState);
     return () => {
+      titleObserver.disconnect();
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("scrollend", onScrollEnd);
