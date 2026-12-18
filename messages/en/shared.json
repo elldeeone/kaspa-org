@@ -51,30 +51,46 @@
       "beta": "Beta",
       "betaTitle": "This feature is in active development — occasional issues may occur",
       "betaAria": "Beta — occasional issues may occur",
-      "poweredBy": "Powered by <provider>kaspa.news/ask</provider>",
+      "poweredBy": "Powered by <provider>lab.kaspa.news</provider>",
       "collapsePanel": "Collapse panel",
       "expandPanel": "Expand panel",
       "closePanel": "Close panel",
       "placeholder": "Ask anything...",
       "sendMessage": "Send message",
+      "privacyNotice": "Questions and answers are saved by <lab>Kaspa Knowledge Lab</lab>. Do not share private keys or recovery phrases.",
+      "privacyInfoLabel": "Privacy notice",
       "welcomeHeading": "Ask anything about Kaspa",
       "welcomeBody": "Get quick answers below, or open a full conversation with your preferred AI.",
       "ownAiDivider": "or use your own AI",
       "ownAiLabel": "Use your own AI:",
       "sources": "{count, plural, =0 {Sources} other {Sources (#)}}",
       "copy": "copy",
-      "copied": "copied"
+      "copied": "copied",
+      "newChat": "New chat",
+      "stopGenerating": "Stop generating",
+      "simplify": "Simplify",
+      "simplified": "Simplified"
     },
     "suggestions": {
       "kaspaPurpose": "What does Kaspa solve?",
       "blockTimes": "What are the block times?",
       "decentralization": "Why is real-time decentralization important?",
-      "premine": "Was there a premine?"
+      "premine": "Was there a premine?",
+      "liveHashrate": "What is Kaspa's current hashrate?",
+      "ghostdag": "How does GHOSTDAG work?",
+      "dagknight": "How is DAGKnight different from GHOSTDAG?",
+      "hodlWallet": "Which Kaspa wallet should I choose?",
+      "hodlBackup": "How do I safely back up my wallet?",
+      "hodlFees": "What are Kaspa transaction fees right now?",
+      "buildStart": "How do I get started building on Kaspa?",
+      "buildCovenants": "How do covenants work on Kaspa?",
+      "buildSdk": "How does the Rusty Kaspa WASM SDK work?",
+      "buildNode": "Do I need to run my own Kaspa node?"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "AtomicArc-ing safely...",

@@ -51,30 +51,46 @@
       "beta": "Beta",
       "betaTitle": "Diese Funktion wird aktiv entwickelt – gelegentlich können Probleme auftreten",
       "betaAria": "Beta – gelegentlich können Probleme auftreten",
-      "poweredBy": "Unterstützt von <provider>kaspa.news/ask</provider>",
+      "poweredBy": "Unterstützt von <provider>lab.kaspa.news</provider>",
       "collapsePanel": "Panel einklappen",
       "expandPanel": "Panel ausklappen",
       "closePanel": "Panel schließen",
       "placeholder": "Frag einfach ...",
       "sendMessage": "Nachricht senden",
+      "privacyNotice": "Fragen und Antworten werden von <lab>Kaspa Knowledge Lab</lab> gespeichert. Teile niemals private Schlüssel oder Wiederherstellungsphrasen.",
+      "privacyInfoLabel": "Datenschutzhinweis",
       "welcomeHeading": "Frag, was du über Kaspa wissen möchtest",
       "welcomeBody": "Erhalte unten schnelle Antworten oder öffne eine vollständige Unterhaltung mit deiner bevorzugten KI.",
       "ownAiDivider": "oder verwende deine eigene KI",
       "ownAiLabel": "Eigene KI verwenden:",
       "sources": "{count, plural, =0 {Quellen} other {Quellen (#)}}",
       "copy": "kopieren",
-      "copied": "kopiert"
+      "copied": "kopiert",
+      "newChat": "Neuer Chat",
+      "stopGenerating": "Antwort stoppen",
+      "simplify": "Vereinfachen",
+      "simplified": "Vereinfacht"
     },
     "suggestions": {
       "kaspaPurpose": "Welches Problem löst Kaspa?",
       "blockTimes": "Wie lang sind die Blockzeiten?",
       "decentralization": "Warum ist Echtzeit-Dezentralisierung wichtig?",
-      "premine": "Gab es ein Premine?"
+      "premine": "Gab es ein Premine?",
+      "liveHashrate": "Wie hoch ist Kaspas aktuelle Hashrate?",
+      "ghostdag": "Wie funktioniert GHOSTDAG?",
+      "dagknight": "Wie unterscheidet sich DAGKnight von GHOSTDAG?",
+      "hodlWallet": "Welche Kaspa-Wallet sollte ich wählen?",
+      "hodlBackup": "Wie sichere ich meine Wallet richtig?",
+      "hodlFees": "Wie hoch sind Kaspas Transaktionsgebühren aktuell?",
+      "buildStart": "Wie starte ich mit der Entwicklung auf Kaspa?",
+      "buildCovenants": "Wie funktionieren Covenants auf Kaspa?",
+      "buildSdk": "Wie funktioniert das Rusty-Kaspa-WASM-SDK?",
+      "buildNode": "Muss ich einen eigenen Kaspa-Node betreiben?"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "AtomicArc wird sicher ausgeführt ...",

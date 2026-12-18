@@ -110,6 +110,22 @@ test.describe("when Kaspa AI is enabled", () => {
       "href",
       publicLlmsHrefPattern,
     );
+    await expect(page.getByRole("link", { name: /^Grok$/ })).toHaveAttribute(
+      "href",
+      /grok\.com\/\?q=.*llms\.txt/i,
+    );
+    await expect(page.getByRole("link", { name: /^Perplexity$/ })).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByRole("button", { name: "How do covenants work on Kaspa?" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(/do not share private keys or recovery phrases/i),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /^Kaspa Knowledge Lab$/i }),
+    ).toHaveAttribute("href", "https://lab.kaspa.news/docs#privacy");
 
     await sendLauncherQuestion(page, "What is Kaspa?");
 
@@ -121,6 +137,124 @@ test.describe("when Kaspa AI is enabled", () => {
 
     await expect(page.getByRole("link", { name: "Kaspa docs" })).toBeVisible();
     await expect(page.getByRole("button", { name: /^copy$/i })).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /lab\.kaspa\.news/i }),
+    ).toHaveAttribute("href", "https://lab.kaspa.news");
+    await page.getByRole("button", { name: /privacy notice/i }).click();
+    await expect(
+      page.getByRole("tooltip", {
+        name: /do not share private keys or recovery phrases/i,
+      }),
+    ).toBeVisible();
+  });
+
+  test("AI launcher streams SSE answers, supports Simplify, follow-up history, and New chat", async ({
+    page,
+  }) => {
+    const capturedBodies: Array<{
+      messages?: Array<{ role: string; content: string }>;
+      simple?: boolean;
+      stream?: boolean;
+    }> = [];
+
+    await page.route("**/api/ask", async (route) => {
+      capturedBodies.push(route.request().postDataJSON());
+      const callIndex = capturedBodies.length;
+
+      const sseBody =
+        callIndex === 1
+          ? [
+              ": still working",
+              "",
+              "event: token",
+              'data: "GHOSTDAG orders "',
+              "",
+              "event: token",
+              'data: "parallel blocks."',
+              "",
+              "event: done",
+              `data: ${JSON.stringify({
+                answer:
+                  "GHOSTDAG orders parallel blocks [\\[1\\]](https://github.com/kaspanet/research).\n\n### Sources\n- [1] [Research paper](https://github.com/kaspanet/research)",
+                rawAnswer: "GHOSTDAG orders parallel blocks [1].",
+                requestId: "req_test_1",
+              })}`,
+              "",
+            ].join("\n")
+          : callIndex === 2
+            ? [
+                "event: done",
+                `data: ${JSON.stringify({
+                  answer:
+                    "Think of GHOSTDAG like a multi-lane highway instead of a single lane.",
+                  rawAnswer:
+                    "Think of GHOSTDAG like a multi-lane highway instead of a single lane.",
+                  requestId: "req_test_2",
+                })}`,
+                "",
+              ].join("\n")
+            : [
+                "event: done",
+                `data: ${JSON.stringify({
+                  answer: "DAGKnight removes the fixed k parameter.",
+                  rawAnswer: "DAGKnight removes the fixed k parameter.",
+                  requestId: "req_test_3",
+                })}`,
+                "",
+              ].join("\n");
+
+      await route.fulfill({
+        status: 200,
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+        },
+        body: sseBody,
+      });
+    });
+
+    await page.goto("/");
+    await page.getByRole("button", { name: /^ask anything$/i }).click();
+    await expect(
+      page.getByRole("button", { name: "What is Kaspa's current hashrate?" }),
+    ).toBeVisible();
+
+    await sendLauncherQuestion(page, "What is GHOSTDAG?");
+    await expect(
+      page.getByText(/GHOSTDAG orders parallel blocks/i),
+    ).toBeVisible();
+    await expect(page.getByText("Sources (1)")).toBeVisible();
+
+    await page.getByRole("button", { name: /^simplify$/i }).click();
+    await expect(
+      page.getByText(/multi-lane highway instead of a single lane/i),
+    ).toBeVisible();
+    await expect(page.getByText(/^simplified$/i)).toBeVisible();
+
+    await sendLauncherQuestion(page, "How is DAGKnight different?");
+    await expect(
+      page.getByText("DAGKnight removes the fixed k parameter."),
+    ).toBeVisible();
+
+    expect(capturedBodies).toHaveLength(3);
+    expect(capturedBodies[0]?.stream).toBe(true);
+    expect(capturedBodies[1]?.simple).toBe(true);
+    expect(capturedBodies[1]?.messages).toEqual([
+      { role: "user", content: "What is GHOSTDAG?" },
+    ]);
+    expect(capturedBodies[2]?.messages).toEqual([
+      { role: "user", content: "What is GHOSTDAG?" },
+      {
+        role: "assistant",
+        content:
+          "Think of GHOSTDAG like a multi-lane highway instead of a single lane.",
+      },
+      { role: "user", content: "How is DAGKnight different?" },
+    ]);
+
+    await page.getByRole("button", { name: /^new chat$/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /ask anything about kaspa/i }),
+    ).toBeVisible();
   });
 
   test("AI launcher shows a fallback when the ASK request fails", async ({
@@ -143,5 +277,29 @@ test.describe("when Kaspa AI is enabled", () => {
     await sendLauncherQuestion(page, "What is Kaspa?");
 
     await expect(page.getByText(genericAiError)).toBeVisible();
+  });
+
+  test("AI launcher renders translated UI on non-English locales", async ({
+    page,
+  }) => {
+    await page.goto("/es");
+
+    const openLauncherButton = page.getByRole("button", {
+      name: /^pregunta lo que quieras$/i,
+    });
+    await expect(openLauncherButton).toBeVisible();
+    await openLauncherButton.click();
+
+    await expect(
+      page.getByRole("heading", {
+        name: /pregunta lo que quieras sobre kaspa/i,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByPlaceholder("Pregunta lo que quieras..."),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "¿Qué problema resuelve Kaspa?" }),
+    ).toBeVisible();
   });
 });

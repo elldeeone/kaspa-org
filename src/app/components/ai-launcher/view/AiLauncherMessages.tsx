@@ -11,6 +11,7 @@ type AiLauncherMessagesProps = {
   messages: Message[];
   messagesEndRef: RefObject<HTMLDivElement | null>;
   onCopy: (messageId: number, text: string) => Promise<void>;
+  onSimplify: (messageId: number) => void;
 };
 
 type ParsedAnswer = {
@@ -57,6 +58,19 @@ function parseAnswer(markdown: string): ParsedAnswer {
   };
 }
 
+function isSafeExternalHref(href: string | undefined): href is string {
+  if (!href) {
+    return false;
+  }
+
+  try {
+    const parsed = new URL(href);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 function MarkdownContent({
   markdown,
 }: {
@@ -65,11 +79,14 @@ function MarkdownContent({
   return (
     <ReactMarkdown
       components={{
-        a: ({ href, children }) => (
-          <a href={href} target="_blank" rel="noopener noreferrer">
-            {children}
-          </a>
-        ),
+        a: ({ href, children }) =>
+          isSafeExternalHref(href) ? (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              {children}
+            </a>
+          ) : (
+            <span>{children}</span>
+          ),
       }}
     >
       {markdown}
@@ -84,12 +101,15 @@ export function AiLauncherMessages({
   messages,
   messagesEndRef,
   onCopy,
+  onSimplify,
 }: AiLauncherMessagesProps): React.JSX.Element {
   const t = useTranslations("shared.ai.launcher");
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 py-6">
-      {messages.map((message) => {
+      {messages.map((message, index) => {
+        const isStreamingMessage =
+          isTyping && index === messages.length - 1 && message.role === "ai";
         const parsedAnswer =
           message.role === "ai" && message.text
             ? parseAnswer(message.text)
@@ -134,19 +154,38 @@ export function AiLauncherMessages({
                       </div>
                     </details>
                   ) : null}
-                  <div
-                    className="mt-3 flex items-center gap-2 border-t pt-3"
-                    style={{ borderColor: "var(--border-subtle)" }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onCopy(message.id, message.text)}
-                      className="rounded-md border px-2.5 py-1 text-[12px] text-[var(--text-secondary)] transition-colors"
+                  {!isStreamingMessage && !message.isError ? (
+                    <div
+                      className="mt-3 flex items-center gap-2 border-t pt-3"
                       style={{ borderColor: "var(--border-subtle)" }}
                     >
-                      {copiedMessageId === message.id ? t("copied") : t("copy")}
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={() => onCopy(message.id, message.text)}
+                        className="rounded-md border px-2.5 py-1 text-[12px] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+                        style={{ borderColor: "var(--border-subtle)" }}
+                      >
+                        {copiedMessageId === message.id
+                          ? t("copied")
+                          : t("copy")}
+                      </button>
+                      {!message.isSimplified ? (
+                        <button
+                          type="button"
+                          disabled={isTyping}
+                          onClick={() => onSimplify(message.id)}
+                          className="rounded-md border px-2.5 py-1 text-[12px] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50"
+                          style={{ borderColor: "var(--border-subtle)" }}
+                        >
+                          {t("simplify")}
+                        </button>
+                      ) : (
+                        <span className="text-[11px] text-[var(--text-muted)]">
+                          {t("simplified")}
+                        </span>
+                      )}
+                    </div>
+                  ) : null}
                 </>
               ) : (
                 message.text

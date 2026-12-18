@@ -59,7 +59,7 @@ Then fill in the real values:
 
 ```bash
 NEXT_PUBLIC_KASPA_AI_ENABLED=false
-KASPA_NEWS_ASK_API_KEY=your_kaspa_news_partner_key
+KASPA_LAB_API_KEY=your_kaspa_knowledge_lab_key
 NEXT_PUBLIC_PUBLIC_SITE_ORIGIN=https://kaspa.org
 ```
 
@@ -67,9 +67,11 @@ When `NEXT_PUBLIC_KASPA_AI_ENABLED` is not set to `true`, the bottom launcher,
 page-level AI buttons, suggested question pills, and ASK entry points are hidden.
 The `/api/ask` route returns `503` without calling the upstream service.
 
-`KASPA_NEWS_ASK_API_KEY` is a private server-side key for
-`https://kaspa.news/api/ask`. Do not expose it through browser JavaScript,
-`NEXT_PUBLIC_*` variables, or static frontend bundles.
+`KASPA_LAB_API_KEY` is a private server-side key (`klab_...`) for the Kaspa
+News Knowledge Lab API (`https://lab-api.kaspa.news/v1/ask`, overridable with
+`KASPA_LAB_API_URL`). Legacy `KASPA_NEWS_ASK_API_KEY` / `KASPA_NEWS_ASK_API_URL`
+names remain supported as fallbacks. Do not expose keys through browser
+JavaScript, `NEXT_PUBLIC_*` variables, or static frontend bundles.
 
 `NEXT_PUBLIC_PUBLIC_SITE_ORIGIN` should point at a public site URL whose
 `/llms.txt` file external AI tools can actually fetch.
@@ -77,15 +79,16 @@ The `/api/ask` route returns `503` without calling the upstream service.
 `NEXT_DEV_ALLOWED_ORIGINS` remains available if you need to allow extra custom
 development origins beyond the defaults used by `npm run dev:lan`.
 
-The `/api/ask` route follows the current Kaspa.news partner API contract. It
-posts server-side to `https://kaspa.news/api/ask` with `op: "query"`,
-`question`, `stream: false`, and `mode: "knowledge"`, then returns the
-non-streaming `answer` JSON to the browser. The upstream answer can include raw
-HTML anchor tags in its source list; `src/app/api/ask/answer.ts` normalizes
-http/https anchors into Markdown links before the client renders the response.
-The route uses the Node runtime plus `node:https` for the upstream request
-because Node/Next `fetch` adds browser-style fetch metadata that Kaspa.news
-currently rejects on the private partner-key endpoint.
+The `/api/ask` route proxies server-side to
+`https://lab-api.kaspa.news/v1/ask` with `question`, up to 3 prior conversation
+turns in `history`, `references: true`, and `stream: true` (SSE) when the client
+accepts `text/event-stream` (or non-streaming JSON otherwise). When numbered
+references are returned, `src/app/api/ask/answer.ts` linkifies validated
+`https://` citations and formats a collapsible `### Sources` Markdown section
+before sending the final answer to the client, while preserving the exact raw
+upstream answer for multi-turn `history`. The route uses the Node runtime plus
+`node:https` with an explicit `Content-Length` header per the Knowledge Lab
+OpenAPI specification.
 
 ## Quality Checks
 
@@ -189,8 +192,8 @@ when a browser suite fails.
 - The AI launcher requires both `NEXT_PUBLIC_KASPA_AI_ENABLED` and the
   route-locale capability in `src/i18n/site-capabilities.ts`; keep the deployment
   flag false until a working ASK backend is available.
-- When enabled, the AI launcher sends questions through `src/app/api/ask/route.ts`, so the browser never sees the private Kaspa.news ASK key.
-- ASK source-link formatting is normalized server-side in `src/app/api/ask/answer.ts`; do not enable raw HTML rendering in the chat UI to handle upstream links.
+- When enabled, the AI launcher sends questions through `src/app/api/ask/route.ts`, so the browser never sees the private Knowledge Lab API key.
+- Citation and source formatting is normalized server-side in `src/app/api/ask/answer.ts`; do not enable raw HTML rendering in the chat UI to handle upstream links.
 - Keep the ASK route on the Node runtime; using server-side `fetch` for the private Kaspa.news endpoint can be rejected as browser-style traffic.
 
 ## Content Checklist

@@ -1,13 +1,14 @@
 import type { FormEvent, RefObject } from "react";
 import { useTranslations } from "next-intl";
 
-import { SendIcon } from "../icons";
+import { SendIcon, StopIcon } from "../icons";
 
 type AiLauncherInputBarProps = {
   input: string;
   inputRef: RefObject<HTMLInputElement | null>;
   isTyping: boolean;
   onChangeInput: (value: string) => void;
+  onStop: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
 
@@ -16,6 +17,7 @@ export function AiLauncherInputBar({
   inputRef,
   isTyping,
   onChangeInput,
+  onStop,
   onSubmit,
 }: AiLauncherInputBarProps): React.JSX.Element {
   const t = useTranslations("shared.ai.launcher");
@@ -34,21 +36,38 @@ export function AiLauncherInputBar({
           value={input}
           onChange={(event) => onChangeInput(event.target.value)}
           placeholder={t("placeholder")}
+          maxLength={12000}
           className="flex-1 bg-transparent text-[16px] text-foreground outline-none placeholder:text-(--text-muted)"
           disabled={isTyping}
         />
-        <button
-          type="submit"
-          disabled={!canSend}
-          aria-label={t("sendMessage")}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-all"
-          style={{
-            background: canSend ? "var(--btn-primary-bg)" : "transparent",
-            color: canSend ? "var(--btn-primary-text)" : "var(--text-muted)",
-          }}
-        >
-          <SendIcon size={14} />
-        </button>
+        {isTyping ? (
+          <button
+            type="button"
+            onClick={onStop}
+            aria-label={t("stopGenerating")}
+            title={t("stopGenerating")}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors hover:text-[var(--text-primary)]"
+            style={{
+              borderColor: "var(--border-subtle)",
+              color: "var(--text-secondary)",
+            }}
+          >
+            <StopIcon size={14} />
+          </button>
+        ) : (
+          <button
+            type="submit"
+            disabled={!canSend}
+            aria-label={t("sendMessage")}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-all"
+            style={{
+              background: canSend ? "var(--btn-primary-bg)" : "transparent",
+              color: canSend ? "var(--btn-primary-text)" : "var(--text-muted)",
+            }}
+          >
+            <SendIcon size={14} />
+          </button>
+        )}
       </div>
     </form>
   );

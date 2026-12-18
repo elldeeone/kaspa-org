@@ -92,7 +92,11 @@ test("every registered locale publishes the complete route set", () => {
   assert.equal(resolveSupportedLocale("ES"), spanishLocale);
   assert.equal(resolveLocale("es"), spanishLocale);
   for (const routeId of routeIds) {
-    assert.equal(isAiAvailable(routeId, spanishLocale), false, routeId);
+    assert.equal(
+      isAiAvailable(routeId, spanishLocale),
+      isAiAvailable(routeId, defaultLocale),
+      routeId,
+    );
   }
 
   assert.deepEqual(

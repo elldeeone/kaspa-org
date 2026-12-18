@@ -51,30 +51,46 @@
       "beta": "测试版",
       "betaTitle": "此功能正在积极开发中，偶尔可能出现问题",
       "betaAria": "测试版，偶尔可能出现问题",
-      "poweredBy": "由 <provider>kaspa.news/ask</provider> 提供支持",
+      "poweredBy": "由 <provider>lab.kaspa.news</provider> 提供支持",
       "collapsePanel": "收起面板",
       "expandPanel": "展开面板",
       "closePanel": "关闭面板",
       "placeholder": "请输入问题…",
       "sendMessage": "发送消息",
+      "privacyNotice": "问题和回答会保存在 <lab>Kaspa Knowledge Lab</lab>。请勿分享私钥或助记词。",
+      "privacyInfoLabel": "隐私提示",
       "welcomeHeading": "关于 Kaspa，有问必答",
       "welcomeBody": "可在下方快速获取答案，也可以使用您偏好的 AI 开启完整对话。",
       "ownAiDivider": "或使用您自己的 AI",
       "ownAiLabel": "使用您自己的 AI：",
       "sources": "{count, plural, =0 {来源} other {来源（#）}}",
       "copy": "复制",
-      "copied": "已复制"
+      "copied": "已复制",
+      "newChat": "新对话",
+      "stopGenerating": "停止生成",
+      "simplify": "通俗解释",
+      "simplified": "已简化"
     },
     "suggestions": {
       "kaspaPurpose": "Kaspa 解决了什么问题？",
       "blockTimes": "区块时间是多少？",
       "decentralization": "实时去中心化为什么重要？",
-      "premine": "是否存在预挖？"
+      "premine": "是否存在预挖？",
+      "liveHashrate": "Kaspa 当前的算力是多少？",
+      "ghostdag": "GHOSTDAG 是如何工作的？",
+      "dagknight": "DAGKnight 和 GHOSTDAG 有什么区别？",
+      "hodlWallet": "我应该选择哪款 Kaspa 钱包？",
+      "hodlBackup": "如何安全备份我的钱包？",
+      "hodlFees": "目前 Kaspa 的交易手续费是多少？",
+      "buildStart": "如何开始在 Kaspa 上进行开发？",
+      "buildCovenants": "Kaspa 上的合约限制（Covenants）如何运作？",
+      "buildSdk": "Rusty Kaspa WASM SDK 是如何工作的？",
+      "buildNode": "我需要运行自己的 Kaspa 节点吗？"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "正在安全地执行 AtomicArc…",

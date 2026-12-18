@@ -1,5 +1,6 @@
 import type { FormEvent, RefObject } from "react";
 
+import type { SuggestedQuestionKey } from "./constants";
 import type { Message, PanelState, ProviderLink } from "./types";
 import { AiLauncherCollapsedBar } from "./view/AiLauncherCollapsedBar";
 import { AiLauncherHeader } from "./view/AiLauncherHeader";
@@ -21,11 +22,15 @@ type AiLauncherViewProps = {
   panelState: PanelState;
   providerLinks: readonly ProviderLink[];
   renderPanel: boolean;
+  suggestionKeys: readonly SuggestedQuestionKey[];
   onChangeInput: (value: string) => void;
   onClose: () => void;
   onCopy: (messageId: number, text: string) => Promise<void>;
   onOpen: () => void;
+  onReset: () => void;
   onSendMessage: (text: string) => void;
+  onSimplify: (messageId: number) => void;
+  onStop: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onToggleSize: () => void;
 };
@@ -43,11 +48,15 @@ export function AiLauncherView({
   panelState,
   providerLinks,
   renderPanel,
+  suggestionKeys,
   onChangeInput,
   onClose,
   onCopy,
   onOpen,
+  onReset,
   onSendMessage,
+  onSimplify,
+  onStop,
   onSubmit,
   onToggleSize,
 }: AiLauncherViewProps): React.JSX.Element {
@@ -86,7 +95,9 @@ export function AiLauncherView({
               }}
             >
               <AiLauncherHeader
+                hasMessages={messages.length > 0}
                 onClose={onClose}
+                onReset={onReset}
                 onToggleSize={onToggleSize}
                 panelState={panelState}
               />
@@ -96,6 +107,7 @@ export function AiLauncherView({
                   <AiLauncherWelcome
                     onSendMessage={onSendMessage}
                     providerLinks={providerLinks}
+                    suggestionKeys={suggestionKeys}
                   />
                 ) : (
                   <AiLauncherMessages
@@ -105,6 +117,7 @@ export function AiLauncherView({
                     messages={messages}
                     messagesEndRef={messagesEndRef}
                     onCopy={onCopy}
+                    onSimplify={onSimplify}
                   />
                 )}
               </div>
@@ -118,6 +131,7 @@ export function AiLauncherView({
                 inputRef={inputRef}
                 isTyping={isTyping}
                 onChangeInput={onChangeInput}
+                onStop={onStop}
                 onSubmit={onSubmit}
               />
             </div>
