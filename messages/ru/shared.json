@@ -50,30 +50,46 @@
       "beta": "Бета",
       "betaTitle": "Эта функция находится в активной разработке — время от времени могут возникать проблемы.",
       "betaAria": "Бета-версия — иногда могут возникать проблемы.",
-      "poweredBy": "Работает на базе <provider>kaspa.news/ask</provider>",
+      "poweredBy": "Работает на базе <provider>lab.kaspa.news</provider>",
       "collapsePanel": "Свернуть панель",
       "expandPanel": "Развернуть панель",
       "closePanel": "Закрыть панель",
       "placeholder": "Задайте любой вопрос...",
       "sendMessage": "Отправить сообщение",
+      "privacyNotice": "Вопросы и ответы сохраняются в <lab>Kaspa Knowledge Lab</lab>. Не отправляйте приватные ключи или фразы восстановления.",
+      "privacyInfoLabel": "Уведомление о конфиденциальности",
       "welcomeHeading": "Спросите что-нибудь о Kaspa",
       "welcomeBody": "Получите быстрые ответы ниже или начните полный разговор с предпочитаемым вами ИИ.",
       "ownAiDivider": "или используйте свой собственный ИИ",
       "ownAiLabel": "Используйте свой собственный ИИ:",
       "sources": "{count, plural, =0 {Источники} one {Источник (#)} few {Источника (#)} many {Источников (#)} other {Источника (#)}}",
       "copy": "копировать",
-      "copied": "скопировано"
+      "copied": "скопировано",
+      "newChat": "Новый чат",
+      "stopGenerating": "Остановить ответ",
+      "simplify": "Упростить",
+      "simplified": "Упрощено"
     },
     "suggestions": {
       "kaspaPurpose": "Что решает Kaspa?",
       "blockTimes": "Каково время блока?",
       "decentralization": "Почему важна децентрализация в реальном времени?",
-      "premine": "Был ли премайн?"
+      "premine": "Был ли премайн?",
+      "liveHashrate": "Какой сейчас хешрейт сети Kaspa?",
+      "ghostdag": "Как работает GHOSTDAG?",
+      "dagknight": "Чем DAGKnight отличается от GHOSTDAG?",
+      "hodlWallet": "Какой кошелёк Kaspa выбрать?",
+      "hodlBackup": "Как безопасно сохранить резервную копию кошелька?",
+      "hodlFees": "Какие сейчас комиссии за транзакции в Kaspa?",
+      "buildStart": "Как начать разработку на Kaspa?",
+      "buildCovenants": "Как работают ковенанты в Kaspa?",
+      "buildSdk": "Как устроен Rusty Kaspa WASM SDK?",
+      "buildNode": "Нужно ли запускать собственный узел Kaspa?"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "безопасный запуск AtomicArc...",

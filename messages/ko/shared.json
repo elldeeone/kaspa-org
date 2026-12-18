@@ -50,30 +50,46 @@
       "beta": "베타",
       "betaTitle": "이 기능은 현재 개발 중이며 간혹 문제가 발생할 수 있습니다",
       "betaAria": "베타 — 간혹 문제가 발생할 수 있습니다",
-      "poweredBy": "<provider>kaspa.news/ask</provider> 제공",
+      "poweredBy": "<provider>lab.kaspa.news</provider> 제공",
       "collapsePanel": "패널 접기",
       "expandPanel": "패널 펼치기",
       "closePanel": "패널 닫기",
       "placeholder": "무엇이든 물어보세요...",
       "sendMessage": "메시지 보내기",
+      "privacyNotice": "질문과 답변은 <lab>Kaspa Knowledge Lab</lab>에 저장됩니다. 개인 키나 복구 구문을 공유하지 마세요.",
+      "privacyInfoLabel": "개인정보 안내",
       "welcomeHeading": "Kaspa에 대해 무엇이든 물어보세요",
       "welcomeBody": "아래에서 빠르게 답변을 받거나 선호하는 AI로 전체 대화를 시작하세요.",
       "ownAiDivider": "또는 내 AI 사용",
       "ownAiLabel": "내 AI 사용:",
       "sources": "{count, plural, =0 {출처} other {출처 (#)}}",
       "copy": "복사",
-      "copied": "복사됨"
+      "copied": "복사됨",
+      "newChat": "새 채팅",
+      "stopGenerating": "생성 중지",
+      "simplify": "간단히 설명",
+      "simplified": "간단 설명"
     },
     "suggestions": {
       "kaspaPurpose": "Kaspa는 어떤 문제를 해결하나요?",
       "blockTimes": "블록 생성 시간은 얼마나 되나요?",
       "decentralization": "실시간 탈중앙화가 왜 중요한가요?",
-      "premine": "사전 채굴이 있었나요?"
+      "premine": "사전 채굴이 있었나요?",
+      "liveHashrate": "현재 Kaspa의 해시레이트는 얼마인가요?",
+      "ghostdag": "GHOSTDAG는 어떻게 작동하나요?",
+      "dagknight": "DAGKnight는 GHOSTDAG와 무엇이 다른가요?",
+      "hodlWallet": "어떤 Kaspa 지갑을 선택해야 하나요?",
+      "hodlBackup": "지갑을 안전하게 백업하려면 어떻게 하나요?",
+      "hodlFees": "현재 Kaspa 거래 수수료는 얼마인가요?",
+      "buildStart": "Kaspa에서 개발을 어떻게 시작하나요?",
+      "buildCovenants": "Kaspa의 코버넌트는 어떻게 작동하나요?",
+      "buildSdk": "Rusty Kaspa WASM SDK는 어떻게 동작하나요?",
+      "buildNode": "직접 Kaspa 노드를 운영해야 하나요?"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "AtomicArc를 안전하게 처리하는 중...",
