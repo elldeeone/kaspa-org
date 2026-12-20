@@ -68,19 +68,19 @@ export function useBuildNavigation(): {
         description: t("navigation.sections.developments.description"),
       },
       {
-        id: "build-help",
+        id: "help",
         label: t("navigation.sections.help.label"),
         compactLabel: t("navigation.sections.help.compactLabel"),
-        href: "#build-help",
+        href: "#help",
         description: t("navigation.sections.help.description"),
       },
     ];
     const mobileSectionLinks: PageSectionLink<SectionId>[] = [
       {
-        id: "build-start",
+        id: "start",
         label: t("navigation.sections.start.label"),
         compactLabel: t("navigation.sections.start.compactLabel"),
-        href: "#build-start",
+        href: "#start",
         description: t("navigation.sections.start.description"),
       },
       ...sectionLinks,

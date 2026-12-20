@@ -182,9 +182,6 @@ export default function TryLiveSection({
                 key={activeExample.id}
                 src={activeExample.path}
                 title={activeExample.title}
-                // The live example boots the Kaspa WASM SDK (~1 MB) and opens
-                // node connections; only load it when the reader gets near it.
-                loading="lazy"
                 className="block h-[280px] w-full border-0 bg-[var(--bg)] sm:h-[360px] md:h-[700px]"
               />
             </div>

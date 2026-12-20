@@ -77,7 +77,7 @@ The original Golang node was rewritten from scratch in Rust. The rewrite was bac
 
 That rewrite is what made Crescendo possible. Kaspa could not move to 10 blocks per second on mainnet without it. Crescendo is where the thesis became live. [Crescendo reference](https://medium.com/@michaelsuttonil/unveiling-the-crescendo-hard-fork-roadmap-10bps-and-more-6072329e177f) · [Release notes](https://github.com/kaspanet/rusty-kaspa/releases/tag/v1.0.0)
 
-[View Rusty Kaspa contributors on GitHub+33 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
+[View Rusty Kaspa contributors on GitHub+31 contributors](https://github.com/kaspanet/rusty-kaspa/graphs/contributors)
 
 * * *
 
@@ -125,7 +125,7 @@ Everything you need to start building on Kaspa. Mainnet programmability, WASM SD
 
 On this page
 
-[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#build-help)
+[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#help)
 
 Build
 
@@ -137,7 +137,7 @@ Current
 
 Overview and the fastest way into the stack.
 
-](https://kaspa.org/build#build-start)[
+](https://kaspa.org/build#start)[
 
 Try live
 
@@ -179,7 +179,7 @@ Help
 
 Docs and community channels when you get stuck.
 
-](https://kaspa.org/build#build-help)
+](https://kaspa.org/build#help)
 
 [Rusty Kaspa v2.3.0View release→](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
 

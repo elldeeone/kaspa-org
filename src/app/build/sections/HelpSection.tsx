@@ -24,7 +24,7 @@ export default function HelpSection({
 
   return (
     <section
-      id="build-help"
+      id="help"
       className="scroll-mt-32 px-6 pt-16 pb-28 md:scroll-mt-40 md:px-12 lg:px-20 lg:pt-24 lg:pb-36"
       style={{ background: "var(--surface)" }}
     >

@@ -43,7 +43,7 @@ export async function ContributorStrip({
           />
         ))}
         {remainingContributors > 0 ? (
-          <span className="ml-2 text-[13px] font-medium text-[#1f5b91] underline underline-offset-2 dark:text-[#7cb4e8]">
+          <span className="ml-2 text-[13px] font-medium text-[#1f5b91] underline underline-offset-2">
             {t("more", { count: remainingContributors })}
           </span>
         ) : null}

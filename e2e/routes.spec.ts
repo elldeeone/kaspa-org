@@ -70,28 +70,6 @@ test("wallet finder links to the wallet submission guide", async ({ page }) => {
   await expect(submissionLink).toHaveAttribute("rel", /noreferrer/);
 });
 
-test("scrolling from NEXT to BUILD keeps the active title after late metadata", async ({
-  page,
-}) => {
-  await page.goto("/next");
-  const build = page.locator("#page-build");
-  await expect(build.locator("#run-a-node")).toBeAttached();
-  const initialTitle = await page.title();
-  const buildTitle = await build.getAttribute("data-stack-title");
-  await build.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await expect(page).toHaveURL(/\/build$/);
-  // Reproduce the initial route's metadata arriving after the scroll.
-  await page.evaluate((title) => {
-    document.title = title;
-  }, initialTitle);
-  await expect(page).toHaveTitle(buildTitle!);
-  await page
-    .locator("#page-next")
-    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await expect(page).toHaveURL(/\/next$/);
-  await expect(page).toHaveTitle(initialTitle);
-});
-
 test("NEXT separates the three roadmap topics from earlier releases", async ({
   page,
 }) => {

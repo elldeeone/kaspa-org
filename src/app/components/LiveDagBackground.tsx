@@ -6,8 +6,6 @@ import { useEffect, useState } from "react";
 
 import type { Locale } from "@/i18n/locale-registry";
 
-import { useStackPageActive } from "@/app/site/useStackPageActive";
-
 import { DagPlaybackControl, useDagPlayback } from "./DagPlayback";
 
 const DesktopDagScene = dynamic(() => import("./DesktopDagScene"), {
@@ -27,10 +25,7 @@ export default function LiveDagBackground({
 }) {
   const { resolvedTheme } = useTheme();
   const [showDag, setShowDag] = useState(false);
-  const { paused: playbackPaused, preferenceReady } = useDagPlayback();
-  // Stop rendering while another page of the continuous site is in view.
-  const homeActive = useStackPageActive("home");
-  const paused = playbackPaused || !homeActive;
+  const { paused, preferenceReady } = useDagPlayback();
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 1280px)");

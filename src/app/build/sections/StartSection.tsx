@@ -29,7 +29,7 @@ export default function StartSection({
 
   return (
     <section
-      id="build-start"
+      id="start"
       className="relative scroll-mt-32 overflow-hidden px-6 pt-24 pb-8 md:px-12 md:pt-28 md:pb-10 lg:px-20 lg:pt-36 lg:pb-14"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px]">

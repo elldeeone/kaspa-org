@@ -422,30 +422,3 @@ body {
     animation: none;
   }
 }
-
-/* ── Continuous site (one document, all pages) ── */
-/* Pages stream in above the reader after first paint; DeferredStackPage
-   corrects the scroll position itself, so the browser's scroll anchoring
-   must not adjust it a second time. */
-html[data-active-page],
-html[data-active-page] body {
-  overflow-anchor: none;
-}
-/* Each page's floating section nav only shows while that page is in view. */
-html:not([data-active-page="hodl"]) #page-hodl .page-sections-scope,
-html:not([data-active-page="build"]) #page-build .page-sections-scope,
-html:not([data-active-page="next"]) #page-next .page-sections-scope {
-  display: none;
-}
-
-/* The home DAG is fixed to the viewport; fade it out past the home page. */
-.home-fixed-layer > * {
-  transition:
-    opacity 400ms ease,
-    visibility 400ms;
-}
-
-html[data-active-page]:not([data-active-page="home"]) .home-fixed-layer > * {
-  opacity: 0;
-  visibility: hidden;
-}

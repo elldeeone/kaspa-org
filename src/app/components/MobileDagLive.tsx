@@ -3,8 +3,6 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-import { useStackPageActive } from "@/app/site/useStackPageActive";
-
 import { DagPlaybackControl, useDagPlayback } from "./DagPlayback";
 
 const DagHero = dynamic(() => import("@/dag-viz/DagHero"), { ssr: false });
@@ -15,10 +13,7 @@ export default function MobileDagLive({
   playbackLabels: { play: string; pause: string };
 }) {
   const [showDag, setShowDag] = useState(false);
-  const { paused: playbackPaused, preferenceReady } = useDagPlayback();
-  // Stop rendering while another page of the continuous site is in view.
-  const homeActive = useStackPageActive("home");
-  const paused = playbackPaused || !homeActive;
+  const { paused, preferenceReady } = useDagPlayback();
 
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 1279px)");
