@@ -1,17 +1,19 @@
 import { useTranslations } from "next-intl";
 
-import { SUGGESTED_QUESTION_KEYS } from "../constants";
+import type { SuggestedQuestionKey } from "../constants";
 import type { ProviderLink } from "../types";
 import { LaunchProviderLink } from "./LaunchProviderLink";
 
 type AiLauncherWelcomeProps = {
   onSendMessage: (text: string) => void;
   providerLinks: readonly ProviderLink[];
+  suggestionKeys: readonly SuggestedQuestionKey[];
 };
 
 export function AiLauncherWelcome({
   onSendMessage,
   providerLinks,
+  suggestionKeys,
 }: AiLauncherWelcomeProps): React.JSX.Element {
   const launcherT = useTranslations("shared.ai.launcher");
   const suggestionsT = useTranslations("shared.ai.suggestions");
@@ -32,7 +34,7 @@ export function AiLauncherWelcome({
       </p>
 
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        {SUGGESTED_QUESTION_KEYS.map((key) => {
+        {suggestionKeys.map((key) => {
           const question = suggestionsT(key);
 
           return (
@@ -64,6 +66,21 @@ export function AiLauncherWelcome({
           <LaunchProviderLink key={link.label} link={link} />
         ))}
       </div>
+
+      <p className="mt-5 text-[11px] leading-[1.5] text-[var(--text-muted)]/80">
+        {launcherT.rich("privacyNotice", {
+          lab: (chunks) => (
+            <a
+              href="https://lab.kaspa.news/docs#privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-current/40 underline-offset-2 transition-colors hover:text-[var(--text-secondary)] hover:decoration-current"
+            >
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
     </div>
   );
 }

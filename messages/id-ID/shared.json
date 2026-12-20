@@ -51,30 +51,46 @@
       "beta": "Beta",
       "betaTitle": "Fitur ini sedang aktif dikembangkan — sesekali mungkin terjadi masalah",
       "betaAria": "Beta — sesekali mungkin terjadi masalah",
-      "poweredBy": "Didukung oleh <provider>kaspa.news/ask</provider>",
+      "poweredBy": "Didukung oleh <provider>lab.kaspa.news</provider>",
       "collapsePanel": "Ciutkan panel",
       "expandPanel": "Bentangkan panel",
       "closePanel": "Tutup panel",
       "placeholder": "Tanyakan apa saja...",
       "sendMessage": "Kirim pesan",
+      "privacyNotice": "Pertanyaan dan jawaban disimpan oleh <lab>Kaspa Knowledge Lab</lab>. Jangan bagikan kunci privat atau frasa pemulihan.",
+      "privacyInfoLabel": "Pemberitahuan privasi",
       "welcomeHeading": "Tanyakan apa saja tentang Kaspa",
       "welcomeBody": "Dapatkan jawaban singkat di bawah, atau buka percakapan lengkap dengan AI pilihan Anda.",
       "ownAiDivider": "atau gunakan AI Anda sendiri",
       "ownAiLabel": "Gunakan AI Anda sendiri:",
       "sources": "{count, plural, =0 {Sumber} other {Sumber (#)}}",
       "copy": "salin",
-      "copied": "disalin"
+      "copied": "disalin",
+      "newChat": "Obrolan baru",
+      "stopGenerating": "Hentikan jawaban",
+      "simplify": "Sederhanakan",
+      "simplified": "Disederhanakan"
     },
     "suggestions": {
       "kaspaPurpose": "Masalah apa yang diselesaikan Kaspa?",
       "blockTimes": "Berapa lama waktu bloknya?",
       "decentralization": "Mengapa desentralisasi real-time penting?",
-      "premine": "Apakah ada premine?"
+      "premine": "Apakah ada premine?",
+      "liveHashrate": "Berapa hashrate Kaspa saat ini?",
+      "ghostdag": "Bagaimana cara kerja GHOSTDAG?",
+      "dagknight": "Apa perbedaan DAGKnight dengan GHOSTDAG?",
+      "hodlWallet": "Dompet Kaspa mana yang sebaiknya saya pilih?",
+      "hodlBackup": "Bagaimana cara mencadangkan dompet dengan aman?",
+      "hodlFees": "Berapa biaya transaksi Kaspa saat ini?",
+      "buildStart": "Bagaimana cara mulai membangun di Kaspa?",
+      "buildCovenants": "Bagaimana cara kerja covenants di Kaspa?",
+      "buildSdk": "Bagaimana cara kerja Rusty Kaspa WASM SDK?",
+      "buildNode": "Apakah saya perlu menjalankan node Kaspa sendiri?"
     },
     "providers": {
       "chatgpt": "ChatGPT",
       "claude": "Claude",
-      "perplexity": "Perplexity"
+      "grok": "Grok"
     },
     "loading": {
       "atomicArc": "menjalankan AtomicArc dengan aman...",

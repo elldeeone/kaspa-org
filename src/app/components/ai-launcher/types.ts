@@ -2,6 +2,10 @@ export type Message = {
   id: number;
   role: "user" | "ai";
   text: string;
+  historyText?: string;
+  isError?: boolean;
+  isSimplified?: boolean;
+  sourceQuestion?: string;
 };
 
 export type PanelState = "closed" | "mid" | "full";

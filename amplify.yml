@@ -9,7 +9,7 @@ frontend:
         - npm ci --cache .npm --prefer-offline
     build:
       commands:
-        - env | grep -E '^(KASPA_NEWS_ASK_API_KEY|KASPA_NEWS_ASK_API_URL)=' >> .env.production || true
+        - env | grep -E '^(KASPA_LAB_API_KEY|KASPA_LAB_API_URL|KASPA_NEWS_ASK_API_KEY|KASPA_NEWS_ASK_API_URL)=' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next
