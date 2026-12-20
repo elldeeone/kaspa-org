@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/locale-registry";
 import { Link } from "@/i18n/link";
 import { localizedDestinationInventory } from "@/i18n/manifest";
 import { getHomeClientLabels } from "@/i18n/messages";
+import { isAiAvailable } from "@/i18n/site-capabilities";
 
 import LiveDagBackground from "./components/LiveDagBackground";
 import MobileDagLive from "./components/MobileDagLive";
@@ -57,11 +58,19 @@ export async function HomeContent({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "home" });
   const heroLines = t("hero.heading").split("\n");
   const clientLabels = getHomeClientLabels(locale);
+  const aiAvailable = isAiAvailable("home", locale);
 
   return (
     <>
       {/* ── Hero ── */}
-      <section className="home-hero-viewport flex flex-col items-center sm:justify-center xl:flex-row xl:justify-start">
+      <section
+        className={[
+          "home-hero-viewport flex flex-col items-center sm:justify-center xl:flex-row xl:justify-start",
+          aiAvailable ? "home-hero-with-launcher" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {/* ─── DAG Visualization — Mobile ─── */}
         <MobileDagLive playbackLabels={clientLabels.dagPlayback} />
 
@@ -78,7 +87,11 @@ export async function HomeContent({ locale }: { locale: Locale }) {
             {t("hero.tagline")}
           </p>
 
-          <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:justify-start">
+          <div
+            className={`${
+              aiAvailable ? "mt-8 sm:mt-10" : "mt-10"
+            } flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:justify-start`}
+          >
             <HeroCta
               href={localizedDestinationInventory.homeGetStarted}
               className="btn-primary w-full justify-center py-5 text-[18px] sm:w-auto sm:justify-start sm:py-3 sm:text-[15px]"
