@@ -40,11 +40,6 @@ async function placeholdersCommitted(): Promise<void> {
 const stateKey = (locale: string, initialPage: StackPageId): string =>
   `${locale}:${initialPage}`;
 
-/** True while useBodyScrollLock has pinned the body for a sheet or overlay. */
-export function isScrollLocked(): boolean {
-  return document.body.style.position === "fixed";
-}
-
 export function noteStackScroll(): void {
   lastScrollAt = performance.now();
 }
@@ -91,8 +86,6 @@ export function loadDeferredPages(
     ) {
       await wait(50);
     }
-    // Scroll compensation can't work while the body is pinned by an overlay.
-    while (isScrollLocked()) await wait(100);
     if (state !== current) return;
     current.pages = pages;
     listeners.forEach((listener) => listener());

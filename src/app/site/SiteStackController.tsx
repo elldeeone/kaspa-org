@@ -2,12 +2,9 @@
 
 import { useEffect } from "react";
 
+import { isScrollLocked } from "../components/useBodyScrollLock";
 import type { StackPageId } from "./stack";
-import {
-  isScrollLocked,
-  loadDeferredPages,
-  noteStackScroll,
-} from "./stackLoader";
+import { loadDeferredPages, noteStackScroll } from "./stackLoader";
 
 // The page whose box crosses this line (as a fraction of viewport height)
 // counts as the one being read.

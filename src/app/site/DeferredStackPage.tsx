@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { compensateScroll } from "../components/useBodyScrollLock";
 import type { StackPageId } from "./stack";
 import { getDeferredPage, subscribeDeferredPages } from "./stackLoader";
 
@@ -38,7 +39,7 @@ class DeferredSlot extends Component<SlotProps> {
     const page = document.getElementById(`page-${this.props.id}`);
     if (!page) return;
     const delta = page.getBoundingClientRect().height - heightBefore;
-    if (delta !== 0) window.scrollBy({ top: delta, behavior: "instant" });
+    if (delta !== 0) compensateScroll(delta);
   }
 
   render(): ReactNode {

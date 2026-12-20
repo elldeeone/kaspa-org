@@ -16,6 +16,21 @@ let savedStyles: {
   width: string;
 } | null = null;
 
+export function isScrollLocked(): boolean {
+  return lockCount > 0;
+}
+
+// Pages above the reader can finish rendering while a sheet pins the body.
+// Keep both its visible position and the offset restored on close in sync.
+export function compensateScroll(delta: number): void {
+  if (!isScrollLocked()) {
+    window.scrollBy({ top: delta, behavior: "instant" });
+    return;
+  }
+  savedScrollY = Math.max(0, savedScrollY + delta);
+  document.body.style.top = `-${savedScrollY}px`;
+}
+
 function applyLock(): void {
   if (lockCount > 0) {
     lockCount += 1;

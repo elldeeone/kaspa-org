@@ -8,6 +8,15 @@ test("mobile section nav opens after scrolling and navigates to a section", asyn
     "Mobile-only section-nav smoke",
   );
 
+  // Hold the earlier pages until the section sheet has pinned the body.
+  let release!: () => void;
+  const menuOpen = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/build", async (route) => {
+    if (route.request().headers()["next-action"]) await menuOpen;
+    await route.continue();
+  });
   await page.goto("/build");
   await page.locator("#paths").scrollIntoViewIfNeeded();
 
@@ -15,10 +24,21 @@ test("mobile section nav opens after scrolling and navigates to a section", asyn
     name: /open page sections, current section/i,
   });
 
-  await expect(sectionNavToggle).toBeVisible();
-  await sectionNavToggle.click();
-
   const sectionSheet = page.getByRole("dialog", { name: /page sections/i });
+  const buildTop = () =>
+    page
+      .locator("#page-build")
+      .evaluate((node) => node.getBoundingClientRect().top);
+  let beforeLoad: number;
+  try {
+    await sectionNavToggle.click();
+    await expect(sectionSheet).toBeVisible();
+    beforeLoad = await buildTop();
+  } finally {
+    release();
+  }
+  await expect(page.locator("#page-hodl #wallet")).toBeAttached();
+  expect(Math.abs((await buildTop()) - beforeLoad)).toBeLessThan(2);
   await expect(sectionSheet).toBeVisible();
 
   await sectionSheet.locator('a[href="#build-help"]').click();
