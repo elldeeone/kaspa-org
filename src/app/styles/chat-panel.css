@@ -1,40 +1,22 @@
 /* ─── Chat Panel ─── */
 
 :root {
-  --panel-viewport-full: 100vh;
   --panel-viewport-mid: min(55vh, 520px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --keyboard-inset: 0px;
-  --panel-full: calc(var(--panel-viewport-full) - var(--keyboard-inset));
-  --panel-mid: min(
-    var(--panel-viewport-mid),
-    calc(var(--panel-viewport-full) - var(--keyboard-inset))
+  --keyboard-inset: max(
+    var(--visual-inset, 0px),
+    env(keyboard-inset-height, 0px)
   );
-}
-
-@supports (bottom: env(keyboard-inset-height)) {
-  :root {
-    --keyboard-inset: env(keyboard-inset-height, 0px);
-  }
-}
-
-@supports (height: 100dvh) {
-  :root {
-    --panel-viewport-full: 100dvh;
-  }
+  --panel-full: min(
+    var(--visual-height, 100dvh),
+    calc(100dvh - env(keyboard-inset-height, 0px))
+  );
+  --panel-mid: min(var(--panel-viewport-mid), var(--panel-full));
 }
 
 @media (max-width: 640px) {
   :root {
-    --panel-viewport-mid: 85vh;
-    --panel-viewport-full: 100vh;
-  }
-
-  @supports (height: 100svh) {
-    :root {
-      --panel-viewport-mid: 85svh;
-      --panel-viewport-full: 100svh;
-    }
+    --panel-viewport-mid: 85svh;
   }
 }
 

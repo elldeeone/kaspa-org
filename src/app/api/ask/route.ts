@@ -22,6 +22,7 @@ type KaspaLabAnswerPayload = {
   id?: unknown;
   answer?: unknown;
   references?: unknown;
+  sources?: unknown;
 };
 
 type KaspaLabStreamErrorPayload = {
@@ -65,7 +66,7 @@ function formatLabAnswerPayload(body: KaspaLabAnswerPayload): {
     return null;
   }
 
-  const references = sanitizeReferences(body.references);
+  const references = sanitizeReferences(body.references ?? body.sources);
   return {
     answer: normalizeAskAnswer(body.answer, references),
     rawAnswer: body.answer,

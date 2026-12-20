@@ -160,3 +160,37 @@
 .ai-sources-content {
   margin-top: 0.6rem;
 }
+
+.ai-prose .ai-citation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  margin-inline: 0.1rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.85em;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.ai-citation:hover {
+  border-color: var(--accent);
+}
+
+.ai-sources-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.ai-sources-content li {
+  padding: 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.7rem;
+  overflow-wrap: anywhere;
+}

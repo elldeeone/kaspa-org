@@ -103,10 +103,9 @@ export function sanitizeReferences(input: unknown): KnowledgeLabReference[] {
 
     const record = item as Record<string, unknown>;
     const n = record.n;
+    const title = record.label ?? record.title;
     const label =
-      typeof record.label === "string"
-        ? record.label.replace(/\s+/g, " ").trim()
-        : "";
+      typeof title === "string" ? title.replace(/\s+/g, " ").trim() : "";
     const rawUrl = typeof record.url === "string" ? record.url.trim() : "";
 
     if (!Number.isInteger(n) || (n as number) < 1 || !label || !rawUrl) {
@@ -223,7 +222,10 @@ function formatSourcesSection(references: KnowledgeLabReference[]): string {
 
     const entry = {
       numbers: [ref.n],
-      label: ref.label,
+      label:
+        ref.date && /^\d{4}-\d{2}-\d{2}$/.test(ref.date)
+          ? `${ref.label} · ${ref.date}`
+          : ref.label,
       url: ref.url,
     };
     byUrl.set(ref.url, entry);

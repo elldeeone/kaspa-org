@@ -306,3 +306,14 @@ test("createSseParser handles chunk splits, keep-alive comments, token, and done
     },
   ]);
 });
+
+test("Lab video titles and timestamp links survive normalization", () => {
+  const url = "https://www.youtube.com/watch?v=v1FWc5r-Ub0&t=489s";
+  const refs = sanitizeReferences([
+    { n: 14, title: "Interview", url, date: "2026-11-17" },
+  ]);
+  assert.equal(
+    normalizeAskAnswer("Talk [14]", refs),
+    `Talk [\\[14\\]](${url})\n\n### Sources\n- [14] [Interview · 2026-11-17](${url})`,
+  );
+});

@@ -81,14 +81,14 @@ export function AiLauncherView({
         {renderPanel ? (
           <div
             inert={!isOpen}
-            className="overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="flex items-end overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{
               height: isOpen ? panelHeight : "0px",
               pointerEvents: isOpen ? "auto" : "none",
             }}
           >
             <div
-              className="border-subtle flex flex-col overflow-hidden border-t"
+              className="border-subtle flex w-full flex-col overflow-hidden border-t"
               style={{
                 background: "var(--surface)",
                 height: isOpen ? panelHeight : "0px",
@@ -102,7 +102,7 @@ export function AiLauncherView({
                 panelState={panelState}
               />
 
-              <div className="flex-1 overflow-y-auto overscroll-contain px-5 md:px-8 lg:px-10">
+              <div className="[container-type:size] min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 md:px-8 lg:px-10">
                 {messages.length === 0 ? (
                   <AiLauncherWelcome
                     onSendMessage={onSendMessage}

@@ -2,62 +2,33 @@
 
 import { useEffect } from "react";
 
-type VirtualKeyboardLike = {
-  overlaysContent: boolean;
-};
-
-type NavigatorWithVirtualKeyboard = Navigator & {
-  virtualKeyboard?: VirtualKeyboardLike;
-};
-
-const CSS_VAR = "--keyboard-inset";
-
 export function useVirtualKeyboardInset(active: boolean): void {
   useEffect(() => {
-    const root = document.documentElement;
-
-    if (!active) {
-      root.style.removeProperty(CSS_VAR);
-      return;
-    }
-
     const viewport = window.visualViewport;
-    const nav = navigator as NavigatorWithVirtualKeyboard;
-    const virtualKeyboard = nav.virtualKeyboard;
-    const previousOverlays = virtualKeyboard?.overlaysContent;
+    if (!active || !viewport) return;
 
-    if (virtualKeyboard) {
-      virtualKeyboard.overlaysContent = true;
-    }
-
-    if (!viewport) {
-      return () => {
-        if (virtualKeyboard && previousOverlays !== undefined) {
-          virtualKeyboard.overlaysContent = previousOverlays;
-        }
-        root.style.removeProperty(CSS_VAR);
-      };
-    }
-
-    const update = (): void => {
-      const inset = Math.max(
-        0,
-        window.innerHeight - viewport.height - viewport.offsetTop,
+    // Keep the browser's default keyboard behavior. With overlaysContent
+    // enabled, Android Chrome no longer shrinks the visual viewport.
+    const style = document.documentElement.style;
+    const update = () => {
+      const bottom = viewport.offsetTop + viewport.height;
+      style.setProperty(
+        "--visual-inset",
+        `${Math.max(0, window.innerHeight - bottom)}px`,
       );
-      root.style.setProperty(CSS_VAR, `${Math.round(inset)}px`);
+      style.setProperty("--visual-height", `${viewport.height}px`);
     };
 
     update();
+    window.addEventListener("resize", update);
     viewport.addEventListener("resize", update);
     viewport.addEventListener("scroll", update);
-
     return () => {
+      window.removeEventListener("resize", update);
       viewport.removeEventListener("resize", update);
       viewport.removeEventListener("scroll", update);
-      if (virtualKeyboard && previousOverlays !== undefined) {
-        virtualKeyboard.overlaysContent = previousOverlays;
-      }
-      root.style.removeProperty(CSS_VAR);
+      style.removeProperty("--visual-inset");
+      style.removeProperty("--visual-height");
     };
   }, [active]);
 }

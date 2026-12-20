@@ -75,6 +75,97 @@ test.describe("when Kaspa AI is disabled", () => {
 test.describe("when Kaspa AI is enabled", () => {
   test.skip(!isKaspaAiEnabled, "Kaspa AI is disabled for this run");
 
+  test("keeps the composer inside the visible viewport while typing", async ({
+    page,
+  }) => {
+    await page.goto("/build");
+    await page.getByRole("button", { name: /^ask anything$/i }).click();
+    const input = page.getByPlaceholder("Ask anything...");
+    await input.focus();
+    await input.fill("Can I see this?");
+    const resize = async (height: number, offsetTop: number) => {
+      await page.evaluate(
+        ({ height, offsetTop }) => {
+          const viewport = window.visualViewport!;
+          Object.defineProperties(viewport, {
+            height: { configurable: true, value: height },
+            offsetTop: { configurable: true, value: offsetTop },
+          });
+          viewport.dispatchEvent(new Event("resize"));
+        },
+        { height, offsetTop },
+      );
+      await expect
+        .poll(async () => {
+          const box = await input.boundingBox();
+          return (
+            box &&
+            box.y >= offsetTop &&
+            box.y + box.height <= height + offsetTop
+          );
+        })
+        .toBe(true);
+    };
+    await resize(355, 0);
+    await resize(310, 72);
+    await expect(input).toHaveValue("Can I see this?");
+    expect(
+      await page.evaluate(
+        () =>
+          (
+            navigator as Navigator & {
+              virtualKeyboard?: { overlaysContent: boolean };
+            }
+          ).virtualKeyboard?.overlaysContent,
+      ),
+    ).not.toBe(true);
+    await resize(page.viewportSize()!.height, 0);
+    await expect
+      .poll(async () => (await input.boundingBox())!.y)
+      .toBeGreaterThan(page.viewportSize()!.height - 90);
+  });
+
+  test("plays a cited segment on demand and keeps ordinary sources external", async ({
+    page,
+  }) => {
+    const url = "https://www.youtube.com/watch?v=v1FWc5r-Ub0&t=489s";
+    await page.route("https://www.youtube-nocookie.com/**", (route) =>
+      route.fulfill({ body: "mock player" }),
+    );
+    await page.route("**/api/ask", (route) =>
+      route.fulfill({
+        json: {
+          answer: `Interview [\\[14\\]](${url}). [Other](https://youtube.com.example.org/watch?v=v1FWc5r-Ub0)\n\n### Sources\n- [14] [Interview](${url})\n- [15] [Research](https://kaspa.org/research)`,
+        },
+      }),
+    );
+    await page.goto("/build");
+    await page.getByRole("button", { name: /^ask anything$/i }).click();
+    await sendLauncherQuestion(page, "Latest Kaspa videos");
+    const player = page.locator('iframe[title="YouTube"]');
+    await expect(
+      page.getByRole("link", { name: "Other", exact: true }),
+    ).toBeVisible();
+    await expect(player).toHaveCount(0);
+    await page.getByRole("button", { name: /\[14\].*8:09/ }).click();
+    await expect(player).toBeInViewport();
+    await expect(player).toHaveAttribute(
+      "src",
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/v1FWc5r-Ub0\?start=489&/,
+    );
+    await expect(
+      page.getByRole("link", { name: /^YouTube · 8:09/ }),
+    ).toHaveAttribute("href", url);
+    await page.getByRole("button", { name: /Close panel · YouTube/ }).click();
+    await expect(player).toHaveCount(0);
+    await page.getByText("Sources (2)").click();
+    await expect(
+      page.locator(".ai-sources").getByRole("link", { name: /Research/ }),
+    ).toHaveAttribute("href", "https://kaspa.org/research");
+    await page.getByRole("button", { name: /Interview/ }).click();
+    await expect(player).toBeInViewport();
+  });
+
   for (const [entry, previous, help] of [
     ["next", "build", "#build-help"],
     ["build", "hodl", "#help"],

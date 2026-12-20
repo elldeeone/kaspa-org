@@ -1,7 +1,8 @@
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import { useTranslations } from "next-intl";
 import ReactMarkdown from "react-markdown";
 
+import { AiSource, AiVideoPlayer, type VideoSource } from "./AiSource";
 import type { Message } from "../types";
 
 type AiLauncherMessagesProps = {
@@ -58,35 +59,23 @@ function parseAnswer(markdown: string): ParsedAnswer {
   };
 }
 
-function isSafeExternalHref(href: string | undefined): href is string {
-  if (!href) {
-    return false;
-  }
-
-  try {
-    const parsed = new URL(href);
-    return parsed.protocol === "https:" || parsed.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
 function MarkdownContent({
   markdown,
+  onPlay,
+  inList = false,
 }: {
   markdown: string;
+  onPlay: (video: VideoSource) => void;
+  inList?: boolean;
 }): React.JSX.Element {
   return (
     <ReactMarkdown
       components={{
-        a: ({ href, children }) =>
-          isSafeExternalHref(href) ? (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              {children}
-            </a>
-          ) : (
-            <span>{children}</span>
-          ),
+        a: ({ href, children }) => (
+          <AiSource href={href} onPlay={onPlay} inList={inList}>
+            {children}
+          </AiSource>
+        ),
       }}
     >
       {markdown}
@@ -105,8 +94,10 @@ export function AiLauncherMessages({
 }: AiLauncherMessagesProps): React.JSX.Element {
   const t = useTranslations("shared.ai.launcher");
 
+  const [video, setVideo] = useState<VideoSource | null>(null);
   return (
     <div className="mx-auto max-w-3xl space-y-5 py-6">
+      {video && <AiVideoPlayer video={video} onClose={() => setVideo(null)} />}
       {messages.map((message, index) => {
         const isStreamingMessage =
           isTyping && index === messages.length - 1 && message.role === "ai";
@@ -142,7 +133,10 @@ export function AiLauncherMessages({
               {message.role === "ai" ? (
                 <>
                   <div className="ai-prose">
-                    <MarkdownContent markdown={parsedAnswer?.body ?? ""} />
+                    <MarkdownContent
+                      onPlay={setVideo}
+                      markdown={parsedAnswer?.body ?? ""}
+                    />
                   </div>
                   {parsedAnswer?.sources ? (
                     <details className="ai-sources">
@@ -150,7 +144,11 @@ export function AiLauncherMessages({
                         {t("sources", { count: parsedAnswer.sourceCount })}
                       </summary>
                       <div className="ai-prose ai-sources-content">
-                        <MarkdownContent markdown={parsedAnswer.sources} />
+                        <MarkdownContent
+                          inList
+                          onPlay={setVideo}
+                          markdown={parsedAnswer.sources}
+                        />
                       </div>
                     </details>
                   ) : null}
