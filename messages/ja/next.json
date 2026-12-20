@@ -1,113 +1,113 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa."
+    "description": "PQAI ハードフォークの提案、コンセンサスプロトコル DAGKnight の開発、Kaspa の今後の方向性としての vProgs を紹介します。"
   },
   "openGraph": {
     "imageAlt": "Kaspa — リアルタイムの分散化"
   },
   "hero": {
-    "heading": "What's next for Kaspa",
-    "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
-    "navigation": "Roadmap"
+    "heading": "Kaspa のこれから",
+    "intro": "Crescendo により Kaspa は毎秒 10 ブロックを生成できるようになり、Toccata により L1 でのプログラミングが可能になりました。",
+    "navigation": "ロードマップ"
   },
   "sourcesLabel": "出典",
   "stages": {
-    "research": "Research",
-    "planning": "Planning",
-    "development": "Development",
-    "live": "Live"
+    "research": "研究",
+    "planning": "計画",
+    "development": "開発",
+    "live": "稼働中"
   },
   "topics": {
     "pqai": {
       "title": "PQAI",
-      "label": "Proposed hard fork",
-      "description": "Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.",
-      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.",
-      "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
-      "target": "The core developers working on PQAI are targeting the end of January 2027. Activation depends on community adoption.",
-      "read": "Read the PQAI roadmap"
+      "label": "ハードフォークの提案",
+      "description": "ハッシュベースの決済用署名と、ノードが未使用のコインの集合を検証する新しい方法です。",
+      "summary": "Schnorr、ECDSA、MuHash はいずれも、離散対数の計算が困難であることを前提としています。AI を活用した暗号解析が進み、この前提がいつまで成り立つのか疑問が生じています。PQAI の長期的な目標は、ハッシュ関数だけに依存する仕組みへの移行です。",
+      "compatibility": "ハードフォーク後も既存の Schnorr アドレスと ECDSA アドレスは引き続き使用できます。",
+      "target": "PQAI に取り組むコア開発者は 2027 年 1 月末を目標としています。有効化されるかどうかは、コミュニティが変更を採用するかにかかっています。",
+      "read": "PQAI のロードマップを読む"
     },
     "dagknight": {
       "title": "DAGKnight",
-      "label": "In development",
-      "description": "A consensus protocol that adapts confirmation times to network conditions.",
-      "summary": "When blocks spread quickly across the network, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.",
-      "implementation": "Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In February 2026, the target was 25–40 milliseconds between blocks, subject to benchmarks."
+      "label": "開発中",
+      "description": "ネットワークの状況に応じて承認時間を調整するコンセンサスプロトコルです。",
+      "summary": "ブロックがネットワーク内を速く伝わると、トランザクションをより早く承認できます。通信が遅くなると、承認にも時間がかかります。DAGKnight は、誠実なマイナーが採掘能力の過半数を占めることを前提とします。ネットワーク遅延の上限は各クライアントが設定します。",
+      "implementation": "開発者は Rusty Kaspa の専用ブランチで DAGKnight を実装しています。2026 年 2 月時点の目標はブロック生成間隔を 25～40 ミリ秒にすることで、ベンチマークによる検証が前提です。"
     },
     "vprogs": {
       "title": "vProgs",
-      "label": "Future direction",
-      "description": "Verifiable programs that can interact in a single transaction.",
-      "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.",
-      "implementation": "The Rust framework is still a prototype. The design described in February 2026 starts with a rollup that uses Kaspa to order transactions. Adding native support on L1 would require a separate hard fork."
+      "label": "今後の方向性",
+      "description": "1 件のトランザクション内で相互にやり取りできる検証可能なプログラムです。",
+      "summary": "1 件のトランザクションで、あるプログラムの状態を読み取り、それを使って別のプログラムの状態を更新できます。各プログラムは自らの状態を管理し、更新が正しいことを Kaspa に証明する仕組みです。",
+      "implementation": "Rust のフレームワークはまだ試作段階です。2026 年 2 月に示された設計では、まず Kaspa にトランザクションの順序付けを任せるロールアップを使います。L1 でのネイティブ対応には別のハードフォークが必要です。"
     }
   },
   "groups": {
-    "fork": "Proposed changes",
-    "wallets": "Wallets and migration",
-    "consensus": "Further research",
-    "history": "Earlier upgrades and releases"
+    "fork": "提案されている変更",
+    "wallets": "ウォレットと移行",
+    "consensus": "今後の研究課題",
+    "history": "過去のアップグレードとリリース"
   },
   "items": {
     "pqSignatures": {
-      "title": "Hash-based signatures",
+      "title": "ハッシュベース署名",
       "summary": "1 つの SPHINCS+ 鍵で何度も支払いに署名できます。WOTS+C 鍵は一度しか使えませんが、署名が小さく、検証も高速です。テストネット14 のコードは SPHINCS+ の標準化された方式である SLH-DSA-SHA2-128s に対応しています。",
-      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
+      "note": "入力が 1 つ、出力が 2 つの Schnorr 決済は約 300 バイトです。開発者の試算では、WOTS+C にネイティブ対応した場合、最適化した決済 1 件のサイズは 1～2 kB になります。このサイズでも Kaspa は毎秒 800～1,800 件のトランザクションを処理できる見込みです。"
     },
     "starkOpcodes": {
-      "title": "Stwo proofs in Kaspa Script",
-      "summary": "A covenant could use Kaspa Script to verify a STARK proof generated by Stwo. The proposed opcodes would add BLAKE2s hashing, arithmetic over finite fields such as M31, and OpHashChain to speed up Merkle proof checks."
+      "title": "Kaspa Script での Stwo 証明の検証",
+      "summary": "コベナントが Kaspa Script を使って、Stwo が生成した STARK 証明を検証できるようにする案です。提案中のオペコードは BLAKE2s によるハッシュ計算、M31 などの有限体上の演算、マークル証明の検証を高速化する OpHashChain を追加します。"
     },
     "quhash": {
-      "title": "QuHash UTXO commitment",
-      "summary": "When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. QuHash would replace MuHash. It uses a queue to limit how many hashes each update needs, no matter how large the set grows."
+      "title": "QuHash による UTXO コミットメント",
+      "summary": "ノードは同期時に、受け取った未使用トランザクション出力（UTXO）をブロックヘッダー内のコミットメントと照合します。MuHash に代わる案が QuHash です。キューを使うことで、集合の大きさにかかわらず、更新ごとのハッシュ計算回数に上限を設けます。"
     },
     "kaa": {
-      "title": "Kaspa Account Abstraction (KAA)",
-      "summary": "KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. The prototype runs locally under existing covenant rules and hasn't been audited. Do not use it with real funds."
+      "title": "Kaspa のアカウント抽象化（KAA）",
+      "summary": "KAA を使うと、受取アドレスを変えずに署名鍵を変更できます。ワンタイム署名の例では、支出するたびにアカウント全体の次の鍵を設定します。試作版は既存のコベナント規則でローカルに動作し、監査を受けていません。実際の資金には使用しないでください。"
     },
     "hardwareWallets": {
-      "title": "Hardware wallet support",
-      "summary": "Some devices may support SPHINCS+ or WOTS+C directly. For other devices, the plan is to use KAA so that only a hash of the Schnorr or ECDSA public key is visible. Each spend would reveal that key and switch the account to a new one."
+      "title": "ハードウェアウォレットへの対応",
+      "summary": "端末によっては SPHINCS+ や WOTS+C に直接対応できる可能性があります。それ以外の端末では、KAA を使って Schnorr または ECDSA の公開鍵のハッシュだけを見せる計画です。支出時にその公開鍵が明らかになり、アカウントは新しい鍵に切り替わります。"
     },
     "migration": {
-      "title": "Migrating existing KAS",
-      "summary": "Phasing out Schnorr or ECDSA would require a separate community decision. For KAS left behind, one proposed solution is signature lifting. With a compatible wallet, owners could prove they know the seed used to derive their signing key and move their KAS to a hash-based address."
+      "title": "既存の KAS の移行",
+      "summary": "Schnorr や ECDSA を段階的に廃止するには、コミュニティによる別の決定が必要です。未移行の KAS には署名リフティングという手法が提案されています。対応ウォレットを使えば、保有者は署名鍵の導出元のシードを知っていることを証明し、KAS をハッシュベースのアドレスに移せるようになります。"
     },
     "bps100": {
-      "title": "100 blocks per second",
-      "summary": "Crescendo cut the average time between blocks to 100 milliseconds. The goal outlined in February 2026 was to bring that down to 10 milliseconds in a 2027 hard fork. That would likely require faster node software and changes to how miners reference DAG tips."
+      "title": "毎秒 100 ブロック",
+      "summary": "Crescendo で平均ブロック生成間隔は 100 ミリ秒に短縮されました。2026 年 2 月に示された目標は、2027 年のハードフォークで 10 ミリ秒に短縮することでした。実現にはノードソフトウェアの高速化と、マイナーが DAG の先端を参照する方法の変更が必要になると見込まれます。"
     },
     "netsplit": {
-      "title": "Payments during a network split",
-      "summary": "DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to the network's hashrate keep local payments moving during a split?"
+      "title": "ネットワーク分断時の決済",
+      "summary": "DAGKnight は、ネットワークの分断よりも十分前に承認されたトランザクションを保護します。新たな承認には再接続を待つ必要があります。オンチェーンの決済チャネルとハッシュレートに応じて変化する確定性の判定期間を組み合わせれば、分断中も地域内で決済を続けられるでしょうか。"
     },
     "toccata": {
       "title": "Toccata",
-      "summary": "Toccata brought programmability to L1 at DAA score 474,165,565. Covenants can carry state from one transaction to the next, and covenant IDs let nodes track which outputs belong together. Toccata also added support for verifying zero-knowledge proofs and proving the order of transactions within each application.",
-      "date": "June 30, 2026",
-      "note": "As of December 11, 2026, OpZkPrecompile is deprecated for new scripts. Rusty Kaspa's developers have removed the ZK SDK and advise against using either verification method in new deployments. Groth16 relies on the BN254 curve, whose security is in question. The native RISC Zero STARK verifier can accept invalid proofs. KAS transfers and non-ZK covenants are unaffected."
+      "summary": "Toccata は DAA スコア 474,165,565 で L1 にプログラミング機能を導入しました。コベナントはトランザクション間で状態を引き継ぎ、ノードはコベナント ID で関連する出力を追跡できます。ゼロ知識証明の検証と、各アプリ内のトランザクション順序の証明にも対応しました。",
+      "date": "2026年6月30日",
+      "note": "2026 年 12 月 11 日以降、新しいスクリプトでの OpZkPrecompile の使用は非推奨です。Rusty Kaspa の開発者は ZK SDK を削除し、新規の導入ではどちらの検証方法も使わないよう勧めています。Groth16 が依存する BN254 曲線の安全性には疑問があり、RISC Zero のネイティブ STARK 検証器は無効な証明を受け入れることがあります。KAS の送金や ZK を使わないコベナントには影響しません。"
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. The first stable release, v1.0.0, shipped on September 9, 2026.",
-      "date": "v1.0.2 released November 23, 2026"
+      "summary": "Silverscript はコベナントの規則を書くための高水準言語です。コンパイラが規則を Kaspa Script に変換します。最初の安定版 v1.0.0 は 2026 年 9 月 9 日に公開されました。",
+      "date": "v1.0.2 は 2026年11月23日に公開"
     },
     "kcc20": {
-      "title": "KCC-20 fungible tokens",
-      "summary": "KCC-20 standardizes how token covenants describe balances and transfers, so wallets can use the same interface for different tokens. It requires no change to Kaspa's consensus rules.",
-      "date": "Specification finalized"
+      "title": "KCC-20 代替可能トークン",
+      "summary": "KCC-20 は、トークンのコベナントが残高や送金を表す方法を標準化します。ウォレットは異なるトークンに共通のインターフェースを使えます。Kaspa のコンセンサス規則を変更する必要はありません。",
+      "date": "仕様確定"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
-      "summary": "To avoid timeouts during initial sync, nodes download large batches in 20 MiB chunks. This release also tightened limits on incoming peer messages and fixed connection leaks in the Stratum bridge.",
-      "date": "September 22, 2026"
+      "summary": "初回同期のタイムアウトを防ぐため、ノードは大きなデータを 20 MiB ずつに分けてダウンロードします。このリリースでは、ピアから受信するメッセージの制限も強化し、Stratum ブリッジの接続リークを修正しました。",
+      "date": "2026年9月22日"
     },
     "crescendo": {
       "title": "Crescendo",
-      "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
-      "date": "May 5, 2025"
+      "summary": "Rust への書き直しにより、Crescendo で Kaspa メインネットのブロック生成速度を毎秒 1 個から 10 個に引き上げることができました。ストレージ使用量の計算方法が変わり、スクリプトからトランザクションの詳細を参照できるようになったほか、承認済みトランザクションの順序に対するコミットメントが追加されました。",
+      "date": "2025年5月5日"
     }
   },
   "updates": {

@@ -41,7 +41,7 @@ async function main() {
       return response;
     };
 
-    for (const pathname of ["/", "/lore", "/build", "/hodl", "/assets"]) {
+    for (const pathname of stablePathnames) {
       const response = await request(pathname, 200);
       assert.equal(response.headers.get("link"), discoveryLinkHeader, pathname);
     }

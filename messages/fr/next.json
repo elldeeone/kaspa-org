@@ -1,113 +1,113 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa."
+    "description": "Le projet de hard fork PQAI, les travaux sur le consensus DAGKnight et les perspectives qu’ouvre vProgs pour Kaspa."
   },
   "openGraph": {
     "imageAlt": "Kaspa — La décentralisation en temps réel"
   },
   "hero": {
-    "heading": "What's next for Kaspa",
-    "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
-    "navigation": "Roadmap"
+    "heading": "Quelle suite pour Kaspa ?",
+    "intro": "Avec Crescendo, Kaspa est passé à 10 blocs par seconde. Toccata a rendu la couche L1 programmable.",
+    "navigation": "Feuille de route"
   },
   "sourcesLabel": "Références",
   "stages": {
-    "research": "Research",
-    "planning": "Planning",
-    "development": "Development",
-    "live": "Live"
+    "research": "Recherche",
+    "planning": "Planification",
+    "development": "Développement",
+    "live": "En production"
   },
   "topics": {
     "pqai": {
       "title": "PQAI",
-      "label": "Proposed hard fork",
-      "description": "Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.",
-      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.",
-      "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
-      "target": "The core developers working on PQAI are targeting the end of January 2027. Activation depends on community adoption.",
-      "read": "Read the PQAI roadmap"
+      "label": "Projet de hard fork",
+      "description": "Des signatures fondées sur le hachage pour les paiements et une nouvelle méthode de vérification de l’ensemble des fonds non dépensés par les nœuds.",
+      "summary": "Schnorr, ECDSA et MuHash reposent sur la difficulté de calculer des logarithmes discrets. Les progrès de la cryptanalyse assistée par l’IA soulèvent des doutes sur la durée de validité de cette hypothèse. À terme, PQAI vise à s’appuyer uniquement sur des fonctions de hachage.",
+      "compatibility": "Les adresses Schnorr et ECDSA actuelles resteraient utilisables après le hard fork.",
+      "target": "Les développeurs du cœur de Kaspa qui travaillent sur PQAI visent la fin janvier 2027. L’activation dépend de l’adoption des changements par la communauté.",
+      "read": "Lire la feuille de route de PQAI"
     },
     "dagknight": {
       "title": "DAGKnight",
-      "label": "In development",
-      "description": "A consensus protocol that adapts confirmation times to network conditions.",
-      "summary": "When blocks spread quickly across the network, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.",
-      "implementation": "Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In February 2026, the target was 25–40 milliseconds between blocks, subject to benchmarks."
+      "label": "En développement",
+      "description": "Un protocole de consensus qui adapte les délais de confirmation aux conditions du réseau.",
+      "summary": "Lorsque les blocs se propagent rapidement, les transactions peuvent être confirmées plus tôt. Si le réseau ralentit, les confirmations prennent plus de temps. DAGKnight suppose que les mineurs honnêtes contrôlent la majorité de la puissance de minage. Chaque client fixe sa propre limite supérieure de latence réseau.",
+      "implementation": "Les développeurs travaillent sur DAGKnight dans une branche distincte de Rusty Kaspa. En février 2026, l’objectif était de 25 à 40 millisecondes entre les blocs, sous réserve des tests de performance."
     },
     "vprogs": {
       "title": "vProgs",
-      "label": "Future direction",
-      "description": "Verifiable programs that can interact in a single transaction.",
-      "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.",
-      "implementation": "The Rust framework is still a prototype. The design described in February 2026 starts with a rollup that uses Kaspa to order transactions. Adding native support on L1 would require a separate hard fork."
+      "label": "Piste pour l’avenir",
+      "description": "Des programmes vérifiables capables d’interagir au sein d’une même transaction.",
+      "summary": "Une transaction pourrait lire l’état d’un programme et s’en servir pour mettre à jour celui d’un autre. Chaque programme contrôlerait son propre état et prouverait à Kaspa la validité de ses mises à jour.",
+      "implementation": "Le framework Rust est encore un prototype. La conception présentée en février 2026 prévoit d’abord un rollup qui s’appuie sur Kaspa pour ordonner les transactions. Une prise en charge native sur L1 nécessiterait un autre hard fork."
     }
   },
   "groups": {
-    "fork": "Proposed changes",
-    "wallets": "Wallets and migration",
-    "consensus": "Further research",
-    "history": "Earlier upgrades and releases"
+    "fork": "Modifications proposées",
+    "wallets": "Portefeuilles et migration",
+    "consensus": "Autres pistes de recherche",
+    "history": "Mises à niveau et versions antérieures"
   },
   "items": {
     "pqSignatures": {
-      "title": "Hash-based signatures",
+      "title": "Signatures fondées sur le hachage",
       "summary": "Une clé SPHINCS+ peut signer de nombreux paiements. Une clé WOTS+C ne sert qu’une fois, mais sa signature est plus petite et plus rapide à vérifier. Le code de Testnet 14 prend en charge SLH-DSA-SHA2-128s, une variante normalisée de SPHINCS+.",
-      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
+      "note": "Un paiement Schnorr avec une entrée et deux sorties occupe environ 300 octets. Avec une prise en charge native de WOTS+C, les développeurs estiment qu’un paiement optimisé occuperait 1 à 2 ko. À cette taille, Kaspa pourrait encore traiter selon eux 800 à 1 800 transactions par seconde."
     },
     "starkOpcodes": {
-      "title": "Stwo proofs in Kaspa Script",
-      "summary": "A covenant could use Kaspa Script to verify a STARK proof generated by Stwo. The proposed opcodes would add BLAKE2s hashing, arithmetic over finite fields such as M31, and OpHashChain to speed up Merkle proof checks."
+      "title": "Preuves Stwo dans Kaspa Script",
+      "summary": "Un covenant pourrait utiliser Kaspa Script pour vérifier une preuve STARK produite par Stwo. Les instructions proposées ajouteraient le hachage BLAKE2s, l’arithmétique sur des corps finis comme M31 et OpHashChain pour accélérer la vérification des preuves de Merkle."
     },
     "quhash": {
-      "title": "QuHash UTXO commitment",
-      "summary": "When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. QuHash would replace MuHash. It uses a queue to limit how many hashes each update needs, no matter how large the set grows."
+      "title": "Engagement QuHash sur les UTXO",
+      "summary": "Lors de la synchronisation, un nœud compare les sorties de transaction non dépensées (UTXO) qu’il reçoit à un engagement dans l’en-tête du bloc. QuHash remplacerait MuHash. Une file d’attente limite le nombre de hachages par mise à jour, quelle que soit la taille de l’ensemble."
     },
     "kaa": {
-      "title": "Kaspa Account Abstraction (KAA)",
-      "summary": "KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. The prototype runs locally under existing covenant rules and hasn't been audited. Do not use it with real funds."
+      "title": "Abstraction de compte sur Kaspa (KAA)",
+      "summary": "KAA permet de changer de clé de signature tout en gardant la même adresse de réception. Dans l’exemple des signatures à usage unique, chaque dépense définit la prochaine clé pour tout le compte. Le prototype fonctionne en local avec les règles actuelles des covenants et n’a pas été audité. Ne l’utilisez pas avec des fonds réels."
     },
     "hardwareWallets": {
-      "title": "Hardware wallet support",
-      "summary": "Some devices may support SPHINCS+ or WOTS+C directly. For other devices, the plan is to use KAA so that only a hash of the Schnorr or ECDSA public key is visible. Each spend would reveal that key and switch the account to a new one."
+      "title": "Prise en charge des portefeuilles matériels",
+      "summary": "Certains appareils pourraient prendre en charge SPHINCS+ ou WOTS+C directement. Pour les autres, l’idée est d’utiliser KAA pour que seule l’empreinte de la clé publique Schnorr ou ECDSA soit visible. Chaque dépense révélerait cette clé et attribuerait une nouvelle clé au compte."
     },
     "migration": {
-      "title": "Migrating existing KAS",
-      "summary": "Phasing out Schnorr or ECDSA would require a separate community decision. For KAS left behind, one proposed solution is signature lifting. With a compatible wallet, owners could prove they know the seed used to derive their signing key and move their KAS to a hash-based address."
+      "title": "Migration des KAS existants",
+      "summary": "L’abandon progressif de Schnorr ou d’ECDSA nécessiterait une décision distincte de la communauté. Le relèvement de signatures est une piste pour les KAS qui n’auraient pas été transférés. Avec un portefeuille compatible, les détenteurs pourraient prouver qu’ils connaissent la graine dont dérive leur clé de signature et transférer leurs KAS vers une adresse fondée sur le hachage."
     },
     "bps100": {
-      "title": "100 blocks per second",
-      "summary": "Crescendo cut the average time between blocks to 100 milliseconds. The goal outlined in February 2026 was to bring that down to 10 milliseconds in a 2027 hard fork. That would likely require faster node software and changes to how miners reference DAG tips."
+      "title": "100 blocs par seconde",
+      "summary": "Crescendo a ramené l’intervalle moyen entre les blocs à 100 millisecondes. L’objectif présenté en février 2026 était de le réduire à 10 millisecondes lors d’un hard fork en 2027. Il faudrait sans doute accélérer le logiciel des nœuds et modifier la façon dont les mineurs référencent les extrémités du DAG."
     },
     "netsplit": {
-      "title": "Payments during a network split",
-      "summary": "DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to the network's hashrate keep local payments moving during a split?"
+      "title": "Paiements en cas de partition du réseau",
+      "summary": "DAGKnight protège les transactions confirmées suffisamment longtemps avant une partition du réseau. Les nouvelles confirmations doivent attendre le rétablissement de la connexion. Des canaux de paiement sur la chaîne et des fenêtres de finalité adaptées à la puissance de calcul du réseau permettraient-ils de poursuivre les paiements locaux pendant la partition ?"
     },
     "toccata": {
       "title": "Toccata",
-      "summary": "Toccata brought programmability to L1 at DAA score 474,165,565. Covenants can carry state from one transaction to the next, and covenant IDs let nodes track which outputs belong together. Toccata also added support for verifying zero-knowledge proofs and proving the order of transactions within each application.",
-      "date": "June 30, 2026",
-      "note": "As of December 11, 2026, OpZkPrecompile is deprecated for new scripts. Rusty Kaspa's developers have removed the ZK SDK and advise against using either verification method in new deployments. Groth16 relies on the BN254 curve, whose security is in question. The native RISC Zero STARK verifier can accept invalid proofs. KAS transfers and non-ZK covenants are unaffected."
+      "summary": "Toccata a rendu la couche L1 programmable au score DAA 474 165 565. Les covenants peuvent transmettre un état d’une transaction à l’autre. Leurs identifiants permettent aux nœuds de regrouper les sorties associées. Toccata permet aussi de vérifier des preuves à divulgation nulle de connaissance et de prouver l’ordre des transactions de chaque application.",
+      "date": "30 juin 2026",
+      "note": "Depuis le 11 décembre 2026, OpZkPrecompile est déprécié pour les nouveaux scripts. Les développeurs de Rusty Kaspa ont retiré le SDK ZK et déconseillent les deux méthodes de vérification pour les nouveaux déploiements. Groth16 repose sur la courbe BN254, dont la sécurité est remise en question. Le vérificateur STARK natif de RISC Zero peut accepter des preuves invalides. Les transferts de KAS et les covenants sans ZK ne sont pas concernés."
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. The first stable release, v1.0.0, shipped on September 9, 2026.",
-      "date": "v1.0.2 released November 23, 2026"
+      "summary": "Silverscript est un langage de haut niveau pour écrire les règles des covenants. Son compilateur les traduit en Kaspa Script. La première version stable, v1.0.0, est sortie le 9 septembre 2026.",
+      "date": "v1.0.2 publiée le 23 novembre 2026"
     },
     "kcc20": {
-      "title": "KCC-20 fungible tokens",
-      "summary": "KCC-20 standardizes how token covenants describe balances and transfers, so wallets can use the same interface for different tokens. It requires no change to Kaspa's consensus rules.",
-      "date": "Specification finalized"
+      "title": "Jetons fongibles KCC-20",
+      "summary": "KCC-20 normalise la façon dont les covenants de jetons décrivent les soldes et les transferts. Les portefeuilles peuvent ainsi utiliser une même interface pour différents jetons, sans modifier les règles de consensus de Kaspa.",
+      "date": "Spécification finalisée"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
-      "summary": "To avoid timeouts during initial sync, nodes download large batches in 20 MiB chunks. This release also tightened limits on incoming peer messages and fixed connection leaks in the Stratum bridge.",
-      "date": "September 22, 2026"
+      "summary": "Pour éviter les dépassements de délai lors de la synchronisation initiale, les nœuds téléchargent les gros lots par segments de 20 Mio. Cette version a aussi renforcé les limites sur les messages entrants des pairs et corrigé des fuites de connexions dans la passerelle Stratum.",
+      "date": "22 septembre 2026"
     },
     "crescendo": {
       "title": "Crescendo",
-      "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
-      "date": "May 5, 2025"
+      "summary": "Grâce à la réécriture en Rust, Crescendo a fait passer le réseau principal de Kaspa de 1 à 10 blocs par seconde. La mise à niveau a aussi modifié la comptabilisation du stockage, permis aux scripts de consulter les détails des transactions et ajouté un engagement sur l’ordre des transactions acceptées.",
+      "date": "5 mai 2025"
     }
   },
   "updates": {
@@ -120,7 +120,7 @@
     "reroute": "Une modification proposée permettrait à DAGKnight de changer de chemin si un autre chemin de rang supérieur apparaît dans le DAG.",
     "depthLimit": "Une proposition limiterait la profondeur de recherche de DAGKnight lors de l’ordonnancement des blocs.",
     "proofRetry": "Le prototype de vProgs génère désormais une nouvelle preuve si la première échoue à la vérification.",
-    "designPublished": "La conception de vProgs montre comment une transaction pourrait interagir avec plusieurs programmes."
+    "designPublished": "La conception de vProgs montre comment une seule transaction pourrait interagir avec plusieurs programmes."
   },
   "sourceLabels": {
     "pqai": "Feuille de route de PQAI par Ori Newman, 13 déc. 2026",

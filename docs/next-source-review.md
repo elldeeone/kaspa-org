@@ -1,6 +1,10 @@
 # NEXT source review
 
-Reviewed December 16, 2026. Covers the English page, its metadata, the four stage descriptions, the PQAI feature, all 15 entries, link labels and the closing invitation. The other locales currently reuse this English copy and retain their localized image descriptions.
+Reviewed December 16, 2026. Covers the English page, its metadata, the four stage descriptions, the PQAI feature, all 15 entries, link labels and the closing invitation. At the time of the review, the other locales reused this English copy with localized image descriptions.
+
+## December 20 translation update
+
+All nine non-English catalogs now include localized NEXT content, update history, source labels and metadata. The shared validator checks NEXT like other pages. Only the page brand, protocol names and release identifier stay identical across languages.
 
 ## December 17 layout update
 

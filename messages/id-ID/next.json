@@ -1,119 +1,119 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa."
+    "description": "Usulan perubahan protokol PQAI melalui hard fork, pengembangan konsensus DAGKnight, dan arah pengembangan Kaspa melalui vProgs."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Desentralisasi Real-time"
   },
   "hero": {
-    "heading": "What's next for Kaspa",
-    "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
-    "navigation": "Roadmap"
+    "heading": "Apa langkah Kaspa selanjutnya?",
+    "intro": "Berkat Crescendo, Kaspa mencapai 10 blok per detik. Toccata memungkinkan pemrograman di L1.",
+    "navigation": "Peta jalan"
   },
   "sourcesLabel": "Sumber",
   "stages": {
-    "research": "Research",
-    "planning": "Planning",
-    "development": "Development",
-    "live": "Live"
+    "research": "Riset",
+    "planning": "Perencanaan",
+    "development": "Pengembangan",
+    "live": "Sudah aktif"
   },
   "topics": {
     "pqai": {
       "title": "PQAI",
-      "label": "Proposed hard fork",
-      "description": "Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.",
-      "summary": "Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.",
-      "compatibility": "Existing Schnorr and ECDSA addresses would still work after the fork.",
-      "target": "The core developers working on PQAI are targeting the end of January 2027. Activation depends on community adoption.",
-      "read": "Read the PQAI roadmap"
+      "label": "Usulan hard fork",
+      "description": "Tanda tangan berbasis hash untuk pembayaran dan cara baru bagi node untuk memeriksa kumpulan koin yang belum dibelanjakan.",
+      "summary": "Schnorr, ECDSA, dan MuHash bergantung pada sulitnya menghitung logaritma diskret. Kemajuan kriptanalisis berbantuan AI menimbulkan pertanyaan tentang berapa lama asumsi ini akan tetap berlaku. Tujuan jangka panjang PQAI adalah mengandalkan fungsi hash saja.",
+      "compatibility": "Alamat Schnorr dan ECDSA yang sudah ada tetap dapat digunakan jika hard fork ini diterapkan.",
+      "target": "Pengembang inti yang mengerjakan PQAI menargetkan akhir Januari 2027. Aktivasi bergantung pada penerimaan komunitas terhadap perubahan ini.",
+      "read": "Baca peta jalan PQAI"
     },
     "dagknight": {
       "title": "DAGKnight",
-      "label": "In development",
-      "description": "A consensus protocol that adapts confirmation times to network conditions.",
-      "summary": "When blocks spread quickly across the network, transactions can confirm sooner. When the network slows down, confirmations take longer. DAGKnight assumes that honest miners control a majority of the mining power. Each client sets its own upper bound on network delay.",
-      "implementation": "Developers are implementing DAGKnight on a separate branch of Rusty Kaspa. In February 2026, the target was 25–40 milliseconds between blocks, subject to benchmarks."
+      "label": "Dalam pengembangan",
+      "description": "Protokol konsensus yang menyesuaikan waktu konfirmasi dengan kondisi jaringan.",
+      "summary": "Ketika blok menyebar dengan cepat di jaringan, transaksi bisa dikonfirmasi lebih awal. Ketika jaringan melambat, konfirmasi memakan waktu lebih lama. DAGKnight mengasumsikan bahwa penambang yang jujur menguasai mayoritas daya penambangan. Setiap klien menentukan sendiri batas atas latensi jaringan.",
+      "implementation": "Pengembang mengimplementasikan DAGKnight di cabang terpisah Rusty Kaspa. Pada Februari 2026, target jeda antarblok adalah 25–40 milidetik, bergantung pada hasil uji kinerja."
     },
     "vprogs": {
       "title": "vProgs",
-      "label": "Future direction",
-      "description": "Verifiable programs that can interact in a single transaction.",
-      "summary": "A transaction could read one program's state and use it to update another's. Each program would control its own state and prove to Kaspa that its updates are valid.",
-      "implementation": "The Rust framework is still a prototype. The design described in February 2026 starts with a rollup that uses Kaspa to order transactions. Adding native support on L1 would require a separate hard fork."
+      "label": "Arah pengembangan ke depan",
+      "description": "Program yang dapat diverifikasi dan saling berinteraksi dalam satu transaksi.",
+      "summary": "Satu transaksi dapat membaca status sebuah program dan menggunakannya untuk memperbarui status program lain. Setiap program akan mengendalikan statusnya sendiri dan membuktikan kepada Kaspa bahwa setiap pembaruannya sah.",
+      "implementation": "Kerangka kerja Rust ini masih berupa prototipe. Rancangan Februari 2026 dimulai dengan rollup yang menggunakan Kaspa untuk mengurutkan transaksi. Dukungan bawaan di L1 akan memerlukan hard fork tersendiri."
     }
   },
   "groups": {
-    "fork": "Proposed changes",
-    "wallets": "Wallets and migration",
-    "consensus": "Further research",
-    "history": "Earlier upgrades and releases"
+    "fork": "Perubahan yang diusulkan",
+    "wallets": "Dompet dan migrasi",
+    "consensus": "Riset lanjutan",
+    "history": "Pembaruan dan rilis terdahulu"
   },
   "items": {
     "pqSignatures": {
-      "title": "Hash-based signatures",
+      "title": "Tanda tangan berbasis hash",
       "summary": "Satu kunci SPHINCS+ dapat menandatangani banyak pembayaran. Kunci WOTS+C hanya bisa digunakan sekali, tetapi tanda tangannya lebih kecil dan lebih cepat diverifikasi. Kode Testnet 14 mendukung SLH-DSA-SHA2-128s, varian standar SPHINCS+.",
-      "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
+      "note": "Pembayaran Schnorr dengan satu input dan dua output membutuhkan sekitar 300 byte. Dengan dukungan bawaan WOTS+C, pengembang memperkirakan bahwa pembayaran yang dioptimalkan akan berukuran 1–2 kB. Dengan ukuran itu, Kaspa diperkirakan masih bisa memproses 800–1.800 transaksi per detik."
     },
     "starkOpcodes": {
-      "title": "Stwo proofs in Kaspa Script",
-      "summary": "A covenant could use Kaspa Script to verify a STARK proof generated by Stwo. The proposed opcodes would add BLAKE2s hashing, arithmetic over finite fields such as M31, and OpHashChain to speed up Merkle proof checks."
+      "title": "Bukti Stwo dalam Kaspa Script",
+      "summary": "Covenant dapat menggunakan Kaspa Script untuk memverifikasi bukti STARK yang dibuat oleh Stwo. Kode operasi yang diusulkan akan menambahkan fungsi hash BLAKE2s, aritmetika pada medan hingga seperti M31, serta OpHashChain untuk mempercepat pemeriksaan bukti Merkle."
     },
     "quhash": {
-      "title": "QuHash UTXO commitment",
-      "summary": "When a node syncs, it checks the unspent transaction outputs (UTXOs) it receives against a commitment in the block header. QuHash would replace MuHash. It uses a queue to limit how many hashes each update needs, no matter how large the set grows."
+      "title": "Komitmen UTXO dengan QuHash",
+      "summary": "Saat melakukan sinkronisasi, node mencocokkan output transaksi yang belum dibelanjakan (UTXO) dengan komitmen di header blok. QuHash diusulkan untuk menggantikan MuHash. QuHash menggunakan antrean untuk membatasi jumlah operasi hash per pembaruan, berapa pun ukuran kumpulannya."
     },
     "kaa": {
-      "title": "Kaspa Account Abstraction (KAA)",
-      "summary": "KAA lets you change your signing key without changing your receiving address. In the one-time signature example, each spend sets the next key for the whole account. The prototype runs locally under existing covenant rules and hasn't been audited. Do not use it with real funds."
+      "title": "Abstraksi akun Kaspa (KAA)",
+      "summary": "Dengan KAA, Anda bisa mengganti kunci penandatanganan tanpa mengubah alamat penerimaan. Dalam contoh tanda tangan sekali pakai, setiap pengeluaran menetapkan kunci berikutnya untuk seluruh akun. Prototipe ini berjalan secara lokal dengan aturan covenant yang sudah ada dan belum diaudit. Jangan gunakan dengan dana sungguhan."
     },
     "hardwareWallets": {
-      "title": "Hardware wallet support",
-      "summary": "Some devices may support SPHINCS+ or WOTS+C directly. For other devices, the plan is to use KAA so that only a hash of the Schnorr or ECDSA public key is visible. Each spend would reveal that key and switch the account to a new one."
+      "title": "Dukungan dompet perangkat keras",
+      "summary": "Sebagian perangkat mungkin mendukung SPHINCS+ atau WOTS+C secara langsung. Untuk perangkat lain, rencananya KAA akan digunakan agar hanya hash dari kunci publik Schnorr atau ECDSA yang terlihat. Setiap pengeluaran akan mengungkap kunci tersebut dan mengalihkan akun ke kunci baru."
     },
     "migration": {
-      "title": "Migrating existing KAS",
-      "summary": "Phasing out Schnorr or ECDSA would require a separate community decision. For KAS left behind, one proposed solution is signature lifting. With a compatible wallet, owners could prove they know the seed used to derive their signing key and move their KAS to a hash-based address."
+      "title": "Migrasi KAS yang sudah ada",
+      "summary": "Penghentian Schnorr atau ECDSA secara bertahap memerlukan keputusan tersendiri dari komunitas. Salah satu usulan untuk KAS yang belum dimigrasikan adalah teknik pengangkatan tanda tangan. Dengan dompet yang kompatibel, pemilik bisa membuktikan bahwa mereka mengetahui seed asal kunci penandatanganan dan memindahkan KAS ke alamat berbasis hash."
     },
     "bps100": {
-      "title": "100 blocks per second",
-      "summary": "Crescendo cut the average time between blocks to 100 milliseconds. The goal outlined in February 2026 was to bring that down to 10 milliseconds in a 2027 hard fork. That would likely require faster node software and changes to how miners reference DAG tips."
+      "title": "100 blok per detik",
+      "summary": "Crescendo memangkas jeda rata-rata antarblok menjadi 100 milidetik. Target yang dikemukakan pada Februari 2026 adalah memangkasnya lagi menjadi 10 milidetik melalui hard fork pada 2027. Hal ini kemungkinan memerlukan perangkat lunak node yang lebih cepat serta perubahan cara penambang merujuk ke ujung DAG."
     },
     "netsplit": {
-      "title": "Payments during a network split",
-      "summary": "DAGKnight protects transactions confirmed well before a network split. New confirmations have to wait until the network reconnects. Could on-chain payment channels and finality windows that adapt to the network's hashrate keep local payments moving during a split?"
+      "title": "Pembayaran saat jaringan terpecah",
+      "summary": "DAGKnight melindungi transaksi yang dikonfirmasi jauh sebelum jaringan terpecah. Konfirmasi baru harus menunggu hingga jaringan terhubung kembali. Dapatkah kanal pembayaran on-chain dan jendela finalitas yang menyesuaikan diri dengan hashrate jaringan menjaga kelancaran pembayaran lokal selama gangguan tersebut?"
     },
     "toccata": {
       "title": "Toccata",
-      "summary": "Toccata brought programmability to L1 at DAA score 474,165,565. Covenants can carry state from one transaction to the next, and covenant IDs let nodes track which outputs belong together. Toccata also added support for verifying zero-knowledge proofs and proving the order of transactions within each application.",
-      "date": "June 30, 2026",
-      "note": "As of December 11, 2026, OpZkPrecompile is deprecated for new scripts. Rusty Kaspa's developers have removed the ZK SDK and advise against using either verification method in new deployments. Groth16 relies on the BN254 curve, whose security is in question. The native RISC Zero STARK verifier can accept invalid proofs. KAS transfers and non-ZK covenants are unaffected."
+      "summary": "Toccata memungkinkan pemrograman di L1 saat skor DAA mencapai 474.165.565. Covenant dapat meneruskan status dari satu transaksi ke transaksi berikutnya. ID covenant membantu node melacak output yang saling terkait. Toccata juga menambahkan dukungan untuk memverifikasi bukti tanpa pengetahuan dan membuktikan urutan transaksi di setiap aplikasi.",
+      "date": "30 Juni 2026",
+      "note": "Sejak 11 Desember 2026, penggunaan OpZkPrecompile tidak lagi dianjurkan untuk skrip baru. Pengembang Rusty Kaspa telah menghapus SDK ZK dan menyarankan agar kedua metode verifikasi tidak digunakan dalam penerapan baru. Groth16 bergantung pada kurva BN254 yang keamanannya diragukan. Verifikator STARK bawaan RISC Zero dapat menerima bukti yang tidak sah. Transfer KAS dan covenant tanpa ZK tidak terdampak."
     },
     "silverscript": {
       "title": "Silverscript",
-      "summary": "Silverscript is a high-level language for writing covenant rules. Its compiler translates those rules into Kaspa Script. The first stable release, v1.0.0, shipped on September 9, 2026.",
-      "date": "v1.0.2 released November 23, 2026"
+      "summary": "Silverscript adalah bahasa tingkat tinggi untuk menulis aturan covenant. Kompilatornya menerjemahkan aturan tersebut ke Kaspa Script. Versi stabil pertama, v1.0.0, dirilis pada 9 September 2026.",
+      "date": "v1.0.2 dirilis pada 23 November 2026"
     },
     "kcc20": {
-      "title": "KCC-20 fungible tokens",
-      "summary": "KCC-20 standardizes how token covenants describe balances and transfers, so wallets can use the same interface for different tokens. It requires no change to Kaspa's consensus rules.",
-      "date": "Specification finalized"
+      "title": "Token yang dapat dipertukarkan (KCC-20)",
+      "summary": "KCC-20 membakukan cara covenant token mendeskripsikan saldo dan transfer agar dompet dapat menggunakan antarmuka yang sama untuk berbagai token. Aturan konsensus Kaspa tidak perlu diubah.",
+      "date": "Spesifikasi final"
     },
     "rustyKaspa21": {
       "title": "Rusty Kaspa v2.1.0",
-      "summary": "To avoid timeouts during initial sync, nodes download large batches in 20 MiB chunks. This release also tightened limits on incoming peer messages and fixed connection leaks in the Stratum bridge.",
-      "date": "September 22, 2026"
+      "summary": "Untuk menghindari batas waktu terlampaui saat sinkronisasi awal, node mengunduh kumpulan data besar dalam potongan berukuran 20 MiB. Rilis ini juga memperketat batas pesan masuk dari node lain dan memperbaiki kebocoran koneksi di jembatan Stratum.",
+      "date": "22 September 2026"
     },
     "crescendo": {
       "title": "Crescendo",
-      "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
-      "date": "May 5, 2025"
+      "summary": "Penulisan ulang dalam Rust memungkinkan Crescendo menaikkan laju blok mainnet Kaspa dari 1 menjadi 10 blok per detik. Peningkatan ini juga mengubah perhitungan penggunaan penyimpanan, memungkinkan skrip memeriksa detail transaksi, dan menambahkan komitmen atas urutan transaksi yang diterima.",
+      "date": "5 Mei 2025"
     }
   },
   "updates": {
     "latest": "Pembaruan terbaru",
     "earlier": "Pembaruan sebelumnya",
-    "signatureCost": "Sebuah usulan menetapkan biaya verifikasi untuk setiap jenis tanda tangan SLH-DSA berdasarkan waktu yang dibutuhkan untuk memverifikasinya.",
+    "signatureCost": "Sebuah usulan menyarankan penetapan biaya verifikasi untuk setiap jenis tanda tangan SLH-DSA berdasarkan waktu yang dibutuhkan untuk memverifikasinya.",
     "wotsOpcode": "Kode operasi yang diusulkan akan memungkinkan skrip memverifikasi tanda tangan sekali pakai WOTS+C.",
     "signaturesMerged": "Kode verifikasi tanda tangan SPHINCS+ untuk Testnet 14 telah digabungkan ke cabang pq Rusty Kaspa.",
     "roadmapPublished": "Peta jalan PQAI menjelaskan usulan perubahan protokol dan cara migrasi dompet yang sudah ada.",
@@ -131,7 +131,7 @@
     "dkPaper": "Makalah DAGKnight",
     "design": "Rancangan vProgs oleh Sompolinsky dan Sutton",
     "advisory": "Pembaruan Michael Sutton, 11 Des",
-    "deprecation": "Penghentian bertahap OpZkPrecompile",
+    "deprecation": "Anjuran untuk tidak lagi memakai OpZkPrecompile",
     "compiler": "Kompilator Silverscript",
     "releases": "Rilis Silverscript",
     "conventions": "Konvensi KCC"

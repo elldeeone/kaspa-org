@@ -346,6 +346,18 @@ const caseInsensitiveProtectedSourceTerms = new Set<ProtectedTerm>([
   "Crescendo",
 ]);
 
+// These are navigation branding, protocol names and an exact release identifier.
+const nextProperNames = [
+  "next.metadata.title",
+  "next.topics.pqai.title",
+  "next.topics.dagknight.title",
+  "next.topics.vprogs.title",
+  "next.items.toccata.title",
+  "next.items.silverscript.title",
+  "next.items.rustyKaspa21.title",
+  "next.items.crescendo.title",
+] as const;
+
 // Locale policies contain only the legitimate exceptions for that language.
 // The shared checks apply automatically when a new locale has no policy yet.
 const translationPolicies = {
@@ -403,6 +415,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.crescendo.label",
       "home.proof.supply.timeline.live",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.navigation.links.lore",
       "shared.navigation.links.next",
       "shared.navigation.links.hodl",
@@ -456,6 +469,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.checkpoint.label",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.navigation.menu",
       "shared.navigation.links.lore",
       "shared.navigation.links.next",
@@ -493,6 +507,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.navigation.links.lore",
       "shared.navigation.links.next",
       "shared.navigation.links.hodl",
@@ -542,6 +557,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.navigation.links.lore",
       "shared.navigation.links.next",
       "shared.navigation.links.hodl",
@@ -581,6 +597,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.navigation.menu",
       "shared.navigation.links.lore",
       "shared.navigation.links.next",
@@ -667,6 +684,7 @@ const translationPolicies = {
       "home.proof.supply.timeline.genesis.date",
       "home.proof.supply.timeline.preDeflationary.date",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.ai.launcher.beta",
       "shared.ai.providers.chatgpt",
       "shared.ai.providers.claude",
@@ -718,6 +736,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.ai.providers.chatgpt",
       "shared.ai.providers.claude",
       "shared.ai.providers.perplexity",
@@ -755,6 +774,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.ai.providers.chatgpt",
       "shared.ai.providers.claude",
       "shared.ai.providers.perplexity",
@@ -790,6 +810,7 @@ const translationPolicies = {
       "home.proof.supply.comparison.unit",
       "home.proof.supply.timeline.crescendo.label",
       "lore.metadata.title",
+      ...nextProperNames,
       "shared.ai.providers.chatgpt",
       "shared.ai.providers.claude",
       "shared.ai.providers.perplexity",
@@ -949,26 +970,12 @@ function containsOnlyMessageSyntax(value: string): boolean {
   }
 }
 
-// MOCKUP ONLY: the /next page ships English copy in every locale until it is
-// translated. Remove this (and its call sites) before merging.
-function isMockupUntranslatedKey(fullKey: string): boolean {
-  // Keep the new history, citations and revised signature copy under normal checks.
-  return (
-    fullKey.startsWith("next.") &&
-    !fullKey.startsWith("next.updates.") &&
-    !fullKey.startsWith("next.sourceLabels.") &&
-    fullKey !== "next.sourcesLabel" &&
-    fullKey !== "next.items.pqSignatures.summary"
-  );
-}
-
 export function isUnchangedMessageAllowed(
   locale: string,
   fullKey: string,
   sourceValue: string,
 ): boolean {
   if (containsOnlyMessageSyntax(sourceValue)) return true;
-  if (isMockupUntranslatedKey(fullKey)) return true;
   return (
     getTranslationPolicy(locale).allowedUnchangedKeys?.includes(fullKey) ??
     false
@@ -1052,9 +1059,7 @@ function validateCatalogPair(
       }
     }
 
-    for (const [pattern, preferred] of isMockupUntranslatedKey(fullKey)
-      ? []
-      : (policy.preferredTerms ?? [])) {
+    for (const [pattern, preferred] of policy.preferredTerms ?? []) {
       pattern.lastIndex = 0;
       if (pattern.test(targetValue)) {
         errors.push(

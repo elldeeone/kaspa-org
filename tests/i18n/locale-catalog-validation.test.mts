@@ -262,3 +262,19 @@ test("locale unchanged-message exceptions remain key-specific and detect stalene
     "hodl.walletFinder.ratings.notApplicableCompact has a stale unchanged-message policy exception",
   ]);
 });
+
+test("NEXT rejects English placeholders and missing updates even when the names match", () => {
+  const { next: source } = englishMessages;
+  const { next: translated } = spanishMessages;
+  const updates = { ...translated.updates };
+  Reflect.deleteProperty(updates, "proofRetry");
+  const errors = validateTranslatedCatalog("es", "next", source, {
+    ...translated,
+    hero: { ...translated.hero, heading: source.hero.heading },
+    updates,
+  });
+  assert.deepEqual(errors, [
+    "missing key updates.proofRetry",
+    "next.hero.heading is unchanged from English without an explicit es policy exception",
+  ]);
+});
