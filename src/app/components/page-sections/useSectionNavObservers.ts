@@ -19,11 +19,13 @@ import {
 import type { PageSectionLink } from "./types";
 
 export function useSectionNavVisibility({
+  active,
   mobileNavOpen,
   closeMobileNav,
   markSectionNavActive,
   resetSectionNavIdle,
 }: {
+  active: boolean;
   mobileNavOpen: boolean;
   closeMobileNav: () => void;
   markSectionNavActive: () => void;
@@ -56,6 +58,7 @@ export function useSectionNavVisibility({
   }, [closeMobileNav, markSectionNavActive, resetSectionNavIdle]);
 
   useEffect(() => {
+    if (!active) return;
     const initialSyncId = window.requestAnimationFrame(syncShowSectionNav);
 
     window.addEventListener("scroll", syncShowSectionNav, { passive: true });
@@ -66,23 +69,26 @@ export function useSectionNavVisibility({
       window.removeEventListener("scroll", syncShowSectionNav);
       window.removeEventListener("resize", syncShowSectionNav);
     };
-  }, [syncShowSectionNav]);
+  }, [active, syncShowSectionNav]);
 
   return showSectionNav;
 }
 
 export function useSectionObserver<T extends string>({
+  active,
   links,
   observerStateRef,
   onCleanup,
   onEntriesChange,
 }: {
+  active: boolean;
   links: readonly PageSectionLink<T>[];
   observerStateRef: MutableRefObject<Map<T, ObserverEntryState>>;
   onCleanup: () => void;
   onEntriesChange: () => void;
 }): void {
   useEffect(() => {
+    if (!active) return;
     let observer: IntersectionObserver | null = null;
 
     const nodes = links
@@ -131,7 +137,7 @@ export function useSectionObserver<T extends string>({
       window.removeEventListener("resize", observeNodes);
       onCleanup();
     };
-  }, [links, observerStateRef, onCleanup, onEntriesChange]);
+  }, [active, links, observerStateRef, onCleanup, onEntriesChange]);
 }
 
 export function useHashSectionSync<T extends string>(

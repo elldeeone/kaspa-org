@@ -7,16 +7,13 @@ import { stackPageIds, type StackPageId } from "./stack";
 
 export type DeferredStackPages = Partial<Record<StackPageId, React.ReactNode>>;
 
-/**
- * Streams the continuous site's other pages after the first one has painted,
- * so each URL's HTML only carries its own page.
- */
+// A link can request several intervening pages in a single round trip.
 export async function loadDeferredStackPages(
   locale: string,
-  initialPage: string,
+  requested: readonly StackPageId[],
 ): Promise<DeferredStackPages> {
-  if (!isLocale(locale)) return {};
-  const ids = stackPageIds.filter((id) => id !== initialPage);
+  if (!isLocale(locale) || !Array.isArray(requested)) return {};
+  const ids = stackPageIds.filter((id) => requested.includes(id));
   const rendered = await Promise.all(
     ids.map(
       async (id) => [id, await renderStackPageContent(id, locale)] as const,

@@ -11,6 +11,7 @@ export default function NextSectionsNav<T extends string>({
   links: readonly PageSectionLink<T>[];
 }): React.JSX.Element {
   const nav = useFloatingSectionNav<T>({
+    page: "next",
     links,
     initialSection: links[0].id,
   });

@@ -62,8 +62,7 @@ export default async function SiteStack({
     return { id, pathname, title };
   });
 
-  // Only this URL's page is in the HTML; the rest load right after first
-  // paint (or as soon as the reader heads for them).
+  // Only this URL's page is in the HTML; neighbours load on approach.
   const initialContent = await renderStackPageContent(initialPage, locale);
 
   return (

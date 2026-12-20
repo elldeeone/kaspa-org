@@ -3,16 +3,19 @@
 import { useEffect } from "react";
 
 import { isScrollLocked } from "../components/useBodyScrollLock";
-import type { StackPageId } from "./stack";
-import { loadDeferredPages, noteStackScroll } from "./stackLoader";
+import { stackPageIds, type StackPageId } from "./stack";
+import {
+  isStackNavigating,
+  loadDeferredPages,
+  noteStackScroll,
+  setStackNavigating,
+} from "./stackLoader";
 
 // The page whose box crosses this line (as a fraction of viewport height)
 // counts as the one being read.
 const READING_LINE = 0.35;
-// How long a menu-initiated smooth scroll may take before URL syncing resumes.
-const PROGRAMMATIC_SCROLL_MAX_MS = 1600;
 // Start streaming in a page once its placeholder is this many viewports away.
-const URGENT_LOAD_VIEWPORTS = 1.5;
+const LOAD_VIEWPORTS = 2.5;
 const SAVE_OFFSET_DELAY_MS = 250;
 
 declare global {
@@ -26,7 +29,7 @@ declare global {
  * - as the reader scrolls, the address bar and title follow the page in view;
  * - menu and logo links to a stacked page smooth-scroll instead of navigating;
  * - back/forward scroll to the page for that URL;
- * - the other pages stream in after first paint (see stackLoader).
+ * - neighbouring pages stream in as their boundary approaches (see stackLoader).
  */
 export default function SiteStackController({
   initialPage,
@@ -49,14 +52,24 @@ export default function SiteStackController({
 
     let current: string = initialPage;
     let frame = 0;
-    let programmaticUntil = 0;
+    let navigation = 0;
+    let waitingForPage = false;
     let saveTimer = 0;
     let idleHandle = 0;
 
     root.dataset.activePage = initialPage;
 
-    const loadRest = (urgent: boolean): Promise<void> =>
-      loadDeferredPages(locale, initialPage, urgent);
+    const initialIndex = stackPageIds.indexOf(initialPage);
+    const loadThrough = (index: number, urgent: boolean): Promise<void> =>
+      loadDeferredPages(
+        locale,
+        initialPage,
+        stackPageIds.slice(
+          Math.min(initialIndex, index),
+          Math.max(initialIndex, index) + 1,
+        ),
+        urgent ? "urgent" : "background",
+      );
 
     // The inline script opens a full page load at the right page. After a
     // client-side navigation into the stack (e.g. from /assets) it never ran.
@@ -72,6 +85,9 @@ export default function SiteStackController({
         hashTarget ?? document.getElementById(`page-${initialPage}`)
       )?.scrollIntoView({ block: "start", behavior: "instant" });
     }
+
+    let openingY: number | null = window.scrollY;
+    const input = new AbortController();
 
     const pageInView = (): HTMLElement | undefined => {
       const line = window.innerHeight * READING_LINE;
@@ -116,7 +132,7 @@ export default function SiteStackController({
     });
 
     const saveOffset = (): void => {
-      if (isScrollLocked()) return;
+      if (isScrollLocked() || waitingForPage || isStackNavigating()) return;
       const page = document.getElementById(`page-${current}`);
       if (!page) return;
       const stackOffset = Math.round(-page.getBoundingClientRect().top);
@@ -126,14 +142,37 @@ export default function SiteStackController({
       );
     };
 
-    const placeholderNearby = (): boolean => {
-      const reach = window.innerHeight * URGENT_LOAD_VIEWPORTS;
-      return Array.from(
-        document.querySelectorAll("[data-stack-placeholder]"),
-      ).some((placeholder) => {
-        const rect = placeholder.getBoundingClientRect();
-        return rect.top < window.innerHeight + reach && rect.bottom > -reach;
-      });
+    // Placeholders are only one screen high. Looking at all of them at
+    // once would fetch several pages before the closest one expands.
+    const scheduled = new Map<number, boolean>();
+    const isPlaceholder = (page: HTMLElement): boolean =>
+      page.firstElementChild?.hasAttribute("data-stack-placeholder") ?? false;
+    const loadNearby = (): void => {
+      const height = window.innerHeight;
+      for (const step of [-1, 1]) {
+        let index = initialIndex + step;
+        while (pages[index] && !isPlaceholder(pages[index])) {
+          index += step;
+        }
+        if (!pages[index] || scheduled.get(index)) continue;
+        const rect = pages[index].getBoundingClientRect();
+        const distance = step < 0 ? -rect.bottom : rect.top - height;
+        if (distance > height * LOAD_VIEWPORTS) continue;
+        // Only insertions above the reader can interrupt a fling. Expedite
+        // them if the reader catches up before a quiet moment.
+        const urgent = step > 0 || distance < height;
+        if (!urgent && scheduled.has(index)) continue;
+        scheduled.set(index, urgent);
+        loadThrough(index, urgent).then(
+          () => {
+            if (!frame && root.contains(pages[index]))
+              frame = window.requestAnimationFrame(sync);
+          },
+          () => {
+            // A link to a failed page still falls back to a full navigation.
+          },
+        );
+      }
     };
 
     const sync = (): void => {
@@ -141,10 +180,11 @@ export default function SiteStackController({
       // Sheets and overlays pin the body (useBodyScrollLock), which makes the
       // page geometry meaningless until they close.
       if (isScrollLocked()) return;
-      loadRest(placeholderNearby()).catch(() => {});
-      if (performance.now() < programmaticUntil) return;
+      if (waitingForPage || isStackNavigating()) return;
+      if (window.scrollY !== openingY) loadNearby();
       const page = pageInView();
-      if (!page || page.dataset.stackPage === current) return;
+      if (!page || isPlaceholder(page) || page.dataset.stackPage === current)
+        return;
       activate(page, page.dataset.stackPath ?? null);
     };
 
@@ -156,7 +196,7 @@ export default function SiteStackController({
     };
 
     const onScrollEnd = (): void => {
-      programmaticUntil = 0;
+      setStackNavigating(false);
       onScroll();
     };
 
@@ -168,13 +208,17 @@ export default function SiteStackController({
       url: URL,
       restoreOffset?: number,
     ): void => {
-      programmaticUntil = performance.now() + PROGRAMMATIC_SCROLL_MAX_MS;
-      loadRest(true).then(
+      const request = ++navigation;
+      setStackNavigating(false);
+      waitingForPage = true;
+      loadThrough(pages.indexOf(page), true).then(
         () => {
+          if (request !== navigation) return;
+          waitingForPage = false;
           const hashTarget = url.hash
             ? document.getElementById(decodeURIComponent(url.hash.slice(1)))
             : null;
-          programmaticUntil = performance.now() + PROGRAMMATIC_SCROLL_MAX_MS;
+          setStackNavigating(!reducedMotion);
           if (restoreOffset !== undefined) {
             window.scrollTo({
               top:
@@ -190,7 +234,9 @@ export default function SiteStackController({
             block: "start",
           });
         },
-        () => window.location.assign(url.href),
+        () => {
+          if (request === navigation) window.location.assign(url.href);
+        },
       );
     };
 
@@ -207,9 +253,13 @@ export default function SiteStackController({
       }
       const anchor = (event.target as Element | null)?.closest?.("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
-      // In-page "#section" links belong to each page's own section nav.
-      if (anchor.getAttribute("href")?.startsWith("#")) return;
       if (anchor.target && anchor.target !== "_self") return;
+      // Native fragment links and section menus own their scroll. Hold
+      // insertions above them until their smooth scroll has settled too.
+      if (anchor.getAttribute("href")?.startsWith("#")) {
+        setStackNavigating(true);
+        return;
+      }
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
@@ -241,13 +291,41 @@ export default function SiteStackController({
       );
     };
 
-    // Stream the rest of the site in once the first page has settled.
+    // At a direct entry the preceding page may be one swipe away. Warm its
+    // data at idle, but avoid mounting an entire second page just to read
+    // this one. Pointer and wheel events arrive before the scroll itself.
+    const beginScrolling = (event: Event): void => {
+      // Let the click handler select the destination before mounting pages.
+      if (
+        event.type !== "wheel" &&
+        event.target instanceof Element &&
+        event.target.closest("a[href]")
+      )
+        return;
+      openingY = null;
+      input.abort();
+      loadNearby();
+    };
+    for (const event of ["pointerdown", "wheel", "keydown"]) {
+      window.addEventListener(event, beginScrolling, {
+        passive: true,
+        signal: input.signal,
+      });
+    }
     const hasIdleCallback = "requestIdleCallback" in globalThis;
     const startIdleLoad = (): void => {
       const run = (): void => {
-        loadRest(false).catch(() => {});
+        const previous = pages[initialIndex - 1];
+        if (!previous || openingY === null || !isPlaceholder(previous)) return;
+        if (previous.getBoundingClientRect().bottom < -window.innerHeight)
+          return;
+        loadDeferredPages(
+          locale,
+          initialPage,
+          [stackPageIds[initialIndex - 1]],
+          "prefetch",
+        ).catch(() => {});
       };
-      // Safari has no requestIdleCallback.
       idleHandle = hasIdleCallback
         ? window.requestIdleCallback(run, { timeout: 2000 })
         : window.setTimeout(run, 1200);
@@ -261,6 +339,9 @@ export default function SiteStackController({
     window.addEventListener("resize", onScroll);
     window.addEventListener("popstate", onPopState);
     return () => {
+      ++navigation;
+      setStackNavigating(false);
+      input.abort();
       titleObserver.disconnect();
       window.removeEventListener("click", onClick, true);
       window.removeEventListener("scroll", onScroll);

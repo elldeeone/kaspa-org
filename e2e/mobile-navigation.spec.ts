@@ -17,7 +17,13 @@ test("mobile section nav opens after scrolling and navigates to a section", asyn
     if (route.request().headers()["next-action"]) await menuOpen;
     await route.continue();
   });
+  const prefetch = page.waitForRequest((request) =>
+    Boolean(request.headers()["next-action"]),
+  );
   await page.goto("/build");
+  await prefetch;
+  // Begin scrolling while HODL is still adjacent, before jumping to #paths.
+  await page.mouse.wheel(0, 40);
   await page.locator("#paths").scrollIntoViewIfNeeded();
 
   const sectionNavToggle = page.getByRole("button", {

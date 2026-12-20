@@ -28,6 +28,7 @@ export default function BuildPage({ aiAvailable }: { aiAvailable: boolean }) {
     useState<BrowserExample["id"]>("server-info");
 
   const nav = useFloatingSectionNav<SectionId>({
+    page: "build",
     links: mobileSectionLinks,
     initialSection: "build-start",
   });

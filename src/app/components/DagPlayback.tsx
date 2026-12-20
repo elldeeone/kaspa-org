@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 
+import { useStackPageActive } from "@/app/site/useStackPageActive";
+
 import { PauseIcon, PlayIcon } from "./icons";
 
 type DagPlaybackContextValue = {
@@ -57,6 +59,25 @@ export function useDagPlayback() {
     throw new Error("useDagPlayback must be used within DagPlaybackProvider");
   }
   return context;
+}
+
+// Pausing a scene alone still downloads and initialises its replay. Mount
+// on the first visit to Home, then keep the paused scene for the return trip.
+export function useHomeDag(media: string) {
+  const homeActive = useStackPageActive("home");
+  const { paused, preferenceReady } = useDagPlayback();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia(media);
+    const update = () =>
+      setMounted((shown) => query.matches && (shown || homeActive));
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, [homeActive, media]);
+
+  return { showDag: mounted && preferenceReady, paused: paused || !homeActive };
 }
 
 export function DagPlaybackControl({

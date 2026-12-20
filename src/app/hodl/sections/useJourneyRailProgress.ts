@@ -8,6 +8,8 @@ import {
   type RefObject,
 } from "react";
 
+import { useStackPageActive } from "@/app/site/useStackPageActive";
+
 import type { JourneyRailStep, StepPosition } from "./journeyRailTypes";
 import {
   getJourneyRailBounds,
@@ -26,6 +28,7 @@ type JourneyRailProgressState = {
 export function useJourneyRailProgress(
   steps: readonly JourneyRailStep[],
 ): JourneyRailProgressState {
+  const active = useStackPageActive("hodl");
   const wrapperRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<number | null>(null);
@@ -59,7 +62,7 @@ export function useJourneyRailProgress(
 
   const measure = useCallback((): void => {
     const wrapper = wrapperRef.current;
-    if (!wrapper) {
+    if (!wrapper || !fillRef.current?.offsetParent) {
       return;
     }
 
@@ -81,16 +84,12 @@ export function useJourneyRailProgress(
   }, [steps, updateFill]);
 
   useEffect(() => {
+    if (!active) return;
     let resizeObserver: ResizeObserver | null = null;
     const rafId = window.requestAnimationFrame(measure);
 
-    const refresh = (): void => {
-      measure();
-      updateFill();
-    };
-
     if (typeof ResizeObserver !== "undefined") {
-      resizeObserver = new ResizeObserver(refresh);
+      resizeObserver = new ResizeObserver(measure);
 
       if (wrapperRef.current) {
         resizeObserver.observe(wrapperRef.current);
@@ -103,19 +102,20 @@ export function useJourneyRailProgress(
       });
     }
 
-    window.addEventListener("resize", refresh);
-    window.addEventListener("load", refresh);
-    document.fonts?.ready.then(refresh).catch(() => {});
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    document.fonts?.ready.then(measure).catch(() => {});
 
     return () => {
       window.cancelAnimationFrame(rafId);
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", refresh);
-      window.removeEventListener("load", refresh);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
     };
-  }, [measure, steps, updateFill]);
+  }, [active, measure, steps]);
 
   useEffect(() => {
+    if (!active) return;
     const onScroll = (): void => {
       if (frameRef.current !== null) {
         return;
@@ -124,11 +124,9 @@ export function useJourneyRailProgress(
       frameRef.current = window.requestAnimationFrame(() => {
         frameRef.current = null;
         measure();
-        updateFill();
       });
     };
 
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("scrollend", onScroll, { passive: true });
 
@@ -137,9 +135,10 @@ export function useJourneyRailProgress(
       window.removeEventListener("scrollend", onScroll);
       if (frameRef.current !== null) {
         window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
       }
     };
-  }, [measure, updateFill]);
+  }, [active, measure]);
 
   return {
     wrapperRef,

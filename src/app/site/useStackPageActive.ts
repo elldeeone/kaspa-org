@@ -22,6 +22,6 @@ export function useStackPageActive(page: string): boolean {
       const active = document.documentElement.dataset.activePage;
       return active === undefined || active === page;
     },
-    () => true,
+    () => false,
   );
 }

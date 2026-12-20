@@ -438,6 +438,13 @@ html:not([data-active-page="next"]) #page-next .page-sections-scope {
   display: none;
 }
 
+/* The pulsing channel marker repaints even when BUILD is far offscreen. */
+html[data-active-page]:not([data-active-page="build"])
+  #page-build
+  .kaspa-dot-pulse {
+  animation-play-state: paused;
+}
+
 /* The home DAG is fixed to the viewport; fade it out past the home page. */
 .home-fixed-layer > * {
   transition:
