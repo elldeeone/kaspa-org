@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "Fuentes",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "Una clave SPHINCS+ permite firmar muchos pagos. Una clave WOTS+C solo se usa una vez, pero su firma es más pequeña y se verifica más rápido. El código de la red de pruebas 14 admite SLH-DSA-SHA2-128s, una variante estandarizada de SPHINCS+.",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "Última novedad",
+    "earlier": "Novedades anteriores",
+    "signatureCost": "Una propuesta plantea calcular el coste de verificar cada tipo de firma SLH-DSA según el tiempo que lleva comprobarla.",
+    "wotsOpcode": "Una nueva instrucción permitiría que los scripts verificaran firmas de un solo uso WOTS+C.",
+    "signaturesMerged": "El código para verificar firmas SPHINCS+ en la red de pruebas 14 se incorporó a la rama pq de Rusty Kaspa.",
+    "roadmapPublished": "La hoja de ruta de PQAI describió la bifurcación propuesta y cómo podrían migrar las billeteras actuales.",
+    "reroute": "Un cambio propuesto permitiría a DAGKnight cambiar de ruta si encuentra otra de mayor rango en el DAG.",
+    "depthLimit": "Una propuesta limitaría cuánto debe retroceder DAGKnight para ordenar los bloques.",
+    "proofRetry": "El prototipo de vProgs ahora vuelve a generar la prueba si la primera no supera la verificación.",
+    "designPublished": "El diseño de vProgs mostró cómo una transacción podría interactuar con varios programas."
+  },
+  "sourceLabels": {
+    "pqai": "Hoja de ruta de PQAI por Ori Newman, 13 dic 2026",
+    "quhash": "Artículo sobre QuHash",
+    "lifting": "Artículo sobre la migración de firmas",
+    "february": "Yonatan Sompolinsky, 16 feb 2026",
+    "dkBranch": "Rama de DAGKnight",
+    "dkPaper": "Artículo sobre DAGKnight",
+    "design": "Diseño de vProgs por Sompolinsky y Sutton",
+    "advisory": "Actualización de Michael Sutton del 11 dic",
+    "deprecation": "Retirada gradual de OpZkPrecompile",
+    "compiler": "Compilador de Silverscript",
+    "releases": "Versiones de Silverscript",
+    "conventions": "Convenciones KCC"
   }
 }

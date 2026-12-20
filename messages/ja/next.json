@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "出典",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "1 つの SPHINCS+ 鍵で何度も支払いに署名できます。WOTS+C 鍵は一度しか使えませんが、署名が小さく、検証も高速です。テストネット14 のコードは SPHINCS+ の標準化された方式である SLH-DSA-SHA2-128s に対応しています。",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "最新の進捗",
+    "earlier": "これまでの進捗",
+    "signatureCost": "SLH-DSA の署名の種類ごとに、検証にかかる時間に応じて検証コストを設定する案が出ています。",
+    "wotsOpcode": "スクリプトで WOTS+C のワンタイム署名を検証できるようにするオペコードが提案されました。",
+    "signaturesMerged": "テストネット14 で SPHINCS+ 署名を検証するコードが Rusty Kaspa の pq ブランチに統合されました。",
+    "roadmapPublished": "PQAI ロードマップで、提案中のフォークと既存ウォレットの移行方法が示されました。",
+    "reroute": "DAGKnight が DAG 内でよりランクの高い経路を見つけたときに、その経路に切り替える変更が提案されました。",
+    "depthLimit": "DAGKnight がブロックの順序を決める際に遡る範囲を制限する案が出ています。",
+    "proofRetry": "vProgs の試作版では、最初の証明が検証に失敗すると、証明を生成し直すようになりました。",
+    "designPublished": "vProgs の設計案では、1 件のトランザクションで複数のプログラムとやり取りする方法が示されました。"
+  },
+  "sourceLabels": {
+    "pqai": "Ori Newman による PQAI ロードマップ、2026年12月13日",
+    "quhash": "QuHash の論文",
+    "lifting": "署名リフティングの論文",
+    "february": "Yonatan Sompolinsky、2026年2月16日",
+    "dkBranch": "DAGKnight ブランチ",
+    "dkPaper": "DAGKnight の論文",
+    "design": "Sompolinsky と Sutton による vProgs 設計案",
+    "advisory": "Michael Sutton による12月11日の更新",
+    "deprecation": "OpZkPrecompile の非推奨化",
+    "compiler": "Silverscript コンパイラ",
+    "releases": "Silverscript リリース一覧",
+    "conventions": "KCC 規約"
   }
 }

@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "출처",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "SPHINCS+ 키 하나로 여러 건의 결제에 서명할 수 있습니다. WOTS+C 키는 한 번만 사용할 수 있지만 서명이 더 작고 검증도 빠릅니다. Testnet 14 코드는 SPHINCS+의 표준화된 변형인 SLH-DSA-SHA2-128s를 지원합니다.",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "최근 업데이트",
+    "earlier": "이전 업데이트",
+    "signatureCost": "SLH-DSA 서명 유형별로 검증에 걸리는 시간에 따라 검증 비용을 정하는 방안이 제안됐습니다.",
+    "wotsOpcode": "스크립트에서 WOTS+C 일회용 서명을 검증할 수 있도록 새 연산 코드가 제안됐습니다.",
+    "signaturesMerged": "Testnet 14에서 SPHINCS+ 서명을 검증하는 코드가 Rusty Kaspa의 pq 브랜치에 병합됐습니다.",
+    "roadmapPublished": "PQAI 개발 계획은 제안된 포크와 기존 지갑의 이전 방법을 소개했습니다.",
+    "reroute": "DAGKnight가 DAG에서 더 높은 순위의 경로를 찾으면 해당 경로로 전환하는 방안이 제안됐습니다.",
+    "depthLimit": "DAGKnight가 블록 순서를 결정할 때 거슬러 올라가는 깊이를 제한하는 방안이 제안됐습니다.",
+    "proofRetry": "이제 vProgs 프로토타입은 생성된 증명이 검증에 실패하면 증명을 다시 생성합니다.",
+    "designPublished": "vProgs 설계안은 하나의 트랜잭션으로 여러 프로그램과 상호 작용하는 방법을 제시했습니다."
+  },
+  "sourceLabels": {
+    "pqai": "Ori Newman의 PQAI 개발 계획, 2026년 12월 13일",
+    "quhash": "QuHash 논문",
+    "lifting": "서명 리프팅 논문",
+    "february": "Yonatan Sompolinsky, 2026년 2월 16일",
+    "dkBranch": "DAGKnight 브랜치",
+    "dkPaper": "DAGKnight 논문",
+    "design": "Sompolinsky와 Sutton의 vProgs 설계안",
+    "advisory": "Michael Sutton의 12월 11일 업데이트",
+    "deprecation": "OpZkPrecompile 사용 중단 권고",
+    "compiler": "Silverscript 컴파일러",
+    "releases": "Silverscript 릴리스",
+    "conventions": "KCC 규약"
   }
 }

@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "Sumber",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "Satu kunci SPHINCS+ dapat menandatangani banyak pembayaran. Kunci WOTS+C hanya bisa digunakan sekali, tetapi tanda tangannya lebih kecil dan lebih cepat diverifikasi. Kode Testnet 14 mendukung SLH-DSA-SHA2-128s, varian standar SPHINCS+.",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "Pembaruan terbaru",
+    "earlier": "Pembaruan sebelumnya",
+    "signatureCost": "Sebuah usulan menetapkan biaya verifikasi untuk setiap jenis tanda tangan SLH-DSA berdasarkan waktu yang dibutuhkan untuk memverifikasinya.",
+    "wotsOpcode": "Kode operasi yang diusulkan akan memungkinkan skrip memverifikasi tanda tangan sekali pakai WOTS+C.",
+    "signaturesMerged": "Kode verifikasi tanda tangan SPHINCS+ untuk Testnet 14 telah digabungkan ke cabang pq Rusty Kaspa.",
+    "roadmapPublished": "Peta jalan PQAI menjelaskan usulan perubahan protokol dan cara migrasi dompet yang sudah ada.",
+    "reroute": "Perubahan yang diusulkan akan memungkinkan DAGKnight berpindah jalur saat menemukan jalur dengan peringkat lebih tinggi dalam DAG.",
+    "depthLimit": "Ada usulan untuk membatasi seberapa jauh DAGKnight perlu menelusuri blok terdahulu saat mengurutkan blok.",
+    "proofRetry": "Prototipe vProgs kini membuat ulang bukti jika bukti pertama gagal diverifikasi.",
+    "designPublished": "Rancangan vProgs menunjukkan cara satu transaksi dapat berinteraksi dengan beberapa program."
+  },
+  "sourceLabels": {
+    "pqai": "Peta jalan PQAI oleh Ori Newman, 13 Des 2026",
+    "quhash": "Makalah QuHash",
+    "lifting": "Makalah tentang pengangkatan tanda tangan",
+    "february": "Yonatan Sompolinsky, 16 Feb 2026",
+    "dkBranch": "Cabang DAGKnight",
+    "dkPaper": "Makalah DAGKnight",
+    "design": "Rancangan vProgs oleh Sompolinsky dan Sutton",
+    "advisory": "Pembaruan Michael Sutton, 11 Des",
+    "deprecation": "Penghentian bertahap OpZkPrecompile",
+    "compiler": "Kompilator Silverscript",
+    "releases": "Rilis Silverscript",
+    "conventions": "Konvensi KCC"
   }
 }

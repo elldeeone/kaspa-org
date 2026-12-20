@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. The Testnet 14 code supports SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "Latest update",
+    "earlier": "Earlier updates",
+    "signatureCost": "A proposal would set the script cost for each SLH-DSA variant based on its verification time.",
+    "wotsOpcode": "A proposed opcode would let scripts verify one-time WOTS+C signatures.",
+    "signaturesMerged": "The code for verifying SPHINCS+ signatures on Testnet 14 merged into the pq branch of Rusty Kaspa.",
+    "roadmapPublished": "The PQAI roadmap outlined the proposed fork and how existing wallets could migrate.",
+    "reroute": "A proposed change would let DAGKnight switch paths when it finds a higher-ranked route through the DAG.",
+    "depthLimit": "A proposal would limit how far back DAGKnight needs to look when ordering blocks.",
+    "proofRetry": "The vProgs prototype now retries proof generation if the first proof fails verification.",
+    "designPublished": "The vProgs design showed how a single transaction could interact with several programs."
+  },
+  "sourceLabels": {
+    "pqai": "PQAI roadmap by Ori Newman, Dec 13, 2026",
+    "quhash": "QuHash paper",
+    "lifting": "Signature lifting paper",
+    "february": "Yonatan Sompolinsky, Feb 16, 2026",
+    "dkBranch": "DAGKnight branch",
+    "dkPaper": "DAGKnight paper",
+    "design": "Sompolinsky and Sutton, vProgs design",
+    "advisory": "Michael Sutton, Dec 11 update",
+    "deprecation": "OpZkPrecompile deprecation",
+    "compiler": "Silverscript compiler",
+    "releases": "Silverscript releases",
+    "conventions": "KCC conventions"
   }
 }

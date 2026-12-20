@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "Quellen",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "Ein einzelner SPHINCS+-Schlüssel kann viele Zahlungen signieren. Ein WOTS+C-Schlüssel kann nur einmal signieren, aber die Signatur ist kleiner und schneller zu prüfen. Der Code für Testnet 14 unterstützt SLH-DSA-SHA2-128s, eine standardisierte Variante von SPHINCS+.",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "Letzte Aktualisierung",
+    "earlier": "Frühere Aktualisierungen",
+    "signatureCost": "Ein Vorschlag sieht vor, die Prüfkosten für jede SLH-DSA-Signaturvariante anhand der benötigten Prüfzeit zu berechnen.",
+    "wotsOpcode": "Ein vorgeschlagener Opcode würde es Skripten ermöglichen, WOTS+C-Einmalsignaturen zu prüfen.",
+    "signaturesMerged": "Der Code zur Prüfung von SPHINCS+-Signaturen auf Testnet 14 wurde in den pq-Zweig von Rusty Kaspa übernommen.",
+    "roadmapPublished": "Die PQAI-Roadmap stellte die vorgeschlagene Protokolländerung und mögliche Umstiegswege für bestehende Wallets vor.",
+    "reroute": "Eine vorgeschlagene Änderung würde DAGKnight erlauben, auf einen höherrangigen Pfad im DAG zu wechseln.",
+    "depthLimit": "Ein Vorschlag würde begrenzen, wie weit DAGKnight beim Ordnen von Blöcken zurückgehen muss.",
+    "proofRetry": "Der vProgs-Prototyp erzeugt bei fehlgeschlagener Prüfung nun einen neuen Beweis.",
+    "designPublished": "Der Entwurf für vProgs zeigte, wie eine einzelne Transaktion mit mehreren Programmen interagieren könnte."
+  },
+  "sourceLabels": {
+    "pqai": "PQAI-Roadmap von Ori Newman, 13. Dez. 2026",
+    "quhash": "Fachartikel zu QuHash",
+    "lifting": "Fachartikel zu Signature Lifting",
+    "february": "Yonatan Sompolinsky, 16. Feb. 2026",
+    "dkBranch": "DAGKnight-Zweig",
+    "dkPaper": "Fachartikel zu DAGKnight",
+    "design": "vProgs-Entwurf von Sompolinsky und Sutton",
+    "advisory": "Aktualisierung von Michael Sutton vom 11. Dez.",
+    "deprecation": "Abkündigung von OpZkPrecompile",
+    "compiler": "Silverscript-Compiler",
+    "releases": "Silverscript-Versionen",
+    "conventions": "KCC-Konventionen"
   }
 }

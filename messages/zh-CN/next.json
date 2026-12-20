@@ -11,7 +11,7 @@
     "intro": "Crescendo took Kaspa to 10 blocks per second. Toccata brought programmability to L1.",
     "navigation": "Roadmap"
   },
-  "sourcesLabel": "Sources",
+  "sourcesLabel": "来源",
   "stages": {
     "research": "Research",
     "planning": "Planning",
@@ -52,7 +52,7 @@
   "items": {
     "pqSignatures": {
       "title": "Hash-based signatures",
-      "summary": "A single SPHINCS+ key can sign many payments. A WOTS+C key can sign only once, but its signature is smaller and faster to verify. An open pull request for Testnet 14 would let nodes verify signatures made with SLH-DSA-SHA2-128s, a standardized variant of SPHINCS+.",
+      "summary": "一个 SPHINCS+ 密钥可以为多笔付款签名。WOTS+C 密钥只能签名一次，但签名更小，验证速度更快。Testnet 14 的代码支持 SPHINCS+ 的标准化变体 SLH-DSA-SHA2-128s。",
       "note": "A Schnorr payment with one input and two outputs takes about 300 bytes. With native WOTS+C support, the developers estimate an optimized payment would take 1–2 kB. At that size, they expect Kaspa could still process 800–1,800 transactions per second."
     },
     "starkOpcodes": {
@@ -109,5 +109,31 @@
       "summary": "The Rust rewrite made it possible to raise Kaspa's mainnet block rate from 1 to 10 blocks per second with Crescendo. The upgrade also changed how nodes account for storage, let scripts inspect transaction details, and added a commitment to the order of accepted transactions.",
       "date": "May 5, 2025"
     }
+  },
+  "updates": {
+    "latest": "最新进展",
+    "earlier": "以往进展",
+    "signatureCost": "一项新提案建议根据验证耗时来确定各类 SLH-DSA 签名的验证成本。",
+    "wotsOpcode": "一项新提案建议增加操作码，让脚本能够验证 WOTS+C 一次性签名。",
+    "signaturesMerged": "用于在 Testnet 14 验证 SPHINCS+ 签名的代码已合并到 Rusty Kaspa 的 pq 分支。",
+    "roadmapPublished": "PQAI 路线图介绍了拟议的分叉方案和现有钱包的迁移方式。",
+    "reroute": "一项提案建议，当 DAGKnight 在 DAG 中找到排名更高的路径时，可以切换到该路径。",
+    "depthLimit": "一项提案建议限制 DAGKnight 在对区块排序时需要回溯的深度。",
+    "proofRetry": "现在，如果首次生成的证明未通过验证，vProgs 原型会重新生成证明。",
+    "designPublished": "vProgs 设计方案展示了单笔交易如何与多个程序交互。"
+  },
+  "sourceLabels": {
+    "pqai": "Ori Newman 撰写的 PQAI 路线图，2026 年 12 月 13 日",
+    "quhash": "QuHash 论文",
+    "lifting": "签名提升论文",
+    "february": "Yonatan Sompolinsky，2026 年 2 月 16 日",
+    "dkBranch": "DAGKnight 分支",
+    "dkPaper": "DAGKnight 论文",
+    "design": "Sompolinsky 和 Sutton 的 vProgs 设计方案",
+    "advisory": "Michael Sutton 于 12 月 11 日发布的更新",
+    "deprecation": "OpZkPrecompile 弃用说明",
+    "compiler": "Silverscript 编译器",
+    "releases": "Silverscript 版本",
+    "conventions": "KCC 约定"
   }
 }

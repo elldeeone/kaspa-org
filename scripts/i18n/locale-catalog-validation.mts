@@ -952,7 +952,14 @@ function containsOnlyMessageSyntax(value: string): boolean {
 // MOCKUP ONLY: the /next page ships English copy in every locale until it is
 // translated. Remove this (and its call sites) before merging.
 function isMockupUntranslatedKey(fullKey: string): boolean {
-  return fullKey.startsWith("next.");
+  // Keep the new history, citations and revised signature copy under normal checks.
+  return (
+    fullKey.startsWith("next.") &&
+    !fullKey.startsWith("next.updates.") &&
+    !fullKey.startsWith("next.sourceLabels.") &&
+    fullKey !== "next.sourcesLabel" &&
+    fullKey !== "next.items.pqSignatures.summary"
+  );
 }
 
 export function isUnchangedMessageAllowed(
