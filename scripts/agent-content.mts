@@ -42,6 +42,10 @@ export function extractPage(html: string, url: string) {
     image.replaceWith($("<span>").text(image.attr("alt") ?? ""));
   });
   main.find("source, video, audio").remove();
+  // The roadmap has desktop and mobile copies of its floating navigation.
+  main.find("#page-next .page-sections-scope").remove();
+  // Separate adjacent labels that rely on CSS gaps in the browser.
+  main.find("#page-next .flex > span, #page-next .flex > a").after(" ");
   const markdown = new TurndownService({
     headingStyle: "atx",
     codeBlockStyle: "fenced",

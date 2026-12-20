@@ -69,3 +69,51 @@ test("wallet finder links to the wallet submission guide", async ({ page }) => {
   await expect(submissionLink).toHaveAttribute("rel", /noopener/);
   await expect(submissionLink).toHaveAttribute("rel", /noreferrer/);
 });
+
+test("NEXT separates the three roadmap topics from earlier releases", async ({
+  page,
+}) => {
+  await page.goto("/next");
+  const roadmap = page.locator("#page-next");
+  await expect(roadmap).not.toContainText("Sources checked");
+  await expect(roadmap.locator("h2")).toHaveText([
+    "PQAI",
+    "DAGKnight",
+    "vProgs",
+  ]);
+  await expect(
+    roadmap.getByRole("link", { name: "Read the PQAI roadmap" }),
+  ).toBeVisible();
+  await expect(roadmap.locator("#pqai")).toContainText(
+    "The core developers working on PQAI are targeting the end of January 2027.",
+  );
+  await expect(roadmap.locator("#pqai article")).toHaveCount(6);
+  await expect(roadmap.locator("#pqai [data-stage]")).toHaveText([
+    "Development",
+    "Planning",
+    "Development",
+    "Development",
+    "Planning",
+    "Research",
+  ]);
+  await expect(roadmap.locator("#dagknight [data-stage]")).toHaveText([
+    "Research",
+    "Research",
+  ]);
+  await expect(
+    roadmap.locator("#vprogs [data-stage], #live [data-stage]"),
+  ).toHaveCount(0);
+  await expect(roadmap.locator("#pqai")).toContainText(
+    "Existing Schnorr and ECDSA addresses would still work after the fork.",
+  );
+  await expect(roadmap.locator("#dagknight #netsplit")).toBeAttached();
+  await expect(roadmap.locator("#vprogs")).toContainText("Future direction");
+  const nav = roadmap.getByRole("navigation", { name: "Roadmap" });
+  await expect(nav.getByRole("link")).toHaveCount(3);
+  await nav.getByRole("link", { name: /DAGKnight/ }).click();
+  await expect(page).toHaveURL(/\/next#dagknight$/);
+  await expect(roadmap.locator("#dagknight h2")).toBeInViewport();
+  await expect(roadmap.locator("#toccata")).toBeHidden();
+  await roadmap.locator("#live summary").click();
+  await expect(roadmap.locator("#toccata")).toBeVisible();
+});

@@ -69,6 +69,7 @@ const routeFingerprintPaths = {
   build: "start.quickstart.title",
   assets: "page.heading",
   hodl: "wallet.description",
+  next: "hero.heading",
 } as const satisfies Readonly<Record<PublicRouteId, string>>;
 
 test.describe("registered locale browser contract", () => {

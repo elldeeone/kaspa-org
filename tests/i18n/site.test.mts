@@ -240,6 +240,12 @@ test("published route contexts and English metadata share one authority", () => 
       title: "Buy KAS, Set Up a Wallet, and Self-Custody | Kaspa",
       description: "Get a wallet, buy KAS, and transfer to self-custody.",
     },
+    next: {
+      pathname: "/next",
+      title: "NEXT | Kaspa",
+      description:
+        "Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).",
+    },
   } as const;
 
   for (const routeId of routeIds) {

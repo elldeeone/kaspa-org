@@ -65,6 +65,18 @@ const aiLocaleContracts: Record<SiteSurfaceId, Record<Locale, boolean>> = {
     ja: false,
     ko: false,
   },
+  next: {
+    en: true,
+    es: false,
+    fr: false,
+    "zh-CN": false,
+    ru: false,
+    de: false,
+    "id-ID": false,
+    "pt-BR": false,
+    ja: false,
+    ko: false,
+  },
   "not-found": {
     en: true,
     es: false,

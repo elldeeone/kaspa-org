@@ -66,3 +66,19 @@ test("image-only links keep their labels and animated replacement letters are om
   assert.match(page.markdown, /\[Exchange name\]\(https:\/\/example.com\/\)/);
   assert.doesNotMatch(page.markdown, /HKODL|logo.svg/);
 });
+
+test("NEXT exports separate labels and links without the floating menu", () => {
+  const page = extractPage(
+    document(
+      '<div id="page-next"><div class="page-sections-scope">Duplicate mobile links</div><h1>What is next for Kaspa</h1><div class="flex"><span>vProgs</span><span>Future direction</span></div><div class="flex"><span>Sources</span><a href="https://example.org/paper">Paper</a><a href="https://example.org/code">Code</a></div></div>',
+    ),
+    "https://kaspa.org/next",
+  );
+  assert.doesNotMatch(page.markdown, /Duplicate mobile links/);
+  assert.ok(page.markdown.includes("vProgs Future direction"));
+  assert.ok(
+    page.markdown.includes(
+      "Sources [Paper](https://example.org/paper) [Code](https://example.org/code)",
+    ),
+  );
+});

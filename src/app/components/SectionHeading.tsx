@@ -7,7 +7,7 @@ export default function SectionHeading({
   className = "max-w-2xl",
   titleChildren,
 }: {
-  label: string;
+  label?: string;
   title: string;
   description: string;
   className?: string;
@@ -15,10 +15,12 @@ export default function SectionHeading({
 }) {
   return (
     <div className={className}>
-      <p className="text-muted text-[13px] font-medium tracking-[0.08em] uppercase">
-        {label}
-      </p>
-      <h2 className="mt-3 text-[30px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[38px]">
+      {label ? (
+        <p className="text-muted mb-3 text-[13px] font-medium tracking-[0.08em] uppercase">
+          {label}
+        </p>
+      ) : null}
+      <h2 className="text-[30px] leading-[1.02] font-medium tracking-[-0.03em] md:text-[38px]">
         {title}
       </h2>
       {titleChildren}

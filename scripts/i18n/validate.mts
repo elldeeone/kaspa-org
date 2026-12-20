@@ -167,6 +167,7 @@ const requiredSemanticKeys = {
   build: ["metadata.title", "metadata.description", "openGraph.imageAlt"],
   assets: ["metadata.title", "metadata.description", "openGraph.imageAlt"],
   hodl: ["metadata.title", "metadata.description", "openGraph.imageAlt"],
+  next: ["metadata.title", "metadata.description", "openGraph.imageAlt"],
 } as const;
 
 for (const [namespace, keys] of Object.entries(requiredSemanticKeys)) {
@@ -263,7 +264,7 @@ for (const locale of localeCodes) {
 
 if (
   JSON.stringify(stablePathnames) !==
-  JSON.stringify(["/", "/lore", "/build", "/assets", "/hodl"])
+  JSON.stringify(["/", "/lore", "/build", "/assets", "/hodl", "/next"])
 ) {
   fail("src/i18n/manifest.ts", "stable public slugs changed unexpectedly");
 }

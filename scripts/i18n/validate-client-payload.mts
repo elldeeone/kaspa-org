@@ -65,6 +65,9 @@ const routeClientPaths: Readonly<
       "shared.pageSections",
     ],
   },
+  next: {
+    allowedPaths: ["shared.pageSections"],
+  },
 };
 
 export function createRoutePolicies(): Readonly<

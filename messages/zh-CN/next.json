@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "title": "NEXT | Kaspa",
+    "description": "了解 Kaspa 的后量子升级提案（PQAI）、DAGKnight 共识协议以及可验证程序（vProgs）的未来发展方向。"
+  },
+  "openGraph": {
+    "imageAlt": "Kaspa — 实时去中心化"
+  },
+  "hero": {
+    "heading": "Kaspa 的下一步",
+    "intro": "Crescendo 将 Kaspa 的出块速度提高到每秒 10 个区块。Toccata 让 L1 具备了可编程性。",
+    "navigation": "路线图"
+  },
+  "sourcesLabel": "来源",
+  "stages": {
+    "research": "研究中",
+    "planning": "规划中",
+    "development": "开发中",
+    "live": "已上线"
+  },
+  "topics": {
+    "pqai": {
+      "title": "PQAI",
+      "label": "硬分叉提案",
+      "description": "如果实施 PQAI 硬分叉提案，Kaspa 将为支付引入后量子签名，节点核验未花费代币集合的方式也将随之改变。",
+      "summary": "Schnorr、ECDSA 和 MuHash 的安全性都依赖于计算离散对数的难度。人工智能辅助密码分析的进展让人们开始质疑这一假设还能成立多久。PQAI 的长期目标是仅依靠哈希函数来保障安全。",
+      "compatibility": "分叉后，现有的 Schnorr 和 ECDSA 地址仍可使用。",
+      "target": "参与 PQAI 的核心开发者将目标时间定在 2027 年 1 月底。能否激活取决于社区是否采纳这些变更。",
+      "read": "阅读 PQAI 路线图"
+    },
+    "dagknight": {
+      "title": "DAGKnight",
+      "label": "开发中",
+      "description": "一种根据网络状况调整确认时间的共识协议。",
+      "summary": "区块在网络中传播得越快，交易就有机会越早得到确认。网络变慢时，确认所需的时间也会变长。DAGKnight 假设诚实矿工掌握大部分算力。每个客户端自行设定网络延迟的上限。",
+      "implementation": "开发者正在 Rusty Kaspa 的独立分支上实现 DAGKnight。2026 年 2 月提出的目标是将出块间隔缩短到 25～40 毫秒，具体取决于性能测试结果。"
+    },
+    "vprogs": {
+      "title": "vProgs",
+      "label": "未来方向",
+      "description": "能在同一笔交易中交互的可验证程序。",
+      "summary": "一笔交易可以读取一个程序的状态，并用它更新另一个程序的状态。各程序自行管理状态，并向 Kaspa 证明更新有效。",
+      "implementation": "Rust 框架仍处于原型阶段。2026 年 2 月公布的设计先采用由 Kaspa 负责交易排序的 Rollup。若要在 L1 上提供原生支持，还需另行硬分叉。"
+    }
+  },
+  "groups": {
+    "fork": "拟议变更",
+    "wallets": "钱包与迁移",
+    "consensus": "后续研究",
+    "history": "历次升级与版本发布"
+  },
+  "items": {
+    "pqSignatures": {
+      "title": "基于哈希的签名",
+      "summary": "一个 SPHINCS+ 密钥可以为多笔付款签名。WOTS+C 密钥只能签名一次，但签名更小，验证速度更快。Testnet 14 的代码支持 SPHINCS+ 的标准化变体 SLH-DSA-SHA2-128s。",
+      "note": "一笔包含一个输入和两个输出的 Schnorr 支付约占 300 字节。开发者估计，若原生支持 WOTS+C，优化后的单笔支付约占 1 至 2 kB。按此大小估算，Kaspa 每秒仍可处理 800 至 1,800 笔交易。"
+    },
+    "starkOpcodes": {
+      "title": "在 Kaspa Script 中验证 Stwo 证明",
+      "summary": "契约可以通过 Kaspa Script 验证 Stwo 生成的 STARK 证明。拟议的操作码将支持 BLAKE2s 哈希运算、M31 等有限域上的算术运算，以及用于加快默克尔证明验证速度的 OpHashChain。"
+    },
+    "quhash": {
+      "title": "QuHash 对 UTXO 集合的承诺",
+      "summary": "同步时，节点会根据区块头中的承诺核验收到的未花费交易输出（UTXO）。QuHash 拟取代 MuHash。它使用队列来限制每次更新所需的哈希运算次数，无论集合增长到多大。"
+    },
+    "kaa": {
+      "title": "Kaspa 账户抽象（KAA）",
+      "summary": "借助 KAA，你可以更换签名密钥，同时保留原来的收款地址。在一次性签名示例中，每次花费都会为整个账户设置下一把密钥。该原型使用现有契约规则在本地运行，尚未经过审计。请勿用它处理真实资金。"
+    },
+    "hardwareWallets": {
+      "title": "硬件钱包支持",
+      "summary": "一些设备或许能直接支持 SPHINCS+ 或 WOTS+C。对于其他设备，计划通过 KAA 让外界只能看到 Schnorr 或 ECDSA 公钥的哈希值。每次花费都会公开当前公钥，并将账户切换到新密钥。"
+    },
+    "migration": {
+      "title": "迁移现有 KAS",
+      "summary": "逐步淘汰 Schnorr 或 ECDSA 需要社区另行决定。对于届时尚未迁移的 KAS，一种提议是采用签名提升技术。持有人可通过兼容的钱包证明自己知道派生签名密钥所用的种子，并将 KAS 转移到基于哈希的地址。"
+    },
+    "bps100": {
+      "title": "每秒 100 个区块",
+      "summary": "Crescendo 将平均出块间隔缩短至 100 毫秒。2026 年 2 月提出的目标是通过 2027 年的一次硬分叉将其缩短至 10 毫秒。这很可能需要提升节点软件的性能，并改变矿工引用 DAG 末端区块的方式。"
+    },
+    "netsplit": {
+      "title": "网络分区期间的支付",
+      "summary": "DAGKnight 可以保护在网络分区前足够早就已确认的交易。新的确认必须等到网络重新连通。链上支付通道和随网络算力调整的最终性窗口，能否让本地支付在网络分区期间继续进行？"
+    },
+    "toccata": {
+      "title": "Toccata",
+      "summary": "Toccata 在 DAA 分数达到 474,165,565 时为 L1 引入了可编程性。契约可在交易之间传递状态，节点能通过契约 ID 追踪相互关联的输出。Toccata 还支持验证零知识证明，以及证明各应用内部的交易顺序。",
+      "date": "2026 年 6 月 30 日",
+      "note": "自 2026 年 12 月 11 日起，OpZkPrecompile 已被标记为弃用，不建议在新脚本中使用。Rusty Kaspa 的开发者已移除 ZK SDK，并建议新部署的应用避免使用这两种验证方式。Groth16 依赖的 BN254 曲线存在安全疑虑，原生 RISC Zero STARK 验证器则可能接受无效证明。KAS 转账和不使用 ZK 的契约不受影响。"
+    },
+    "silverscript": {
+      "title": "Silverscript",
+      "summary": "Silverscript 是用于编写契约规则的高级语言，编译器会将规则转换成 Kaspa Script。首个稳定版 v1.0.0 于 2026 年 9 月 9 日发布。",
+      "date": "v1.0.2 于 2026 年 11 月 23 日发布"
+    },
+    "kcc20": {
+      "title": "KCC-20 同质化代币",
+      "summary": "KCC-20 统一了代币契约描述余额和转账的方式，让钱包可以通过同一个接口处理不同代币。无需更改 Kaspa 的共识规则。",
+      "date": "规范已定稿"
+    },
+    "rustyKaspa21": {
+      "title": "Rusty Kaspa v2.1.0",
+      "summary": "为了避免初始同步超时，节点会把大批量数据拆成 20 MiB 的分段下载。该版本还收紧了对其他节点发来消息的限制，并修复了 Stratum 桥的连接泄漏问题。",
+      "date": "2026 年 9 月 22 日"
+    },
+    "crescendo": {
+      "title": "Crescendo",
+      "summary": "用 Rust 重写节点后，Crescendo 得以将 Kaspa 主网的出块速度从每秒 1 个区块提高至 10 个。此次升级还改变了存储用量的计算方式，允许脚本查看交易详情，并加入了对已接受交易顺序的承诺。",
+      "date": "2025 年 5 月 5 日"
+    }
+  },
+  "updates": {
+    "latest": "最新进展",
+    "earlier": "以往进展",
+    "signatureCost": "一项新提案建议根据验证耗时来确定各类 SLH-DSA 签名的验证成本。",
+    "wotsOpcode": "一项新提案建议增加操作码，让脚本能够验证 WOTS+C 一次性签名。",
+    "signaturesMerged": "用于在 Testnet 14 验证 SPHINCS+ 签名的代码已合并到 Rusty Kaspa 的 pq 分支。",
+    "roadmapPublished": "PQAI 路线图介绍了拟议的分叉方案和现有钱包的迁移方式。",
+    "reroute": "一项提案建议，当 DAGKnight 在 DAG 中找到排名更高的路径时，可以切换到该路径。",
+    "depthLimit": "一项提案建议限制 DAGKnight 在对区块排序时需要回溯的深度。",
+    "proofRetry": "现在，如果首次生成的证明未通过验证，vProgs 原型会重新生成证明。",
+    "designPublished": "vProgs 设计方案展示了单笔交易如何与多个程序交互。"
+  },
+  "sourceLabels": {
+    "pqai": "Ori Newman 撰写的 PQAI 路线图，2026 年 12 月 13 日",
+    "quhash": "QuHash 论文",
+    "lifting": "签名提升论文",
+    "february": "Yonatan Sompolinsky，2026 年 2 月 16 日",
+    "dkBranch": "DAGKnight 分支",
+    "dkPaper": "DAGKnight 论文",
+    "design": "Sompolinsky 和 Sutton 的 vProgs 设计方案",
+    "advisory": "Michael Sutton 于 12 月 11 日发布的更新",
+    "deprecation": "OpZkPrecompile 弃用说明",
+    "compiler": "Silverscript 编译器",
+    "releases": "Silverscript 版本",
+    "conventions": "KCC 约定"
+  }
+}
