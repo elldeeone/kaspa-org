@@ -1,9 +1,8 @@
-import LorePage from "@/app/lore/LorePage";
+import SiteStack from "@/app/site/SiteStack";
 import {
   createLocalizedPageAdapter,
   type LocalizedPageProps,
 } from "@/i18n/page-route";
-import { isAiAvailable } from "@/i18n/site-capabilities";
 
 const routeId = "lore";
 const pageRoute = createLocalizedPageAdapter(routeId);
@@ -20,7 +19,5 @@ export function generateMetadata(props: LocalizedPageProps) {
 
 export default async function LoreRoute({ params }: LocalizedPageProps) {
   const { locale } = await pageRoute.resolve(params);
-  return (
-    <LorePage locale={locale} aiAvailable={isAiAvailable(routeId, locale)} />
-  );
+  return <SiteStack locale={locale} initialPage={routeId} />;
 }

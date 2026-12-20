@@ -1,9 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 
-import { DagPlaybackControl, useDagPlayback } from "./DagPlayback";
+import { DagPlaybackControl, useHomeDag } from "./DagPlayback";
 
 const DagHero = dynamic(() => import("@/dag-viz/DagHero"), { ssr: false });
 
@@ -12,38 +11,11 @@ export default function MobileDagLive({
 }: {
   playbackLabels: { play: string; pause: string };
 }) {
-  const [showDag, setShowDag] = useState(false);
-  const { paused, preferenceReady } = useDagPlayback();
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 1279px)");
-
-    const update = () => {
-      setShowDag(mobileQuery.matches);
-    };
-
-    update();
-
-    const addListener = (query: MediaQueryList) => {
-      if (query.addEventListener) {
-        query.addEventListener("change", update);
-        return () => query.removeEventListener("change", update);
-      }
-
-      query.addListener(update);
-      return () => query.removeListener(update);
-    };
-
-    const removeMobileListener = addListener(mobileQuery);
-
-    return () => {
-      removeMobileListener();
-    };
-  }, []);
+  const { showDag, paused } = useHomeDag("(max-width: 1279px)");
 
   return (
     <div className="home-hero-dag-viewport relative w-full overflow-hidden xl:hidden">
-      {showDag && preferenceReady ? (
+      {showDag ? (
         <>
           {/* Right offset ramps from 0 below 768px to ~170px at 1280px so the
               newest block lands ~78–84vw of the viewport at every width. Below

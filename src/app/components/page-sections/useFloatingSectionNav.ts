@@ -9,6 +9,9 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
+import type { StackPageId } from "@/app/site/stack";
+import { useStackPageActive } from "@/app/site/useStackPageActive";
+
 import {
   getBottomPinnedSection,
   getMostVisibleSection,
@@ -28,11 +31,13 @@ import {
 import type { PageSectionLink } from "./types";
 
 type UseFloatingSectionNavOptions<T extends string> = {
+  page: StackPageId;
   initialSection: T;
   links: readonly PageSectionLink<T>[];
 };
 
 export function useFloatingSectionNav<T extends string>({
+  page,
   initialSection,
   links,
 }: UseFloatingSectionNavOptions<T>): {
@@ -46,6 +51,7 @@ export function useFloatingSectionNav<T extends string>({
   closeMobileNav: () => void;
   handleHashClick: (href: `#${T}`) => MouseEventHandler<HTMLAnchorElement>;
 } {
+  const active = useStackPageActive(page);
   const [activeSection, setActiveSection] = useState<T>(initialSection);
   const observerStateRef = useRef(new Map<T, ObserverEntryState>());
 
@@ -65,6 +71,7 @@ export function useFloatingSectionNav<T extends string>({
   const { mobileNavOpen, openMobileNav, closeMobileNav } =
     useMobileSectionNav(markSectionNavActive);
   const showSectionNav = useSectionNavVisibility({
+    active,
     mobileNavOpen,
     closeMobileNav,
     markSectionNavActive,
@@ -114,12 +121,13 @@ export function useFloatingSectionNav<T extends string>({
   }, [clearSectionNavIdleTimer, releasePendingSection]);
 
   useSectionObserver({
+    active,
     links,
     observerStateRef,
     onCleanup: handleObserverCleanup,
     onEntriesChange: computeActiveSection,
   });
-  useHashSectionSync(setActiveSection);
+  useHashSectionSync(links, setActiveSection);
 
   const handleHashClick = useCallback(
     (href: `#${T}`): MouseEventHandler<HTMLAnchorElement> =>

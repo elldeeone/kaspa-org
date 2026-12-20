@@ -28,8 +28,9 @@ export default function BuildPage({ aiAvailable }: { aiAvailable: boolean }) {
     useState<BrowserExample["id"]>("server-info");
 
   const nav = useFloatingSectionNav<SectionId>({
+    page: "build",
     links: mobileSectionLinks,
-    initialSection: "start",
+    initialSection: "build-start",
   });
 
   const handleOpenAi = (prompt?: string) => {
@@ -48,7 +49,7 @@ export default function BuildPage({ aiAvailable }: { aiAvailable: boolean }) {
         sectionNavIdle={nav.sectionNavIdle}
         mobileNavOpen={nav.mobileNavOpen}
         mobileCurrentLabel={
-          nav.activeSection === "start"
+          nav.activeSection === "build-start"
             ? t("current")
             : nav.activeSectionLink.label
         }

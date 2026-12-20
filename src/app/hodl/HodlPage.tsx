@@ -64,6 +64,7 @@ export default function HodlPage({
   );
 
   const nav = useFloatingSectionNav<UseSectionId>({
+    page: "hodl",
     links: sectionLinks,
     initialSection: "start",
   });

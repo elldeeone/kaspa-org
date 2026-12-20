@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { useStackPageActive } from "@/app/site/useStackPageActive";
 import { buildExampleContract } from "@/i18n/build-example-contract";
 
 import ExternalLink from "../../components/ExternalLink";
@@ -16,6 +18,24 @@ export default function TryLiveSection({
   activeExampleId: BrowserExample["id"];
   onSelectExample: (id: BrowserExample["id"]) => void;
 }) {
+  const active = useStackPageActive("build");
+  const demo = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+
+  // Native iframe lazy loading can start the SDK several screens early,
+  // including during a menu scroll past BUILD. Keep its space reserved.
+  useEffect(() => {
+    if (!active || started || !demo.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setStarted(true);
+      },
+      { rootMargin: "160px 0px" },
+    );
+    observer.observe(demo.current);
+    return () => observer.disconnect();
+  }, [active, started]);
+
   const t = useTranslations("build.tryLive");
   const terms = useBuildTerms();
   const browserExamples = useBrowserExamples();
@@ -177,13 +197,18 @@ export default function TryLiveSection({
               </div>
             </div>
 
-            <div style={{ background: "var(--bg)" }}>
-              <iframe
-                key={activeExample.id}
-                src={activeExample.path}
-                title={activeExample.title}
-                className="block h-[280px] w-full border-0 bg-[var(--bg)] sm:h-[360px] md:h-[700px]"
-              />
+            <div
+              ref={demo}
+              className="h-[280px] bg-[var(--bg)] sm:h-[360px] md:h-[700px]"
+            >
+              {started && (
+                <iframe
+                  key={activeExample.id}
+                  src={activeExample.path}
+                  title={activeExample.title}
+                  className="block h-full w-full border-0"
+                />
+              )}
             </div>
           </div>
         </div>
