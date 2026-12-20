@@ -127,9 +127,18 @@ body {
   padding-block-start: 2svh;
 }
 
+.home-hero-with-launcher {
+  padding-block-end: calc(5.25rem + var(--safe-bottom, 0px));
+}
+
 .home-hero-dag-viewport {
   block-size: 55vh;
   block-size: 55svh;
+}
+
+.home-hero-with-launcher .home-hero-dag-viewport {
+  block-size: clamp(15rem, calc(100vh - 24rem), 54vh);
+  block-size: clamp(15rem, calc(100svh - 24rem), 54svh);
 }
 
 .home-hero-copy {
@@ -142,13 +151,23 @@ body {
     padding-block-start: 0;
   }
 
+  .home-hero-with-launcher {
+    padding-block-end: 5rem;
+  }
+
+  .home-hero-with-launcher .home-hero-dag-viewport {
+    block-size: 55vh;
+    block-size: 55svh;
+  }
+
   .home-hero-copy {
     margin-block-start: 0;
   }
 }
 
 @media (min-width: 48rem) {
-  .home-hero-dag-viewport {
+  .home-hero-dag-viewport,
+  .home-hero-with-launcher .home-hero-dag-viewport {
     block-size: 45vh;
     block-size: 45svh;
   }

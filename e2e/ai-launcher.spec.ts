@@ -253,7 +253,19 @@ test.describe("when Kaspa AI is enabled", () => {
     });
 
     await page.goto("/");
-    await page.getByRole("button", { name: /^ask anything$/i }).click();
+    const buyKaspaLink = page.getByRole("link", { name: /^Buy Kaspa$/i });
+    const askBarButton = page.getByRole("button", { name: /^ask anything$/i });
+    const [buyBox, askBarBox] = await Promise.all([
+      buyKaspaLink.boundingBox(),
+      askBarButton.boundingBox(),
+    ]);
+    expect(buyBox).not.toBeNull();
+    expect(askBarBox).not.toBeNull();
+    expect(askBarBox!.y - (buyBox!.y + buyBox!.height)).toBeGreaterThanOrEqual(
+      16,
+    );
+
+    await askBarButton.click();
     await expect(
       page.getByRole("button", { name: "What is Kaspa's current hashrate?" }),
     ).toBeVisible();
