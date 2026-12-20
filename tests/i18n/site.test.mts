@@ -244,7 +244,7 @@ test("published route contexts and English metadata share one authority", () => 
       pathname: "/next",
       title: "NEXT | Kaspa",
       description:
-        "The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa.",
+        "Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).",
     },
   } as const;
 

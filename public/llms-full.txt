@@ -805,7 +805,7 @@ Explorer
 
 Source: https://kaspa.org/next
 
-The proposed PQAI hard fork, work on DAGKnight consensus, and vProgs as a future direction for Kaspa.
+Explore Kaspa's proposed post-quantum upgrade (PQAI), DAGKnight consensus, and the future of verifiable programs (vProgs).
 
 # What's next for Kaspa
 
@@ -815,7 +815,7 @@ Proposed hard fork
 
 ## PQAI
 
-Hash-based signatures for payments and a new way for nodes to check the set of unspent coins.
+The proposed PQAI hard fork would introduce post-quantum signatures for Kaspa payments and change how nodes verify the set of unspent coins.
 
 Schnorr, ECDSA, and MuHash all rely on the difficulty of computing discrete logarithms. Advances in AI-assisted cryptanalysis have raised doubts about how long that assumption will hold. The long-term goal of PQAI is to rely on hashes alone.
 

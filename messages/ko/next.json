@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "PQAI 하드포크 제안, DAGKnight 합의 프로토콜의 개발 현황, Kaspa의 향후 개발 방향인 vProgs를 소개합니다."
+    "description": "Kaspa의 양자내성 암호 도입 제안(PQAI), DAGKnight 합의 프로토콜, 검증 가능한 프로그램(vProgs)의 미래를 살펴보세요."
   },
   "openGraph": {
     "imageAlt": "Kaspa — 실시간 탈중앙화"
@@ -22,7 +22,7 @@
     "pqai": {
       "title": "PQAI",
       "label": "하드포크 제안",
-      "description": "해시 기반 결제 서명과 노드가 아직 사용하지 않은 코인 집합을 확인하는 새로운 방법입니다.",
+      "description": "제안된 PQAI 하드포크가 적용되면 Kaspa 결제에 양자내성 서명이 도입되고 노드가 미사용 코인 집합을 검증하는 방식이 달라집니다.",
       "summary": "Schnorr, ECDSA, MuHash는 모두 이산 로그를 계산하기 어렵다는 가정에 기반합니다. AI를 활용한 암호 분석이 발전하면서 이 가정이 언제까지 유효할지 의문이 제기됐습니다. PQAI의 장기 목표는 해시 함수만 사용하는 것입니다.",
       "compatibility": "하드포크가 적용된 이후에도 기존 Schnorr 및 ECDSA 주소를 계속 사용할 수 있습니다.",
       "target": "PQAI에 참여하는 핵심 개발자들은 2027년 1월 말을 목표로 합니다. 활성화 여부는 커뮤니티가 변경 사항을 채택하는지에 달려 있습니다.",

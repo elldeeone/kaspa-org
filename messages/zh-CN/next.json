@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "了解 PQAI 硬分叉提案、DAGKnight 共识协议的开发进展，以及 Kaspa 未来的发展方向 vProgs。"
+    "description": "了解 Kaspa 的后量子升级提案（PQAI）、DAGKnight 共识协议以及可验证程序（vProgs）的未来发展方向。"
   },
   "openGraph": {
     "imageAlt": "Kaspa — 实时去中心化"
@@ -22,7 +22,7 @@
     "pqai": {
       "title": "PQAI",
       "label": "硬分叉提案",
-      "description": "用基于哈希的签名进行支付，并为节点提供一种核验未花费代币集合的新方法。",
+      "description": "如果实施 PQAI 硬分叉提案，Kaspa 将为支付引入后量子签名，节点核验未花费代币集合的方式也将随之改变。",
       "summary": "Schnorr、ECDSA 和 MuHash 的安全性都依赖于计算离散对数的难度。人工智能辅助密码分析的进展让人们开始质疑这一假设还能成立多久。PQAI 的长期目标是仅依靠哈希函数来保障安全。",
       "compatibility": "分叉后，现有的 Schnorr 和 ECDSA 地址仍可使用。",
       "target": "参与 PQAI 的核心开发者将目标时间定在 2027 年 1 月底。能否激活取决于社区是否采纳这些变更。",

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "La propuesta de bifurcación dura PQAI, los avances en el protocolo de consenso DAGKnight y vProgs como línea de trabajo futura para Kaspa."
+    "description": "Conoce la actualización poscuántica propuesta para Kaspa (PQAI), el protocolo de consenso DAGKnight y el futuro de los programas verificables (vProgs)."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Descentralización en tiempo real"
@@ -22,7 +22,7 @@
     "pqai": {
       "title": "PQAI",
       "label": "Propuesta de bifurcación dura",
-      "description": "Firmas basadas en hashes para los pagos y una nueva forma de que los nodos comprueben el conjunto de monedas sin gastar.",
+      "description": "La bifurcación dura propuesta para PQAI introduciría firmas poscuánticas para los pagos en Kaspa y cambiaría la forma en que los nodos verifican el conjunto de monedas sin gastar.",
       "summary": "La seguridad de Schnorr, ECDSA y MuHash depende de lo difícil que resulta calcular logaritmos discretos. Los avances en criptoanálisis asistido por IA han generado dudas sobre cuánto tiempo seguirá siendo así. A largo plazo, PQAI busca depender únicamente de funciones hash.",
       "compatibility": "Las direcciones Schnorr y ECDSA actuales seguirían funcionando tras la bifurcación.",
       "target": "Los desarrolladores del núcleo que trabajan en PQAI apuntan a finales de enero de 2027. La activación depende de que la comunidad adopte los cambios.",

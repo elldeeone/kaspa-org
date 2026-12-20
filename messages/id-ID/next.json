@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "Usulan perubahan protokol PQAI melalui hard fork, pengembangan konsensus DAGKnight, dan arah pengembangan Kaspa melalui vProgs."
+    "description": "Pelajari usulan peningkatan pascakuantum Kaspa (PQAI), konsensus DAGKnight, dan masa depan program yang dapat diverifikasi (vProgs)."
   },
   "openGraph": {
     "imageAlt": "Kaspa — Desentralisasi Real-time"
@@ -22,7 +22,7 @@
     "pqai": {
       "title": "PQAI",
       "label": "Usulan hard fork",
-      "description": "Tanda tangan berbasis hash untuk pembayaran dan cara baru bagi node untuk memeriksa kumpulan koin yang belum dibelanjakan.",
+      "description": "Jika diterapkan, hard fork PQAI akan memperkenalkan tanda tangan pascakuantum untuk pembayaran di Kaspa dan mengubah cara node memeriksa kumpulan koin yang belum dibelanjakan.",
       "summary": "Schnorr, ECDSA, dan MuHash bergantung pada sulitnya menghitung logaritma diskret. Kemajuan kriptanalisis berbantuan AI menimbulkan pertanyaan tentang berapa lama asumsi ini akan tetap berlaku. Tujuan jangka panjang PQAI adalah mengandalkan fungsi hash saja.",
       "compatibility": "Alamat Schnorr dan ECDSA yang sudah ada tetap dapat digunakan jika hard fork ini diterapkan.",
       "target": "Pengembang inti yang mengerjakan PQAI menargetkan akhir Januari 2027. Aktivasi bergantung pada penerimaan komunitas terhadap perubahan ini.",

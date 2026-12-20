@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "NEXT | Kaspa",
-    "description": "Le projet de hard fork PQAI, les travaux sur le consensus DAGKnight et les perspectives qu’ouvre vProgs pour Kaspa."
+    "description": "Découvrez le projet de mise à niveau post-quantique de Kaspa (PQAI), le protocole de consensus DAGKnight et l’avenir des programmes vérifiables (vProgs)."
   },
   "openGraph": {
     "imageAlt": "Kaspa — La décentralisation en temps réel"
@@ -22,7 +22,7 @@
     "pqai": {
       "title": "PQAI",
       "label": "Projet de hard fork",
-      "description": "Des signatures fondées sur le hachage pour les paiements et une nouvelle méthode de vérification de l’ensemble des fonds non dépensés par les nœuds.",
+      "description": "Le hard fork PQAI proposé introduirait des signatures post-quantiques pour les paiements sur Kaspa et modifierait la façon dont les nœuds vérifient l’ensemble des fonds non dépensés.",
       "summary": "Schnorr, ECDSA et MuHash reposent sur la difficulté de calculer des logarithmes discrets. Les progrès de la cryptanalyse assistée par l’IA soulèvent des doutes sur la durée de validité de cette hypothèse. À terme, PQAI vise à s’appuyer uniquement sur des fonctions de hachage.",
       "compatibility": "Les adresses Schnorr et ECDSA actuelles resteraient utilisables après le hard fork.",
       "target": "Les développeurs du cœur de Kaspa qui travaillent sur PQAI visent la fin janvier 2027. L’activation dépend de l’adoption des changements par la communauté.",
