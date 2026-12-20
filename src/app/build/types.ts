@@ -1,14 +1,14 @@
 import type { BuildExampleId } from "@/i18n/build-example-contract";
 
 export type SectionId =
-  | "start"
+  | "build-start"
   | "try-live"
   | "paths"
   | "run-a-node"
   | "tooling"
   | "access"
   | "developments"
-  | "help";
+  | "build-help";
 
 export type LinkItem = {
   label: string;

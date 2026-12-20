@@ -125,7 +125,7 @@ Everything you need to start building on Kaspa. Mainnet programmability, WASM SD
 
 On this page
 
-[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#help)
+[Live](https://kaspa.org/build#try-live)[Paths](https://kaspa.org/build#paths)[Node](https://kaspa.org/build#run-a-node)[Tools](https://kaspa.org/build#tooling)[Access](https://kaspa.org/build#access)[Dev](https://kaspa.org/build#developments)[Help](https://kaspa.org/build#build-help)
 
 Build
 
@@ -137,7 +137,7 @@ Current
 
 Overview and the fastest way into the stack.
 
-](https://kaspa.org/build#start)[
+](https://kaspa.org/build#build-start)[
 
 Try live
 
@@ -179,7 +179,7 @@ Help
 
 Docs and community channels when you get stuck.
 
-](https://kaspa.org/build#help)
+](https://kaspa.org/build#build-help)
 
 [Rusty Kaspa v2.3.0View release→](https://github.com/kaspanet/rusty-kaspa/releases/tag/v2.3.0)
 

@@ -96,8 +96,22 @@ function EnabledLanguageSelector({
       setMenuOpen(false);
       triggerRef.current?.focus({ preventScroll: true });
     };
+    // Inserting pages above the reader changes scrollY without moving the
+    // active page in the viewport. Keep the menu open through that adjustment.
+    const activePage = document.getElementById(
+      `page-${document.documentElement.dataset.activePage}`,
+    );
+    const openingTop = activePage?.getBoundingClientRect().top;
     const onScroll = (event: Event) => {
       const target = event.target;
+      if (
+        target === document &&
+        activePage &&
+        openingTop !== undefined &&
+        Math.abs(activePage.getBoundingClientRect().top - openingTop) < 1
+      ) {
+        return;
+      }
       if (target instanceof Node && selectorRef.current?.contains(target)) {
         return;
       }
