@@ -75,6 +75,46 @@ test.describe("when Kaspa AI is disabled", () => {
 test.describe("when Kaspa AI is enabled", () => {
   test.skip(!isKaspaAiEnabled, "Kaspa AI is disabled for this run");
 
+  for (const [entry, previous, help] of [
+    ["next", "build", "#build-help"],
+    ["build", "hodl", "#help"],
+  ]) {
+    test(`loading ${previous} prompts keeps ${entry} in place`, async ({
+      page,
+    }) => {
+      await page.goto(`/${entry}`);
+      const current = page.locator(`#page-${entry}`);
+      const top = () =>
+        current.evaluate((node) => node.getBoundingClientRect().top);
+      const before = await top();
+
+      // Opening the menu mounts the previous page without scrolling.
+      const language = page.locator("[data-language-selector]:visible");
+      await language
+        .getByRole("button", { name: "Language", exact: true })
+        .click();
+      const questions = page.locator(help).getByRole("button", { name: /\?$/ });
+      await expect(questions).toHaveCount(4);
+      const labels = await questions.allTextContents();
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+      expect(Math.abs((await top()) - before)).toBeLessThan(1);
+      await expect(language.getByRole("menu")).toBeVisible();
+
+      // Activating the page rerenders its section navigation.
+      await page.keyboard.press("Escape");
+      await page
+        .locator(help)
+        .evaluate((node) => node.scrollIntoView({ behavior: "instant" }));
+      await expect(page).toHaveURL(new RegExp(`/${previous}$`));
+      await expect(questions).toHaveText(labels);
+    });
+  }
+
   test("AI launcher stays collapsed until opened and returns a mock answer", async ({
     page,
   }) => {

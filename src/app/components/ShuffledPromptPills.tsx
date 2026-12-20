@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
 import { ChevronRightIcon } from "../build/icons";
+import { useIsClient } from "./useIsClient";
 
 type Props = {
   prompts: readonly string[];
@@ -26,13 +27,16 @@ export default function ShuffledPromptPills({
   onSelect,
   className = "mt-4 grid gap-2 sm:flex sm:flex-wrap",
 }: Props) {
-  const [visible, setVisible] = useState<readonly string[]>(() =>
-    prompts.slice(0, count),
-  );
-
-  useEffect(() => {
-    setVisible(shuffle(prompts).slice(0, count));
-  }, [prompts, count]);
+  const isClient = useIsClient();
+  const size = prompts.length;
+  // Hydrate static HTML in its original order. Deferred pages mount directly
+  // on the client, so their first layout already includes the shuffled rows.
+  // Keep the order when a parent recreates the translated prompt array.
+  const order = useMemo(() => {
+    const indices = Array.from({ length: size }, (_, index) => index);
+    return isClient ? shuffle(indices) : indices;
+  }, [isClient, size]);
+  const visible = order.slice(0, count).map((index) => prompts[index]);
 
   return (
     <div className={className}>
