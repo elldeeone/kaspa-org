@@ -135,31 +135,19 @@ export function useSectionObserver<T extends string>({
 }
 
 export function useHashSectionSync<T extends string>(
+  links: readonly PageSectionLink<T>[],
   setActiveSection: Dispatch<SetStateAction<T>>,
 ): void {
   useEffect(() => {
-    const scrollToHash = (): void => {
-      const hash = window.location.hash.slice(1) as T;
-      if (!hash) {
-        return;
-      }
-
-      const section = document.getElementById(hash);
-      if (!section) {
-        return;
-      }
-
-      setActiveSection(hash);
-      window.requestAnimationFrame(() => {
-        section.scrollIntoView({ block: "start" });
-      });
+    // The browser and the stack controller already position the page.
+    // A late-mounted menu must never scroll the reader back to an old hash.
+    const syncHash = (): void => {
+      const link = links.find(({ href }) => href === window.location.hash);
+      if (link) setActiveSection(link.id);
     };
 
-    scrollToHash();
-    window.addEventListener("hashchange", scrollToHash);
-
-    return () => {
-      window.removeEventListener("hashchange", scrollToHash);
-    };
-  }, [setActiveSection]);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [links, setActiveSection]);
 }

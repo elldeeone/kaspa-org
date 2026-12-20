@@ -119,7 +119,7 @@ export function useFloatingSectionNav<T extends string>({
     onCleanup: handleObserverCleanup,
     onEntriesChange: computeActiveSection,
   });
-  useHashSectionSync(setActiveSection);
+  useHashSectionSync(links, setActiveSection);
 
   const handleHashClick = useCallback(
     (href: `#${T}`): MouseEventHandler<HTMLAnchorElement> =>
